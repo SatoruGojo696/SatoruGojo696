@@ -5,9 +5,8 @@ Sponsered by Vertex III
 
 Update V 02
 
-NEW-minor update .1
-Some more games were added to the site, including brotato, 60 seconds, and binding of Isaac Repetance.
-Some games that did not function were removed to free space for more, newer, larger games.
+NEW-minor update .2
+Some more games were added to the site, Doki Doki literature club, Osu.
 
 New games and Announcement system added. New games will be Marked with *New* as well as being in the *new games* folder.
 New game sorting still In progress.
