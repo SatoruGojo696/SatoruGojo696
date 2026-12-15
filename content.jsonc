@@ -11,6 +11,11 @@ wonderfull
       "url": "games/amanda-the-adventurer/"
     },
     {
+      "name": "Granny 3",
+      "icon": "icon/AmandaTheAdventurer.webp",
+      "url": "https://github.com/mynamescrax/gamesforaetheris/tree/49d00bc76b26b937245fa30de4fabc25b5d5d7d3/granny3"
+    },
+    {
       "name": "Andy's Apple Farm",
       "icon": "icon/AndysAppleFarm.png",
       "url": "games/andys-apple-farm/"
