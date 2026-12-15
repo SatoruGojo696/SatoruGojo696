@@ -76,6 +76,11 @@ wonderfull
       "url": "https://satorugojo696.github.io/iron-lung/"
     },
     {
+      "name": "Osu",
+      "icon": "icon/Osu.png",
+      "url": "games/osu_.html"
+    },
+    {
       "name": "Dice a million",
       "icon": "icon/DiceAMillion.jpeg",
       "url": "games/DiceAMillion/"
