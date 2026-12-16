@@ -29,6 +29,16 @@ const wheelSpinButton = document.getElementById('wheelSpinButton');
 const wheelPlayButton = document.getElementById('wheelPlayButton');
 const wheelResult = document.getElementById('wheelResult');
 const wheelContext = wheelCanvas?.getContext('2d');
+const gameDetailsOverlay = document.getElementById('gameDetailsOverlay');
+const gameDetailsCard = document.getElementById('gameDetailsCard');
+const gameDetailsClose = document.getElementById('gameDetailsClose');
+const gameDetailsImage = document.getElementById('gameDetailsImage');
+const gameDetailsRibbon = document.getElementById('gameDetailsRibbon');
+const gameDetailsTitle = document.getElementById('gameDetailsTitle');
+const gameDetailsDescription = document.getElementById('gameDetailsDescription');
+const gameDetailsPlay = document.getElementById('gameDetailsPlay');
+let selectedDetailsGame = null;
+let detailsClosing = false;
 let selectedWheelGame = null;
 let wheelSpinning = false;
 let showNewOnly = false;
@@ -50,7 +60,7 @@ function update(page = 1) {
         if (showFavoritesOnly && !getFavorites().has(game.name)) return false;
         return true;
     });
-    renderPage(gamesContainer, visibleGames, currentSort, searchInput, loadGame, currentPage, perPage);
+    renderPage(gamesContainer, visibleGames, currentSort, searchInput, openGameDetails, currentPage, perPage);
     renderPagination(paginationContainer, visibleGames, currentSort, searchInput, currentPage, perPage, update);
 }
 
@@ -147,6 +157,48 @@ function applySiteBackground() {
 }
 
 applySiteBackground();
+
+// Game details popup. Artwork and title mirror the grid card.
+function openGameDetails(game, sourceCard) {
+    if (!gameDetailsOverlay || detailsClosing) return;
+    selectedDetailsGame = game;
+    gameDetailsImage.src = game.icon;
+    gameDetailsImage.alt = game.name;
+    gameDetailsTitle.textContent = game.name;
+    gameDetailsDescription.textContent = game.description || 'A description for this game has not been added yet.';
+    gameDetailsRibbon.hidden = game.new !== "true";
+    gameDetailsOverlay.hidden = false;
+    gameDetailsOverlay.classList.remove('is-closing');
+    gameDetailsCard.classList.remove('is-closing');
+    gameDetailsCard.style.setProperty('--card-start-scale', sourceCard ? '0.42' : '0.82');
+    requestAnimationFrame(() => gameDetailsOverlay.classList.add('is-open'));
+    window.setTimeout(() => gameDetailsClose?.focus(), 80);
+}
+function closeGameDetails() {
+    if (!gameDetailsOverlay || gameDetailsOverlay.hidden || detailsClosing) return;
+    detailsClosing = true;
+    gameDetailsOverlay.classList.remove('is-open');
+    gameDetailsCard.classList.add('is-closing');
+    window.setTimeout(() => {
+        gameDetailsOverlay.hidden = true;
+        gameDetailsCard.classList.remove('is-closing');
+        detailsClosing = false;
+        selectedDetailsGame = null;
+    }, 240);
+}
+gameDetailsClose?.addEventListener('click', closeGameDetails);
+gameDetailsOverlay?.addEventListener('click', event => {
+    if (event.target === gameDetailsOverlay) closeGameDetails();
+});
+gameDetailsPlay?.addEventListener('click', () => {
+    if (!selectedDetailsGame) return;
+    const game = selectedDetailsGame;
+    closeGameDetails();
+    window.setTimeout(() => loadGame(game.url, game.name, nav), 120);
+});
+document.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && gameDetailsOverlay && !gameDetailsOverlay.hidden) closeGameDetails();
+});
 
 // Random game wheel. It uses the same games array as the game grid, so it
 // automatically stays in sync when content.jsonc is updated.
