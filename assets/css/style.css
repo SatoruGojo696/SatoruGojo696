@@ -657,3 +657,45 @@ body::before {
     #global-cursor-effects { display: none; }
     .game-art-wrap .card-sparkle-layer { display: none; }
 }
+
+
+/* PNG snowfall: flakes use the uploaded icon/Snow1.png asset. */
+#christmas-snow-layer {
+    position: fixed;
+    inset: 0;
+    z-index: 99998;
+    overflow: hidden;
+    pointer-events: none;
+}
+.christmas-snowflake {
+    position: absolute;
+    top: 0;
+    left: 0;
+    display: block;
+    object-fit: contain;
+    max-width: none;
+    pointer-events: none;
+    user-select: none;
+    will-change: transform;
+    filter: drop-shadow(0 0 3px rgba(225,242,255,.45));
+}
+
+/* Keep cursor trails and ripples above every page surface, including the nav
+   and game cards, while remaining completely click-through. */
+#global-cursor-effects {
+    position: fixed;
+    inset: 0;
+    z-index: 99999;
+    overflow: hidden;
+    pointer-events: none;
+}
+.global-mouse-sparkle,
+.global-mouse-ripple {
+    pointer-events: none;
+}
+@media (prefers-reduced-motion: reduce) {
+    #christmas-snow-layer,
+    #global-cursor-effects {
+        display: none !important;
+    }
+}
