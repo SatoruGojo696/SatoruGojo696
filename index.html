@@ -88,6 +88,18 @@
         </div>
       </section>
     </div>
+    <div class="game-details-overlay" id="gameDetailsOverlay" hidden>
+      <section class="game-details-card" id="gameDetailsCard" role="dialog" aria-modal="true" aria-labelledby="gameDetailsTitle">
+        <button class="game-details-close" id="gameDetailsClose" type="button" aria-label="Close game details">×</button>
+        <div class="game-details-art-wrap">
+          <img id="gameDetailsImage" src="" alt="">
+          <div class="game-details-ribbon" id="gameDetailsRibbon" hidden>NEW</div>
+        </div>
+        <h2 id="gameDetailsTitle"></h2>
+        <p class="game-details-description" id="gameDetailsDescription"></p>
+        <button class="game-details-play" id="gameDetailsPlay" type="button">▶ Play Game</button>
+      </section>
+    </div>
     <div class="announcement-overlay" id="announcementOverlay" hidden>
       <div class="announcement-modal" role="dialog" aria-modal="true" aria-labelledby="announcementTitle">
         <button class="announcement-close" id="announcementClose" type="button" aria-label="Close announcements">×</button>
