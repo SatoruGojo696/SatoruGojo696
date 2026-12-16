@@ -66,7 +66,7 @@ function addCardSparkles(artWrap) {
     });
 }
 
-export function renderPage(gamesContainer, games, currentSort, searchInput, loadGame, currentPage, perPage) {
+export function renderPage(gamesContainer, games, currentSort, searchInput, openGameDetails, currentPage, perPage) {
     gamesContainer.innerHTML = '';
     const nav = document.querySelector('nav');
     const sortedGames = getSortedGames(games, currentSort);
@@ -106,7 +106,7 @@ export function renderPage(gamesContainer, games, currentSort, searchInput, load
             card.className = 'game-card';
             card.tabIndex = 0;
             card.setAttribute('role', 'button');
-            card.setAttribute('aria-label', 'Play ' + game.name);
+            card.setAttribute('aria-label', 'View details for ' + game.name);
 
             const favorites = new Set(JSON.parse(localStorage.getItem("Vertex3.favorites") || "[]"));
             const favoriteButton = document.createElement('button');
@@ -152,11 +152,11 @@ export function renderPage(gamesContainer, games, currentSort, searchInput, load
 
             card.style.opacity = 0;
             card.style.transform = 'translateY(20px)';
-            card.onclick = () => loadGame(game.url, game.name, nav);
+            card.onclick = () => openGameDetails(game, card);
             card.onkeydown = event => {
                 if (event.key === 'Enter' || event.key === ' ') {
                     event.preventDefault();
-                    loadGame(game.url, game.name, nav);
+                    openGameDetails(game, card);
                 }
             };
             rowDiv.appendChild(card);
