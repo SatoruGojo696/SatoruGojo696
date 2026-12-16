@@ -72,19 +72,9 @@ export function renderPage(gamesContainer, games, currentSort, searchInput, load
     const nav = document.querySelector('nav');
     const sortedGames = getSortedGames(games, currentSort);
 
-    function buildSearchRegex(input) {
-        const escaped = input.replace(/[.*+?^$\\{}()|[\]]/g, '\\$&');
-        return new RegExp(escaped.replace(/e/g, "[eé]").replace(/n/g, "[nñ]"), "i");
-    }
-
-    let regex;
-    try {
-        regex = buildSearchRegex(searchInput.value);
-    } catch {
-        regex = new RegExp(searchInput.value.replace(/[.*+?^$\\{}()|[\]]/g, '\\$&'), "i");
-    }
-
-    const filtered = sortedGames.filter(g => regex.test(g.name));
+    const normalizeSearch = value => value.toLocaleLowerCase().replace(/é/g, 'e').replace(/ñ/g, 'n');
+    const query = normalizeSearch(searchInput.value);
+    const filtered = sortedGames.filter(game => normalizeSearch(game.name).includes(query));
     const pageGames = filtered.slice((currentPage - 1) * perPage, (currentPage - 1) * perPage + perPage);
     const cardWidth = 180;
     const cardGap = 20;
