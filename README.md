@@ -6,7 +6,7 @@ Sponsered by Vertex III
 Update V 02
 
 NEW-minor update .2
-Some more games were added to the site, Doki Doki literature club, Osu.
+Some more games were added to the site, Doki Doki literature club, Osu, Class of 09, TFS, and Legend of Zelda, ocorina of time
 
 New games and Announcement system added. New games will be Marked with *New* as well as being in the *new games* folder.
 New game sorting still In progress.
