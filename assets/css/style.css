@@ -530,3 +530,130 @@ body::before {
         transition-duration: .01ms !important;
     }
 }
+
+
+/* Christmas visual refresh: restore the original card title flow and keep
+   artwork sparkles confined to the image area. */
+.game-card > img,
+.game-card > h3 {
+    position: static;
+    z-index: auto;
+}
+.game-card > .ribbon {
+    position: relative;
+    z-index: 2;
+}
+.game-card > .favorite-button {
+    position: absolute;
+    z-index: 12;
+}
+.game-art-wrap {
+    position: relative;
+    isolation: isolate;
+    width: 100%;
+    height: 160px;
+    flex: 0 0 160px;
+    overflow: hidden;
+}
+.game-art-wrap > img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 350ms cubic-bezier(.2,.8,.2,1), filter 350ms ease;
+}
+.game-card:hover .game-art-wrap > img {
+    transform: scale(1.075);
+    filter: brightness(1.08) saturate(1.08);
+}
+.game-art-wrap .card-sparkle-layer {
+    position: absolute;
+    inset: 0;
+    z-index: 6;
+    overflow: hidden;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 180ms ease;
+}
+.game-card:hover .game-art-wrap .card-sparkle-layer,
+.game-card:focus-visible .game-art-wrap .card-sparkle-layer {
+    opacity: 1;
+}
+.game-card > h3 {
+    position: relative;
+    z-index: 2;
+    flex: 1 1 auto;
+}
+
+/* Site-wide cursor sparkle layer and Christmas snowfall. */
+#christmas-snow-canvas {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 8;
+    pointer-events: none;
+}
+#global-cursor-effects {
+    position: fixed;
+    inset: 0;
+    z-index: 9;
+    overflow: hidden;
+    pointer-events: none;
+}
+.global-mouse-sparkle {
+    position: absolute;
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: #f5fbff;
+    box-shadow: 0 0 7px 2px rgba(174,224,255,.95), 0 0 17px rgba(100,180,255,.75);
+    transform: translate(-50%,-50%);
+    animation: global-sparkle-fade 720ms ease-out forwards;
+}
+.global-mouse-sparkle::before,
+.global-mouse-sparkle::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    background: #effaff;
+    border-radius: 2px;
+    transform: translate(-50%,-50%);
+}
+.global-mouse-sparkle::before { width: 1px; height: 15px; }
+.global-mouse-sparkle::after { width: 15px; height: 1px; }
+.global-mouse-ripple {
+    position: absolute;
+    width: 12px;
+    height: 12px;
+    border: 1px solid rgba(190,232,255,.95);
+    border-radius: 50%;
+    box-shadow: 0 0 10px rgba(120,195,255,.65), inset 0 0 7px rgba(120,195,255,.25);
+    transform: translate(-50%,-50%) scale(.2);
+    animation: global-ripple-expand 850ms cubic-bezier(.12,.65,.2,1) forwards;
+}
+.global-mouse-ripple::before,
+.global-mouse-ripple::after {
+    content: "";
+    position: absolute;
+    inset: 3px;
+    border: 1px solid rgba(225,245,255,.7);
+    border-radius: 50%;
+}
+.global-mouse-ripple::after { inset: -5px; opacity: .45; }
+@keyframes global-sparkle-fade {
+    0% { opacity: 0; transform: translate(-50%,-50%) scale(.25) rotate(0deg); }
+    25% { opacity: 1; }
+    100% { opacity: 0; transform: translate(calc(-50% + var(--drift-x, 0px)), calc(-50% - 24px)) scale(.08) rotate(80deg); }
+}
+@keyframes global-ripple-expand {
+    0% { opacity: .9; transform: translate(-50%,-50%) scale(.2); }
+    75% { opacity: .45; }
+    100% { opacity: 0; transform: translate(-50%,-50%) scale(5.2); }
+}
+@media (prefers-reduced-motion: reduce) {
+    #christmas-snow-canvas,
+    #global-cursor-effects { display: none; }
+    .game-art-wrap .card-sparkle-layer { display: none; }
+}
