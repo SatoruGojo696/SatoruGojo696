@@ -393,8 +393,8 @@ body::before {
 .game-card > h3,
 .game-card > .ribbon,
 .game-card > .favorite-button {
-    position: relative;
-    z-index: 2;
+    position: absolute;
+    z-index: 5;
 }
 
 .game-card::after {
