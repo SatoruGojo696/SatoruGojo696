@@ -21,6 +21,16 @@ const searchInput = document.getElementById('search');
 const sortSelect = document.getElementById('sort');
 const newGamesButton = document.getElementById('newGamesButton');
 const favoritesButton = document.getElementById('favoritesButton');
+const randomPickerButton = document.getElementById('randomPickerButton');
+const wheelOverlay = document.getElementById('wheelOverlay');
+const wheelClose = document.getElementById('wheelClose');
+const wheelCanvas = document.getElementById('gameWheel');
+const wheelSpinButton = document.getElementById('wheelSpinButton');
+const wheelPlayButton = document.getElementById('wheelPlayButton');
+const wheelResult = document.getElementById('wheelResult');
+const wheelContext = wheelCanvas?.getContext('2d');
+let selectedWheelGame = null;
+let wheelSpinning = false;
 let showNewOnly = false;
 let showFavoritesOnly = false;
 
@@ -108,6 +118,8 @@ fetch('content.jsonc?' + Date.now())
             return;
         }
         games = data.games;
+        drawGameWheel();
+        if (wheelSpinButton) wheelSpinButton.disabled = games.length === 0;
         refresh();
     })
     .catch(err => console.error('Failed to load JSONC:', err));
@@ -135,3 +147,122 @@ function applySiteBackground() {
 }
 
 applySiteBackground();
+
+// Random game wheel. It uses the same games array as the game grid, so it
+// automatically stays in sync when content.jsonc is updated.
+function drawGameWheel() {
+    if (!wheelContext || !games.length) return;
+
+    const ctx = wheelContext;
+    const center = wheelCanvas.width / 2;
+    const radius = center - 12;
+    const slice = (Math.PI * 2) / games.length;
+    const colors = ['#9f2633', '#f0e8dc', '#263b59', '#d5a84f'];
+
+    ctx.clearRect(0, 0, wheelCanvas.width, wheelCanvas.height);
+    ctx.save();
+    ctx.translate(center, center);
+
+    games.forEach((game, index) => {
+        const start = -Math.PI / 2 + index * slice;
+        const end = start + slice;
+
+        ctx.beginPath();
+        ctx.moveTo(0, 0);
+        ctx.arc(0, 0, radius, start, end);
+        ctx.closePath();
+        ctx.fillStyle = colors[index % colors.length];
+        ctx.fill();
+        ctx.strokeStyle = 'rgba(20, 16, 20, .75)';
+        ctx.lineWidth = 2;
+        ctx.stroke();
+
+        ctx.save();
+        ctx.rotate(start + slice / 2);
+        ctx.textAlign = 'right';
+        ctx.textBaseline = 'middle';
+        const fontSize = Math.max(8, Math.min(18, 760 / games.length));
+        ctx.font = `600 ${fontSize}px Inter, Arial, sans-serif`;
+        ctx.fillStyle = index % colors.length === 1 ? '#211b1b' : '#fff';
+        let label = game.name;
+        const maxWidth = radius * .52;
+        while (label.length > 4 && ctx.measureText(label).width > maxWidth) {
+            label = label.slice(0, -2).trimEnd() + '…';
+        }
+        ctx.fillText(label, radius - 24, 0, maxWidth);
+        ctx.restore();
+    });
+
+    ctx.beginPath();
+    ctx.arc(0, 0, 48, 0, Math.PI * 2);
+    ctx.fillStyle = '#171717';
+    ctx.fill();
+    ctx.lineWidth = 7;
+    ctx.strokeStyle = '#f3e8d8';
+    ctx.stroke();
+    ctx.restore();
+}
+
+function openGameWheel() {
+    if (!games.length || wheelSpinning) return;
+    wheelOverlay.hidden = false;
+    wheelResult.textContent = 'Ready when you are.';
+    wheelPlayButton.hidden = true;
+    selectedWheelGame = null;
+    wheelSpinButton.hidden = false;
+    wheelSpinButton.disabled = false;
+    wheelSpinButton.textContent = 'Spin the Wheel';
+    wheelCanvas.style.transition = 'none';
+    wheelCanvas.style.transform = 'rotate(0deg)';
+}
+
+function closeGameWheel() {
+    if (wheelSpinning) return;
+    wheelOverlay.hidden = true;
+}
+
+randomPickerButton?.addEventListener('click', openGameWheel);
+wheelClose?.addEventListener('click', closeGameWheel);
+wheelOverlay?.addEventListener('click', event => {
+    if (event.target === wheelOverlay) closeGameWheel();
+});
+document.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && wheelOverlay && !wheelOverlay.hidden) closeGameWheel();
+});
+
+wheelSpinButton?.addEventListener('click', () => {
+    if (wheelSpinning || !games.length) return;
+
+    wheelSpinning = true;
+    wheelSpinButton.disabled = true;
+    wheelPlayButton.hidden = true;
+    wheelResult.textContent = 'The wheel is deciding…';
+
+    const winnerIndex = Math.floor(Math.random() * games.length);
+    const sliceDegrees = 360 / games.length;
+    const stopOffset = (360 - ((winnerIndex + .5) * sliceDegrees % 360)) % 360;
+    const totalRotation = 360 * 7 + stopOffset;
+
+    wheelCanvas.style.transition = 'none';
+    wheelCanvas.style.transform = 'rotate(0deg)';
+    void wheelCanvas.offsetWidth;
+    requestAnimationFrame(() => {
+        wheelCanvas.style.transition = 'transform 5.2s cubic-bezier(.12,.72,.12,1)';
+        wheelCanvas.style.transform = `rotate(${totalRotation}deg)`;
+    });
+
+    window.setTimeout(() => {
+        selectedWheelGame = games[winnerIndex];
+        wheelResult.textContent = `The wheel picked: ${selectedWheelGame.name}!`;
+        wheelSpinButton.disabled = false;
+        wheelSpinButton.textContent = 'Spin Again';
+        wheelPlayButton.hidden = false;
+        wheelSpinning = false;
+    }, 5400);
+});
+
+wheelPlayButton?.addEventListener('click', () => {
+    if (!selectedWheelGame) return;
+    closeGameWheel();
+    loadGame(selectedWheelGame.url, selectedWheelGame.name, nav);
+});
