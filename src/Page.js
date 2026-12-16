@@ -28,8 +28,8 @@ export function getSortedGames(games, currentSort) {
     return sorted;
 }
 
-// Adds lightweight sparkle effects without changing how a game launches.
-function addCardSparkles(card) {
+// Sparkles are clipped to the artwork, so they shimmer over the game icon.
+function addCardSparkles(artWrap) {
     const sparkleLayer = document.createElement('div');
     sparkleLayer.className = 'card-sparkle-layer';
     sparkleLayer.setAttribute('aria-hidden', 'true');
@@ -39,27 +39,26 @@ function addCardSparkles(card) {
         sparkle.className = 'ambient-sparkle';
         sparkleLayer.appendChild(sparkle);
     }
-    card.appendChild(sparkleLayer);
+    artWrap.appendChild(sparkleLayer);
 
     let lastSparkleAt = 0;
     let activeParticles = 0;
-
-    card.addEventListener('pointermove', event => {
+    artWrap.addEventListener('pointermove', event => {
         if (event.pointerType === 'touch') return;
         const now = performance.now();
-        if (now - lastSparkleAt < 55 || activeParticles >= 14) return;
+        if (now - lastSparkleAt < 48 || activeParticles >= 12) return;
         lastSparkleAt = now;
 
-        const bounds = card.getBoundingClientRect();
+        const bounds = artWrap.getBoundingClientRect();
         const particle = document.createElement('span');
-        particle.className = Math.random() > 0.58 ? 'mouse-sparkle ripple' : 'mouse-sparkle';
+        particle.className = Math.random() > 0.55 ? 'mouse-sparkle ripple' : 'mouse-sparkle';
         particle.style.left = (event.clientX - bounds.left) + 'px';
         particle.style.top = (event.clientY - bounds.top) + 'px';
-        particle.style.setProperty('--sparkle-drift-x', (Math.random() * 34 - 17) + 'px');
-        particle.style.setProperty('--sparkle-drift-y', (-12 - Math.random() * 28) + 'px');
-
+        particle.style.setProperty('--sparkle-drift-x', (Math.random() * 30 - 15) + 'px');
+        particle.style.setProperty('--sparkle-drift-y', (-10 - Math.random() * 24) + 'px');
         sparkleLayer.appendChild(particle);
         activeParticles++;
+
         particle.addEventListener('animationend', () => {
             particle.remove();
             activeParticles = Math.max(0, activeParticles - 1);
@@ -134,10 +133,14 @@ export function renderPage(gamesContainer, games, currentSort, searchInput, load
             if (game.name.length > 28) fontSize = Math.max(10, 16 - (game.name.length - 28) * 0.5);
             title.style.fontSize = fontSize + 'px';
 
+            const artWrap = document.createElement('div');
+            artWrap.className = 'game-art-wrap';
             const image = document.createElement('img');
             image.src = game.icon;
             image.alt = game.name;
-            card.appendChild(image);
+            artWrap.appendChild(image);
+            addCardSparkles(artWrap);
+            card.appendChild(artWrap);
 
             if (game.new === "true") {
                 const ribbon = document.createElement("div");
@@ -146,7 +149,6 @@ export function renderPage(gamesContainer, games, currentSort, searchInput, load
                 card.appendChild(ribbon);
             }
             card.appendChild(title);
-            addCardSparkles(card);
 
             card.style.opacity = 0;
             card.style.transform = 'translateY(20px)';
