@@ -87,7 +87,8 @@
       const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
       if (reducedMotion) return;
 
-      // Global sparkles and expanding cursor ripples work over the whole page.
+      // Keep the cursor effects in a top-level overlay so they show over cards,
+      // the page background, navigation, and the game view without blocking input.
       const effects = document.createElement('div');
       effects.id = 'global-cursor-effects';
       effects.setAttribute('aria-hidden', 'true');
@@ -95,121 +96,124 @@
 
       let lastTrail = 0;
       let lastRipple = 0;
-      window.addEventListener('pointermove', event => {
+      function addRipple(x, y) {
+        const ripple = document.createElement('span');
+        ripple.className = 'global-mouse-ripple';
+        ripple.style.left = x + 'px';
+        ripple.style.top = y + 'px';
+        effects.appendChild(ripple);
+        ripple.addEventListener('animationend', () => ripple.remove(), { once: true });
+      }
+
+      document.addEventListener('pointermove', event => {
         if (event.pointerType === 'touch') return;
         const now = performance.now();
-        if (now - lastTrail > 65) {
+        if (now - lastTrail > 55) {
           lastTrail = now;
           const sparkle = document.createElement('span');
           sparkle.className = 'global-mouse-sparkle';
           sparkle.style.left = event.clientX + 'px';
           sparkle.style.top = event.clientY + 'px';
-          sparkle.style.setProperty('--drift-x', (Math.random() * 24 - 12) + 'px');
+          sparkle.style.setProperty('--drift-x', (Math.random() * 26 - 13) + 'px');
           effects.appendChild(sparkle);
           sparkle.addEventListener('animationend', () => sparkle.remove(), { once: true });
         }
-        if (now - lastRipple > 260) {
+        if (now - lastRipple > 175) {
           lastRipple = now;
-          const ripple = document.createElement('span');
-          ripple.className = 'global-mouse-ripple';
-          ripple.style.left = event.clientX + 'px';
-          ripple.style.top = event.clientY + 'px';
-          effects.appendChild(ripple);
-          ripple.addEventListener('animationend', () => ripple.remove(), { once: true });
+          addRipple(event.clientX, event.clientY);
         }
-      }, { passive: true });
+      }, true);
 
-      // Canvas snow stays above the page but never intercepts clicks.
-      const canvas = document.createElement('canvas');
-      canvas.id = 'christmas-snow-canvas';
-      canvas.setAttribute('aria-hidden', 'true');
-      document.body.appendChild(canvas);
-      const ctx = canvas.getContext('2d');
-      if (!ctx) return;
+      document.addEventListener('pointerdown', event => {
+        if (event.pointerType !== 'touch') addRipple(event.clientX, event.clientY);
+      }, true);
 
-      let width = 0;
-      let height = 0;
-      let flakes = [];
+      // Use the uploaded Snow1 PNG for every flake instead of drawing snow.
+      const snowLayer = document.createElement('div');
+      snowLayer.id = 'christmas-snow-layer';
+      snowLayer.setAttribute('aria-hidden', 'true');
+      document.body.appendChild(snowLayer);
+
       const pointer = { x: -1000, y: -1000, active: false };
+      const flakes = [];
+      let width = window.innerWidth;
+      let height = window.innerHeight;
 
-      function resize() {
-        const ratio = Math.min(window.devicePixelRatio || 1, 2);
-        width = window.innerWidth;
-        height = window.innerHeight;
-        canvas.width = Math.floor(width * ratio);
-        canvas.height = Math.floor(height * ratio);
-        ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
-        const count = Math.min(115, Math.max(48, Math.floor(width / 11)));
-        while (flakes.length < count) flakes.push(makeFlake(true));
-        flakes.length = count;
-      }
-
-      function makeFlake(randomY) {
-        return {
-          x: Math.random() * Math.max(width, 1),
-          y: randomY ? Math.random() * Math.max(height, 1) : -12,
-          radius: 1 + Math.random() * 2.7,
-          speed: .65 + Math.random() * 1.55,
-          drift: .25 + Math.random() * .8,
+      function makeFlake(randomY = true) {
+        const image = document.createElement('img');
+        image.src = 'icon/Snow1.png';
+        image.alt = '';
+        image.draggable = false;
+        image.className = 'christmas-snowflake';
+        const size = 12 + Math.random() * 22;
+        const flake = {
+          element: image,
+          x: Math.random() * width,
+          y: randomY ? Math.random() * height : -size - Math.random() * 80,
+          size,
+          speed: .55 + Math.random() * 1.45,
+          drift: .25 + Math.random() * .75,
           phase: Math.random() * Math.PI * 2,
-          rotation: Math.random() * Math.PI * 2,
-          spin: (Math.random() - .5) * .025,
+          rotation: Math.random() * 360,
+          spin: (Math.random() - .5) * 1.5,
           vx: 0
         };
+        image.style.width = size + 'px';
+        image.style.height = size + 'px';
+        image.style.opacity = (.38 + Math.random() * .55).toFixed(2);
+        snowLayer.appendChild(image);
+        return flake;
       }
 
-      window.addEventListener('resize', resize, { passive: true });
-      window.addEventListener('pointermove', event => {
+      const flakeCount = Math.min(105, Math.max(55, Math.floor(width / 12)));
+      for (let i = 0; i < flakeCount; i++) flakes.push(makeFlake(true));
+
+      document.addEventListener('pointermove', event => {
         pointer.x = event.clientX;
         pointer.y = event.clientY;
         pointer.active = event.pointerType !== 'touch';
-      }, { passive: true });
+      }, { passive: true, capture: true });
       window.addEventListener('blur', () => { pointer.active = false; });
-      window.addEventListener('pointerleave', () => { pointer.active = false; });
-      resize();
+      document.addEventListener('pointerleave', () => { pointer.active = false; });
+      window.addEventListener('resize', () => {
+        width = window.innerWidth;
+        height = window.innerHeight;
+      }, { passive: true });
 
-      function draw() {
-        ctx.clearRect(0, 0, width, height);
+      function animateSnow() {
         for (const flake of flakes) {
           flake.phase += .012;
           flake.rotation += flake.spin;
           flake.x += Math.sin(flake.phase) * flake.drift + flake.vx;
           flake.y += flake.speed;
 
-          // Soft cursor repulsion: flakes bend around the pointer, then drift back.
+          // Gently push the PNG flakes away from the pointer.
           if (pointer.active) {
             const dx = flake.x - pointer.x;
             const dy = flake.y - pointer.y;
             const distance = Math.hypot(dx, dy);
-            const radius = 92;
-            if (distance < radius && distance > 0.01) {
-              const force = (1 - distance / radius) * 1.9;
+            const radius = 105;
+            if (distance < radius && distance > .01) {
+              const force = (1 - distance / radius) * 1.65;
               flake.vx += (dx / distance) * force;
-              flake.y += (dy / distance) * force * .55;
+              flake.y += (dy / distance) * force * .45;
             }
           }
-          flake.vx *= .91;
-          flake.x += flake.vx;
 
-          if (flake.y > height + 12 || flake.x < -20 || flake.x > width + 20) {
-            Object.assign(flake, makeFlake(false));
-            if (flake.x < 0 || flake.x > width) flake.x = Math.random() * width;
+          flake.vx *= .92;
+          flake.x += flake.vx;
+          if (flake.y > height + flake.size || flake.x < -flake.size * 2 || flake.x > width + flake.size * 2) {
+            flake.y = -flake.size - Math.random() * 100;
+            flake.x = Math.random() * width;
+            flake.vx = 0;
           }
 
-          ctx.save();
-          ctx.translate(flake.x, flake.y);
-          ctx.rotate(flake.rotation);
-          ctx.fillStyle = 'rgba(235,246,255,' + (.38 + flake.radius / 5) + ')';
-          ctx.shadowColor = 'rgba(210,235,255,.55)';
-          ctx.shadowBlur = flake.radius * 3;
-          ctx.beginPath();
-          ctx.arc(0, 0, flake.radius, 0, Math.PI * 2);
-          ctx.fill();
-          ctx.restore();
+          flake.element.style.transform =
+            'translate3d(' + flake.x + 'px,' + flake.y + 'px,0) rotate(' + flake.rotation + 'deg)';
         }
-        requestAnimationFrame(draw);
+        requestAnimationFrame(animateSnow);
       }
-      requestAnimationFrame(draw);
+      requestAnimationFrame(animateSnow);
     })();
   </script>
 
