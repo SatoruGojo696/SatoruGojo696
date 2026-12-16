@@ -160,7 +160,6 @@ export function renderPage(gamesContainer, games, currentSort, searchInput, load
             rowDiv.appendChild(card);
 
             setTimeout(() => {
-                card.style.transition = 'opacity 0.35s ease, transform 0.35s ease';
                 card.style.opacity = 1;
                 card.style.transform = 'translateY(0)';
             }, (r * columns + idx) * 50);
