@@ -48,6 +48,9 @@
       <button class="favorites-button" id="favoritesButton" type="button" aria-label="Show Favorites" aria-pressed="false">
         ★ Favorites
       </button>
+      <button class="site-tool-button random-picker-button" id="randomPickerButton" type="button" aria-label="Open random game picker">
+        🎡 Random Game
+      </button>
       <div class="search-bar">
         <i class="fas fa-search"></i>
         <input type="text" placeholder="Search games..." id="search">
@@ -69,6 +72,22 @@
 
     <div class="games-container" id="games"></div>
 
+    <div class="wheel-overlay" id="wheelOverlay" hidden>
+      <section class="wheel-modal" role="dialog" aria-modal="true" aria-labelledby="wheelTitle">
+        <button class="wheel-close" id="wheelClose" type="button" aria-label="Close random game picker">×</button>
+        <h2 id="wheelTitle">🎡 Random Game Picker</h2>
+        <p class="wheel-subtitle">Give the wheel a spin and see what you’ll play.</p>
+        <div class="wheel-stage">
+          <div class="wheel-pointer" aria-hidden="true"></div>
+          <canvas id="gameWheel" width="900" height="900" aria-label="Wheel containing all available games"></canvas>
+        </div>
+        <p class="wheel-result" id="wheelResult" aria-live="polite">Ready when you are.</p>
+        <div class="wheel-actions">
+          <button class="wheel-spin-button" id="wheelSpinButton" type="button" disabled>Spin the Wheel</button>
+          <button class="wheel-play-button" id="wheelPlayButton" type="button" hidden>Play This Game</button>
+        </div>
+      </section>
+    </div>
     <div class="announcement-overlay" id="announcementOverlay" hidden>
       <div class="announcement-modal" role="dialog" aria-modal="true" aria-labelledby="announcementTitle">
         <button class="announcement-close" id="announcementClose" type="button" aria-label="Close announcements">×</button>
