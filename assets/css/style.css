@@ -379,3 +379,154 @@ body::before {
     background-repeat: no-repeat;
     background-attachment: fixed;
 }
+
+
+/* Interactive game-card sparkle effects */
+.game-card {
+    isolation: isolate;
+    overflow: hidden;
+    will-change: transform, box-shadow;
+    transition: transform 320ms cubic-bezier(.2,.8,.2,1), box-shadow 320ms ease, opacity 300ms ease, filter 320ms ease;
+}
+
+.game-card > img,
+.game-card > h3,
+.game-card > .ribbon,
+.game-card > .favorite-button {
+    position: relative;
+    z-index: 2;
+}
+
+.game-card::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    opacity: 0;
+    background: linear-gradient(115deg, transparent 20%, rgba(255,255,255,.10) 42%, transparent 62%);
+    transform: translateX(-120%);
+    transition: opacity 250ms ease;
+}
+
+.game-card:hover {
+    transform: translateY(-8px) scale(1.035) !important;
+    box-shadow: 0 14px 30px rgba(0,0,0,.62), 0 0 0 1px rgba(160,210,255,.28), 0 0 22px rgba(91,170,255,.22);
+    filter: brightness(1.08);
+}
+
+.game-card:hover::after {
+    opacity: 1;
+    animation: card-sheen 850ms ease forwards;
+}
+
+.game-card:hover img { transform: scale(1.075); }
+
+.card-sparkle-layer {
+    position: absolute;
+    inset: 0;
+    z-index: 4;
+    overflow: hidden;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 180ms ease;
+}
+
+.game-card:hover .card-sparkle-layer,
+.game-card:focus-visible .card-sparkle-layer { opacity: 1; }
+
+.ambient-sparkle {
+    position: absolute;
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: #e9f7ff;
+    box-shadow: 0 0 6px 2px rgba(151,211,255,.85), 0 0 13px rgba(102,177,255,.65);
+    opacity: 0;
+}
+
+.ambient-sparkle::before,
+.ambient-sparkle::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    background: inherit;
+    border-radius: 2px;
+    transform: translate(-50%,-50%);
+}
+.ambient-sparkle::before { width: 1px; height: 13px; }
+.ambient-sparkle::after { width: 13px; height: 1px; }
+
+.ambient-sparkle:nth-child(1) { left: 12%; top: 17%; animation: ambient-twinkle 1.8s ease-in-out infinite .1s; }
+.ambient-sparkle:nth-child(2) { left: 83%; top: 22%; animation: ambient-twinkle 2.1s ease-in-out infinite .6s; }
+.ambient-sparkle:nth-child(3) { left: 7%; top: 66%; animation: ambient-twinkle 1.7s ease-in-out infinite .9s; }
+.ambient-sparkle:nth-child(4) { left: 91%; top: 72%; animation: ambient-twinkle 2s ease-in-out infinite .3s; }
+.ambient-sparkle:nth-child(5) { left: 48%; top: 8%; animation: ambient-twinkle 2.2s ease-in-out infinite 1.1s; }
+.ambient-sparkle:nth-child(6) { left: 28%; top: 88%; animation: ambient-twinkle 1.9s ease-in-out infinite .4s; }
+.ambient-sparkle:nth-child(7) { left: 72%; top: 91%; animation: ambient-twinkle 2.3s ease-in-out infinite .8s; }
+.ambient-sparkle:nth-child(8) { left: 57%; top: 57%; animation: ambient-twinkle 1.8s ease-in-out infinite 1.3s; }
+.ambient-sparkle:nth-child(9) { left: 22%; top: 42%; animation: ambient-twinkle 2s ease-in-out infinite .7s; }
+
+.mouse-sparkle {
+    position: absolute;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #f4fbff;
+    box-shadow: 0 0 7px 2px rgba(160,220,255,.95), 0 0 15px rgba(90,170,255,.7);
+    transform: translate(-50%,-50%) scale(.3);
+    animation: mouse-sparkle-drift 650ms ease-out forwards;
+}
+.mouse-sparkle::before,
+.mouse-sparkle::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    background: #eaf8ff;
+    border-radius: 2px;
+    transform: translate(-50%,-50%);
+}
+.mouse-sparkle::before { width: 1px; height: 17px; }
+.mouse-sparkle::after { width: 17px; height: 1px; }
+
+.mouse-sparkle.ripple {
+    width: 9px;
+    height: 9px;
+    background: transparent;
+    border: 1px solid rgba(190,230,255,.95);
+    box-shadow: 0 0 8px rgba(116,190,255,.65);
+    animation: sparkle-ripple 620ms ease-out forwards;
+}
+.mouse-sparkle.ripple::before,
+.mouse-sparkle.ripple::after { display: none; }
+
+@keyframes ambient-twinkle {
+    0%, 100% { opacity: 0; transform: scale(.45) rotate(0deg); }
+    45%, 60% { opacity: .95; transform: scale(1) rotate(45deg); }
+}
+@keyframes mouse-sparkle-drift {
+    0% { opacity: 0; transform: translate(-50%,-50%) scale(.25) rotate(0deg); }
+    20% { opacity: 1; }
+    100% {
+        opacity: 0;
+        transform: translate(calc(-50% + var(--sparkle-drift-x)), calc(-50% + var(--sparkle-drift-y))) scale(.05) rotate(90deg);
+    }
+}
+@keyframes sparkle-ripple {
+    0% { opacity: .9; transform: translate(-50%,-50%) scale(.25); }
+    100% { opacity: 0; transform: translate(-50%,-50%) scale(3.8); }
+}
+@keyframes card-sheen { to { transform: translateX(120%); } }
+
+.game-card:focus-visible { outline: 2px solid rgba(164,216,255,.95); outline-offset: 4px; }
+
+@media (prefers-reduced-motion: reduce) {
+    .game-card,
+    .game-card *,
+    .game-card::after {
+        animation: none !important;
+        transition-duration: .01ms !important;
+    }
+}
