@@ -122,7 +122,7 @@ export function renderPage(gamesContainer, games, currentSort, searchInput, open
                 if (saved.has(game.name)) saved.delete(game.name);
                 else saved.add(game.name);
                 localStorage.setItem("Vertex3.favorites", JSON.stringify([...saved]));
-                renderPage(gamesContainer, games, currentSort, searchInput, loadGame, currentPage, perPage);
+                renderPage(gamesContainer, games, currentSort, searchInput, openGameDetails, currentPage, perPage);
             };
             card.appendChild(favoriteButton);
 
