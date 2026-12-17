@@ -365,18 +365,19 @@
       document.querySelectorAll(".filter").forEach(item=>item.classList.toggle("active",item===button));
       renderPublic();
     }));
-    document.getElementById("draftForm").addEventListener("submit",event=>{
+    document.getElementById("publicForm").addEventListener("submit", event => {
       event.preventDefault();
-      const name=document.getElementById("draftName").value.trim();
-      const url=document.getElementById("draftUrl").value.trim();
-      const icon=document.getElementById("draftIcon").value.trim();
-      if(!name||!url)return;
-      drafts.push({id:Date.now().toString(36),name,url,icon});
-      saveStore(DRAFTS_KEY,drafts); event.target.reset(); renderDev();
+      const game = gameFromForm("public");
+      if (!game.name || !game.url) return;
+      publicGames.unshift(game);
+      savePublicGames(); event.target.reset(); renderPublic(); updateStats();
     });
-    document.getElementById("exportDrafts").addEventListener("click",()=>{
-      const blob=new Blob([JSON.stringify(drafts,null,2)],{type:"application/json"});
-      const link=document.createElement("a"); link.href=URL.createObjectURL(blob); link.download="vertex3-dev-drafts.json"; link.click(); URL.revokeObjectURL(link.href);
+    document.getElementById("devForm").addEventListener("submit", event => {
+      event.preventDefault();
+      const game = gameFromForm("dev");
+      if (!game.name || !game.url) return;
+      devGames.push(game);
+      saveDevGames(); event.target.reset(); renderDev();
     });
     document.getElementById("clearResults").addEventListener("click",()=>{
       if(!confirm("Clear all saved game test results in this browser?"))return;
