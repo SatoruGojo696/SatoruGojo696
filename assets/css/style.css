@@ -1252,3 +1252,47 @@ main {
         border-image-width: 20px;
     }
 }
+
+
+/* Slow, lightweight ambient atmosphere behind the page content. */
+body::after {
+    content: "";
+    position: fixed;
+    inset: -18%;
+    z-index: 1;
+    pointer-events: none;
+    opacity: .58;
+    background:
+        radial-gradient(ellipse at 18% 28%, rgba(35, 105, 170, .22), transparent 42%),
+        radial-gradient(ellipse at 78% 24%, rgba(115, 57, 150, .16), transparent 40%),
+        radial-gradient(ellipse at 58% 82%, rgba(20, 125, 145, .15), transparent 43%),
+        radial-gradient(circle, rgba(220, 238, 255, .34) 0 1px, transparent 1.5px) 0 0 / 94px 94px,
+        radial-gradient(circle, rgba(145, 190, 255, .22) 0 1px, transparent 1.5px) 43px 51px / 137px 137px;
+    background-size: auto, auto, auto, 94px 94px, 137px 137px;
+    animation: vertex-atmosphere-drift 42s ease-in-out infinite alternate;
+    will-change: background-position;
+}
+main > * {
+    position: relative;
+    z-index: 2;
+}
+@keyframes vertex-atmosphere-drift {
+    0% {
+        background-position: 0 0, 0 0, 0 0, 0 0, 43px 51px;
+    }
+    100% {
+        background-position: 7% 5%, -6% 8%, 5% -7%, 34px 22px, 68px 83px;
+    }
+}
+@media (prefers-reduced-motion: reduce) {
+    body::after {
+        animation: none;
+        will-change: auto;
+    }
+}
+@media (max-width: 700px) {
+    body::after {
+        opacity: .38;
+        animation-duration: 58s;
+    }
+}
