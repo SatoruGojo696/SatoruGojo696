@@ -7,7 +7,7 @@
 // removes comments from JSONC files before parsing (thanks html for not supporting JSONC out of the gate) (maybe in HTML6🙏)
 import * as JSONC from './jsonc.js';
 
-import { renderPage, getGamesPerPage, getSortedGames } from './Page.js?v=christmas-card-refresh-1';
+import { renderPage, getGamesPerPage, getSortedGames, emitParticleBurst } from './Page.js?v=card-effects-2';
 import { renderPagination } from './Pagination.js';
 import { loadGame, deleteFrame, getIframe } from './GameLoader.js';
 import { SITE_BACKGROUND } from './site-config.js';
@@ -88,6 +88,13 @@ function syncDetailsFavoriteButton() {
             : "Add " + selectedDetailsGame.name + " to favorites"
     );
 }
+
+// Give every ordinary button a quick sparkle burst on activation.
+document.addEventListener('click', event => {
+    const button = event.target.closest('button');
+    if (!button || button.disabled || button.classList.contains('favorite-button') || button.classList.contains('game-details-favorite')) return;
+    emitParticleBurst(button, { symbols: ['✦', '✧', '✨', '⋆'], count: 7, distance: 54 });
+});
 
 searchInput.addEventListener('input', refresh);
 window.addEventListener('resize', refresh);
@@ -206,7 +213,10 @@ gameDetailsFavorite?.addEventListener('click', () => {
     if (!selectedDetailsGame) return;
     const favorites = getFavorites();
     if (favorites.has(selectedDetailsGame.name)) favorites.delete(selectedDetailsGame.name);
-    else favorites.add(selectedDetailsGame.name);
+    else {
+        favorites.add(selectedDetailsGame.name);
+        emitParticleBurst(gameDetailsFavorite, { symbols: ['⭐', '🌟', '✨', '💫'], count: 13, distance: 82, star: true });
+    }
     localStorage.setItem("Vertex3.favorites", JSON.stringify([...favorites]));
     syncDetailsFavoriteButton();
     refresh();
