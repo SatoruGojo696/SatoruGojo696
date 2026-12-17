@@ -14,7 +14,7 @@
     Also supports offline mode
 */
 
-const CACHE_NAME = 'VERTEX_CACHE';
+const CACHE_NAME = 'VERTEX_CACHE_game_visibility_1';
 
 // precache index page
 const PRECACHE_URLS = [
