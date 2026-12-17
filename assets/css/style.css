@@ -1231,3 +1231,24 @@ main {
 @media (prefers-reduced-motion: reduce) {
     .game-library-grid .game-card { animation: none; transition-duration: .01ms; }
 }
+
+
+/* Use the uploaded festive ribbon artwork as the enlarged game-card frame. */
+.game-details-card {
+    border: 26px solid transparent;
+    border-image-source: url("../../icon/fasfas%20(1).png");
+    border-image-slice: 24%;
+    border-image-width: 26px;
+    border-image-repeat: stretch;
+    border-radius: 0;
+    background-clip: padding-box;
+}
+.game-details-christmas-ribbon {
+    display: none;
+}
+@media (max-width: 520px) {
+    .game-details-card {
+        border-width: 20px;
+        border-image-width: 20px;
+    }
+}
