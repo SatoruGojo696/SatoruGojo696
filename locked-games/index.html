@@ -217,12 +217,12 @@
     function gameUrl(game, isDev) {
       const path = String(game.url || "");
       if (/^(https?:|mailto:|\$)/i.test(path)) return path;
-      return isDev ? new URL(path, location.href).href : rootUrl(path);
+      return rootUrl(path);
     }
     function iconUrl(game, isDev) {
       const path = game.icon || "../icon/web-port.svg";
       if (/^(https?:|data:)/i.test(path)) return path;
-      return isDev ? new URL(path, location.href).href : rootUrl(path);
+      return rootUrl(path);
     }
     function setResult(key, status, note) {
       results[key] = { status, note, checkedAt: new Date().toISOString() };
@@ -381,6 +381,7 @@
       event.preventDefault();
       const game = gameFromForm("public");
       if (!game.name || !game.url) return;
+      if (publicGames.some(item => item.name.toLowerCase() === game.name.toLowerCase())) { alert("A public game with that name already exists."); return; }
       publicGames.unshift(game);
       savePublicGames(); event.target.reset(); renderPublic(); updateStats();
     });
@@ -388,11 +389,12 @@
       event.preventDefault();
       const game = gameFromForm("dev");
       if (!game.name || !game.url) return;
+      if (devGames.some(item => item.name.toLowerCase() === game.name.toLowerCase())) { alert("A DEV game with that name already exists."); return; }
       devGames.push(game);
       saveDevGames(); event.target.reset(); renderDev();
     });
     document.getElementById("exportPublic").addEventListener("click", () => showExport("content.jsonc", { games: publicGames }));
-    document.getElementById("exportDrafts").addEventListener("click", () => showExport("locked-games/games.json", devGames.concat(drafts)));
+    document.getElementById("exportDrafts").addEventListener("click", () => showExport("locked-games/games.json", devGames.concat(drafts.map(item => ({name:item.name,url:item.url,icon:item.icon || "icon/web-port.svg"})))));
     document.getElementById("closeExport").addEventListener("click", () => document.getElementById("exportPanel").classList.add("hidden"));
     document.getElementById("clearResults").addEventListener("click",()=>{
       if(!confirm("Clear all saved game test results in this browser?"))return;
