@@ -49,7 +49,9 @@ async function verifySession(token, secret) {
 }
 function base64Utf8(value) {
   const bytes = encoder.encode(value);
-  return base64url(bytes).replace(/-/g, "+").replace(/_/g, "/");
+  let binary = "";
+  for (let i = 0; i < bytes.length; i += 0x8000) binary += String.fromCharCode(...bytes.subarray(i, i + 0x8000));
+  return btoa(binary);
 }
 function connectPage(token) {
   const safeToken = JSON.stringify(token);
