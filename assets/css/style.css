@@ -1482,3 +1482,15 @@ main > * {
     .vertex-burst-particle { display: none !important; }
     .game-library-grid .game-card::before { transition: none; }
 }
+
+
+/* DEV console button */
+.locked-games-button {
+    border-color: rgba(142, 203, 255, .24);
+    background: linear-gradient(135deg, rgba(39, 75, 105, .92), rgba(31, 43, 61, .96));
+    color: #dceeff;
+}
+.locked-games-button:hover {
+    background: linear-gradient(135deg, rgba(54, 99, 135, .98), rgba(39, 55, 77, .98));
+    box-shadow: 0 7px 22px rgba(60, 132, 184, .2);
+}
