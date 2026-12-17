@@ -53,8 +53,16 @@
     .row-actions .works { color:var(--green); } .row-actions .broken { color:var(--red); }
     .empty { padding:26px; text-align:center; color:var(--muted); border:1px dashed var(--line); border-radius:14px; grid-column:1/-1; }
     .form-grid { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
-    .form-grid input { width:100%; }
+    .form-grid input, .form-grid textarea { width:100%; }
+    .form-grid textarea { min-height:82px; resize:vertical; padding:12px 14px; border:1px solid var(--line); border-radius:10px; background:#101620; color:white; font:inherit; }
     .form-grid .wide { grid-column:1/-1; }
+    .form-grid label { display:flex; align-items:center; gap:9px; color:var(--muted); font-size:.88rem; }
+    .form-grid input[type=checkbox] { width:auto; accent-color:#8ecbff; }
+    .game-row.is-hidden { border-color:rgba(243,207,131,.45); background:rgba(110,83,31,.10); }
+    .status.hidden-status { color:var(--gold); }
+    .row-actions .hide-game { color:var(--gold); }
+    .row-actions .remove-game { color:#ffc0c0; }
+    .save-state { color:var(--green); font-size:.8rem; }
     .help { color:var(--muted); font-size:.82rem; line-height:1.55; }
     .footer { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; margin-top:22px; }
     a { color:var(--blue); }
@@ -80,32 +88,49 @@
         <div class="top-actions"><button id="refreshAll">↻ Refresh data</button><button id="lock" class="danger">Lock console</button></div>
       </header>
 
-      <div class="notice"><strong>Heads-up:</strong> This is a convenience gate, not real security. The site is hosted from a public repository, so anything committed here (including game links and assets) can still be viewed publicly. Draft games saved in this browser stay local until you export or add them to the repository.</div>
+      <div class="notice"><strong>Heads-up:</strong> This is a convenience gate, not real security. Changes you make here are saved in this browser first. Export the updated game-list files and upload them to GitHub to publish changes for everyone.</div>
 
       <section class="stats" aria-label="Game status summary">
-        <div class="stat"><strong id="totalCount">—</strong><span>Public games</span></div>
+        <div class="stat"><strong id="totalCount">—</strong><span>Public games (including hidden)</span></div>
         <div class="stat"><strong id="workingCount">0</strong><span>Marked working</span></div>
         <div class="stat"><strong id="brokenCount">0</strong><span>Marked broken</span></div>
         <div class="stat"><strong id="untestedCount">0</strong><span>Needs checking</span></div>
       </section>
 
       <section class="panel">
+        <div class="panel-head"><div><h2>🗂️ Public Game Manager</h2><div class="help">Add games, hide broken ones from visitors while you fix them, or remove entries. Changes stay in this browser until you export and upload the public list.</div></div><div class="toolbar"><span id="publicSaveState" class="save-state">Browser copy ready</span><button id="exportPublic" class="primary">↓ Export content.jsonc</button></div></div>
+        <form id="publicForm" class="form-grid">
+          <input id="publicName" required maxlength="100" placeholder="Game name">
+          <input id="publicUrl" required placeholder="Game URL or site-relative path">
+          <input id="publicIcon" placeholder="Icon path or image URL (optional)">
+          <input id="publicCategory" placeholder="Category / genre (optional)">
+          <textarea id="publicDescription" class="wide" maxlength="600" placeholder="Short game description (optional)"></textarea>
+          <label class="wide"><input id="publicNew" type="checkbox"> Mark this game as NEW</label>
+          <button class="primary wide" type="submit">＋ Add to public games</button>
+        </form>
+        <p class="help">For local games, use paths such as <code>games/my-game/</code>. For hosted games, use the full <code>https://</code> link. Icons can use paths such as <code>icon/my-icon.png</code>.</p>
+      </section>
+
+      <section class="panel">
         <div class="panel-head"><div><h2>🧪 Public game test bench</h2><div class="help">Quick checks can confirm that a local game page responds. They cannot prove the game itself works; use the manual verdict buttons after opening it.</div></div>
           <div class="toolbar"><input id="gameSearch" type="search" placeholder="Find a game…" aria-label="Find a public game"><button id="runChecks" class="primary">Run quick checks</button></div>
         </div>
-        <div class="toolbar" style="margin-bottom:14px"><button data-filter="all" class="filter active">All</button><button data-filter="working" class="filter">Working</button><button data-filter="broken" class="filter">Broken</button><button data-filter="untested" class="filter">Needs checking</button></div>
+        <div class="toolbar" style="margin-bottom:14px"><button data-filter="all" class="filter active">All</button><button data-filter="working" class="filter">Working</button><button data-filter="broken" class="filter">Broken</button><button data-filter="untested" class="filter">Needs checking</button><button data-filter="hidden" class="filter">Hidden</button></div>
         <div id="publicGames" class="game-list"><div class="empty">Loading public games…</div></div>
       </section>
 
       <section class="panel">
-        <div class="panel-head"><div><h2>🔒 DEV / unpublished games</h2><div class="help">Games in the existing DEV folder plus private drafts saved only in this browser.</div></div><button id="exportDrafts">Export draft list</button></div>
-        <form id="draftForm" class="form-grid">
-          <input id="draftName" required maxlength="80" placeholder="Game name">
-          <input id="draftUrl" required placeholder="Game URL or site-relative path">
-          <input id="draftIcon" class="wide" placeholder="Icon path or image URL (optional)">
+        <div class="panel-head"><div><h2>🔒 DEV / unpublished games</h2><div class="help">Add and organize games that should stay out of the public library. Export the complete DEV list when you're ready to publish the file.</div></div><button id="exportDrafts">↓ Export games.json</button></div>
+        <form id="devForm" class="form-grid">
+          <input id="devName" required maxlength="100" placeholder="Game name">
+          <input id="devUrl" required placeholder="Game URL or site-relative path">
+          <input id="devIcon" placeholder="Icon path or image URL (optional)">
+          <input id="devCategory" placeholder="Category / genre (optional)">
+          <textarea id="devDescription" class="wide" maxlength="600" placeholder="Short game description (optional)"></textarea>
+          <label class="wide"><input id="devNew" type="checkbox"> Mark this game as NEW</label>
           <button class="primary wide" type="submit">＋ Add unpublished game</button>
         </form>
-        <p class="help">Drafts are stored in this browser's local storage, not uploaded to GitHub. Use “Export draft list” to download a JSON file you can add to the project later.</p>
+        <p class="help">This list is saved in this browser until you export <code>games.json</code> and upload it to <code>locked-games/games.json</code>.</p>
         <div id="devGames" class="game-list"><div class="empty">Loading DEV games…</div></div>
       </section>
 
@@ -116,7 +141,7 @@
           <button id="clearResults" class="danger">Clear test results</button>
           <button id="downloadReport">↓ Download test report</button>
         </div>
-        <p class="help">Test results and drafts are saved in this browser only. They do not change the live site's game list or files.</p>
+        <p class="help">Game-list edits and test results are saved in this browser only. Export the updated files and upload them to GitHub to apply changes to the live site.</p>
       </section>
       <div class="footer"><a href="../">← Back to Vertex 3</a><span class="help">DEV Console · Vertex 3</span></div>
     </main>
