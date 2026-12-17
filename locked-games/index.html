@@ -88,7 +88,19 @@
         <div class="top-actions"><button id="refreshAll">↻ Refresh data</button><button id="lock" class="danger">Lock console</button></div>
       </header>
 
-      <div class="notice"><strong>Heads-up:</strong> This is a convenience gate, not real security. Changes you make here are saved in this browser first. Export the updated game-list files and upload them to GitHub to publish changes for everyone.</div>
+      <section class="panel" id="publisherPanel">
+        <div class="panel-head"><div><h2>☁️ Automatic GitHub Publisher</h2><div class="help">Connect this console to your private Cloudflare Worker. Once connected, game-list edits are committed to GitHub automatically.</div></div><span id="publisherStatus" class="save-state">Not connected</span></div>
+        <div class="form-grid publisher-grid">
+          <input id="workerUrl" class="wide" type="url" placeholder="Cloudflare Worker URL (https://…workers.dev)">
+          <button id="connectPublisher" class="primary">Connect publisher</button>
+          <button id="disconnectPublisher">Disconnect</button>
+          <button id="publishPublic">Publish public list now</button>
+          <button id="publishDev">Publish DEV list now</button>
+        </div>
+        <p class="help">Sign-in happens through Cloudflare Access in a separate window. Your GitHub token stays in Cloudflare and is never sent to this page. The 4-digit console code is only a convenience gate.</p>
+      </section>
+
+      <div class="notice"><strong>Heads-up:</strong> Without a connected publisher, edits stay in this browser. Connect the Cloudflare Worker above to publish changes automatically; the export buttons remain available as a backup.</div>
 
       <section class="stats" aria-label="Game status summary">
         <div class="stat"><strong id="totalCount">—</strong><span>Public games (including hidden)</span></div>
@@ -160,6 +172,10 @@
     const DRAFTS_KEY = "Vertex3.devDraftGames";
     const PUBLIC_EDITS_KEY = "Vertex3.publicGameEdits";
     const DEV_EDITS_KEY = "Vertex3.devGameEdits";
+    const PUBLISHER_URL_KEY = "Vertex3.publisherUrl";
+    let publisherToken = "";
+    let autoPublishTimer = null;
+    let authMessageHandler = null;
     const gate = document.getElementById("gate");
     const devSection = document.getElementById("devSection");
     const codeInput = document.getElementById("code");
@@ -178,8 +194,81 @@
       saveStore(PUBLIC_EDITS_KEY, publicGames);
       const state = document.getElementById("publicSaveState");
       if (state) state.textContent = "Saved in this browser";
+      scheduleAutoPublish("public");
     }
-    function saveDevGames() { saveStore(DEV_EDITS_KEY, devGames); }
+    function saveDevGames() {
+      saveStore(DEV_EDITS_KEY, devGames);
+      scheduleAutoPublish("dev");
+    }
+    function setPublisherStatus(message, isError = false) {
+      const status = document.getElementById("publisherStatus");
+      if (status) { status.textContent = message; status.style.color = isError ? "var(--red)" : "var(--green)"; }
+    }
+    function publisherEndpoint() {
+      return document.getElementById("workerUrl").value.trim().replace(/\/+$/, "");
+    }
+    function connectPublisher() {
+      const endpoint = publisherEndpoint();
+      if (!endpoint) { setPublisherStatus("Enter your Cloudflare Worker URL first.", true); return; }
+      let workerOrigin;
+      try {
+        const parsed = new URL(endpoint);
+        if (parsed.protocol !== "https:") throw new Error("The Worker URL must use HTTPS.");
+        workerOrigin = parsed.origin;
+      } catch (err) { setPublisherStatus(err.message || "Enter a valid Worker URL.", true); return; }
+      localStorage.setItem(PUBLISHER_URL_KEY, endpoint);
+      if (authMessageHandler) window.removeEventListener("message", authMessageHandler);
+      authMessageHandler = event => {
+        if (event.origin !== workerOrigin || event.data?.type !== "vertex3-publisher-auth" || typeof event.data.token !== "string") return;
+        publisherToken = event.data.token;
+        window.removeEventListener("message", authMessageHandler);
+        authMessageHandler = null;
+        setPublisherStatus("Connected · automatic publishing enabled");
+      };
+      window.addEventListener("message", authMessageHandler);
+      const popup = window.open(endpoint + "/connect", "vertex3PublisherLogin", "popup,width=520,height=680");
+      if (!popup) {
+        window.removeEventListener("message", authMessageHandler);
+        authMessageHandler = null;
+        setPublisherStatus("Popup blocked. Allow popups for this site and try again.", true);
+        return;
+      }
+      setPublisherStatus("Waiting for Cloudflare Access sign-in…");
+    }
+    function disconnectPublisher() {
+      publisherToken = "";
+      setPublisherStatus("Disconnected · edits stay local");
+    }
+    function listPayload(kind) {
+      if (kind === "public") return {path:"content.jsonc",data:{games:publicGames}};
+      return {path:"locked-games/games.json",data:devGames.concat(drafts.map(item => ({name:item.name,url:item.url,icon:item.icon || "icon/web-port.svg"})))};
+    }
+    async function publishList(kind) {
+      if (!publisherToken) { setPublisherStatus("Connect the publisher before saving to GitHub.", true); return; }
+      const endpoint = publisherEndpoint();
+      const item = listPayload(kind);
+      try {
+        const response = await fetch(endpoint + "/publish", {
+          method:"POST",
+          headers:{"Content-Type":"application/json","Authorization":"Bearer " + publisherToken},
+          body:JSON.stringify({path:item.path,content:JSON.stringify(item.data,null,2)})
+        });
+        const result = await response.json().catch(() => ({}));
+        if (!response.ok || !result.ok) {
+          if (response.status === 401) publisherToken = "";
+          throw new Error(result.error || "GitHub rejected the update.");
+        }
+        setPublisherStatus((kind === "public" ? "Public list" : "DEV list") + " committed · site deployment started");
+      } catch (err) { setPublisherStatus("Publish failed: " + (err.message || "Unknown error"), true); }
+    }
+    function scheduleAutoPublish(kind) {
+      if (!publisherToken) {
+        setPublisherStatus("Not connected · changes saved in this browser");
+        return;
+      }
+      clearTimeout(autoPublishTimer);
+      autoPublishTimer = setTimeout(() => publishList(kind), 900);
+    }
     function showExport(filename, data) {
       document.getElementById("exportTitle").textContent = "Export " + filename;
       document.getElementById("exportOutput").value = JSON.stringify(data, null, 2);
@@ -397,6 +486,11 @@
       saveDevGames(); event.target.reset(); renderDev();
     });
     document.getElementById("exportPublic").addEventListener("click", () => showExport("content.jsonc", { games: publicGames }));
+    document.getElementById("workerUrl").value = localStorage.getItem(PUBLISHER_URL_KEY) || "";
+    document.getElementById("connectPublisher").addEventListener("click", connectPublisher);
+    document.getElementById("disconnectPublisher").addEventListener("click", disconnectPublisher);
+    document.getElementById("publishPublic").addEventListener("click", () => publishList("public"));
+    document.getElementById("publishDev").addEventListener("click", () => publishList("dev"));
     document.getElementById("resetPublic").addEventListener("click", () => {
       if (!confirm("Discard browser-only public game edits and reload content.jsonc from the repository?")) return;
       localStorage.removeItem(PUBLIC_EDITS_KEY); loadData();
