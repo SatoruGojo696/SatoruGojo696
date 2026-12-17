@@ -2,19 +2,34 @@ Sponsered by Vertex III
 
 # Vertex 3 Announcements
 
-## 🎄 Christmas Update — Vertex 3
+## ✨ Latest Update — The Library Gets a Glow-Up
 
-The Christmas refresh is here! The game library has a cleaner, more polished layout with redesigned game cards, improved spacing, and a responsive grid that adjusts to different screen sizes.
+Welcome back! Vertex 3 has received another round of polish, with extra details throughout the game library and more satisfying little interactions.
 
 **What's new:**
-- **Refreshed game library:** Game cards now have a more consistent design, improved artwork presentation, smoother hover effects, and clearer game titles.
-- **Festive details popup:** Enlarged game cards now feature a candy-cane ribbon for the Christmas season.
-- **Game descriptions:** All 242 games now have descriptions explaining what each game is about.
-- **Favorites on details cards:** You can favorite or unfavorite a game directly from its enlarged details card, just like on the regular game cards.
-- **Random game picker:** Spin the wheel to choose a game at random.
-- **Christmas styling:** Festive candy-cane colors, snowfall, and seasonal visual effects give the site a holiday look.
+- **Upgraded game cards:** Cleaner layouts, richer artwork, smoother hover effects, and clearer information make browsing the library feel better.
+- **Game details cards:** Select a game to open its enlarged details panel, complete with its artwork, description, festive ribbon, and quick actions.
+- **Favorite celebrations:** Adding a game to your favorites now sends a burst of little stars flying out from the favorite button. Removing a favorite stays simple and tidy.
+- **Button sparkles:** Buttons now give a small sparkle burst when clicked, adding a little feedback to your actions.
+- **Game information:** Cards can show whether a game is new, ready, or previously played, along with play counts and a category when available.
+- **Random game picker:** Spin the wheel when you cannot decide what to play.
+- **Christmas atmosphere:** Candy-cane styling, snowfall, and seasonal effects keep the holiday look going.
+
+**A quick note:** The announcements window appears when you first open the site so you can catch up on the latest changes. Close it with the × or the button at the bottom when you are ready to browse.
 
 Thanks for visiting Vertex 3, and happy holidays! If you spot a game that does not work or have a suggestion for the site, feel free to let me know.
+
+---
+
+## 🎄 Previous Update — Christmas Refresh
+
+The Christmas refresh introduced a cleaner game library, redesigned game cards, improved spacing, and a responsive grid that adjusts to different screen sizes.
+
+- Enlarged game details cards gained a candy-cane ribbon.
+- Game descriptions were added throughout the library.
+- Favorites became available directly from the enlarged details card.
+- The random game picker arrived.
+- Festive colors, snowfall, and seasonal visual effects gave the site its holiday look.
 
 ---
 
