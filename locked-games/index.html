@@ -163,6 +163,7 @@
       results[key] = { status, note, checkedAt: new Date().toISOString() };
       saveStore(RESULTS_KEY, results);
       renderPublic();
+      renderDev();
       updateStats();
     }
     function statusFor(key) { return results[key] || { status:"untested", note:"No manual result saved yet." }; }
@@ -235,6 +236,10 @@
       results[key] = {status:"checking",note:"Checking page response…"};
       saveStore(RESULTS_KEY,results); renderPublic();
       const url = gameUrl(game,false);
+      if (String(game.url || "").startsWith("$")) {
+        setResult(key,"untested","This game uses a special loader route. Open it and mark the result manually.");
+        return;
+      }
       if (/^https?:/i.test(url) && new URL(url).origin !== location.origin) {
         setResult(key,"untested","External site: browser security prevents a reliable automated check. Open it and mark the result manually.");
         return;
@@ -252,7 +257,12 @@
     }
     document.getElementById("runChecks").addEventListener("click",async event=>{
       const button=event.currentTarget; button.disabled=true; button.textContent="Checking…";
-      for (const game of publicGames) await quickCheck(game);
+      let completed = 0;
+      for (let i = 0; i < publicGames.length; i += 8) {
+        await Promise.all(publicGames.slice(i, i + 8).map(quickCheck));
+        completed = Math.min(i + 8, publicGames.length);
+        button.textContent = "Checking " + completed + "/" + publicGames.length + "…";
+      }
       button.disabled=false; button.textContent="Run quick checks";
     });
     document.getElementById("gameSearch").addEventListener("input",renderPublic);
