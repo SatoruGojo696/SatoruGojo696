@@ -7,7 +7,7 @@
 // removes comments from JSONC files before parsing (thanks html for not supporting JSONC out of the gate) (maybe in HTML6🙏)
 import * as JSONC from './jsonc.js';
 
-import { renderPage, getGamesPerPage, getSortedGames } from './Page.js?v=game-details-2';
+import { renderPage, getGamesPerPage, getSortedGames } from './Page.js?v=game-details-3';
 import { renderPagination } from './Pagination.js';
 import { loadGame, deleteFrame, getIframe } from './GameLoader.js';
 import { SITE_BACKGROUND } from './site-config.js';
@@ -37,6 +37,7 @@ const gameDetailsRibbon = document.getElementById('gameDetailsRibbon');
 const gameDetailsTitle = document.getElementById('gameDetailsTitle');
 const gameDetailsDescription = document.getElementById('gameDetailsDescription');
 const gameDetailsPlay = document.getElementById('gameDetailsPlay');
+const gameDetailsFavorite = document.getElementById('gameDetailsFavorite');
 let selectedDetailsGame = null;
 let detailsClosing = false;
 let selectedWheelGame = null;
@@ -73,6 +74,20 @@ function getFavorites() {
 }
 
 function refresh() { update(1); }
+
+function syncDetailsFavoriteButton() {
+    if (!gameDetailsFavorite || !selectedDetailsGame) return;
+    const isFavorite = getFavorites().has(selectedDetailsGame.name);
+    gameDetailsFavorite.textContent = isFavorite ? "★ Favorited" : "☆ Favorite";
+    gameDetailsFavorite.classList.toggle("is-favorited", isFavorite);
+    gameDetailsFavorite.setAttribute("aria-pressed", String(isFavorite));
+    gameDetailsFavorite.setAttribute(
+        "aria-label",
+        isFavorite
+            ? "Remove " + selectedDetailsGame.name + " from favorites"
+            : "Add " + selectedDetailsGame.name + " to favorites"
+    );
+}
 
 searchInput.addEventListener('input', refresh);
 window.addEventListener('resize', refresh);
@@ -165,7 +180,8 @@ function openGameDetails(game, sourceCard) {
     gameDetailsImage.src = game.icon;
     gameDetailsImage.alt = game.name;
     gameDetailsTitle.textContent = game.name;
-    gameDetailsDescription.textContent = game.description || 'A description for this game has not been added yet.';
+    gameDetailsDescription.textContent = game.description || 'Explore this game, learn its mechanics, and complete its challenges.';
+    syncDetailsFavoriteButton();
     gameDetailsRibbon.hidden = game.new !== "true";
     gameDetailsOverlay.hidden = false;
     gameDetailsOverlay.classList.remove('is-closing');
@@ -186,6 +202,15 @@ function closeGameDetails() {
         selectedDetailsGame = null;
     }, 240);
 }
+gameDetailsFavorite?.addEventListener('click', () => {
+    if (!selectedDetailsGame) return;
+    const favorites = getFavorites();
+    if (favorites.has(selectedDetailsGame.name)) favorites.delete(selectedDetailsGame.name);
+    else favorites.add(selectedDetailsGame.name);
+    localStorage.setItem("Vertex3.favorites", JSON.stringify([...favorites]));
+    syncDetailsFavoriteButton();
+    refresh();
+});
 gameDetailsClose?.addEventListener('click', closeGameDetails);
 gameDetailsOverlay?.addEventListener('click', event => {
     if (event.target === gameDetailsOverlay) closeGameDetails();
