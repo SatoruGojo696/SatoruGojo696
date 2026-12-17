@@ -110,7 +110,7 @@
       </section>
 
       <section class="panel">
-        <div class="panel-head"><div><h2>🗂️ Public Game Manager</h2><div class="help">Add games, hide broken ones from visitors while you fix them, or remove entries. Changes stay in this browser until you export and upload the public list.</div></div><div class="toolbar"><span id="publicSaveState" class="save-state">Browser copy ready</span><button id="resetPublic">↺ Reload repository copy</button><button id="exportPublic" class="primary">↓ Export content.jsonc</button></div></div>
+        <div class="panel-head"><div><h2>🗂️ Public Game Manager</h2><div class="help">Add games, hide broken ones from visitors while you fix them, or remove entries. Changes publish automatically when the Cloudflare publisher is connected.</div></div><div class="toolbar"><span id="publicSaveState" class="save-state">Browser copy ready</span><button id="resetPublic">↺ Reload repository copy</button><button id="exportPublic" class="primary">↓ Export content.jsonc</button></div></div>
         <form id="publicForm" class="form-grid">
           <input id="publicName" required maxlength="100" placeholder="Game name">
           <input id="publicUrl" required placeholder="Game URL or site-relative path">
@@ -214,6 +214,7 @@
       try {
         const parsed = new URL(endpoint);
         if (parsed.protocol !== "https:") throw new Error("The Worker URL must use HTTPS.");
+        if (!parsed.hostname.endsWith(".workers.dev")) throw new Error("Use your Cloudflare Worker's workers.dev URL.");
         workerOrigin = parsed.origin;
       } catch (err) { setPublisherStatus(err.message || "Enter a valid Worker URL.", true); return; }
       localStorage.setItem(PUBLISHER_URL_KEY, endpoint);
