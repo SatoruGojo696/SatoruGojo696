@@ -31,7 +31,7 @@
     }
   </script>
   <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
-  <link href="assets/css/style.css" rel="stylesheet" hreflang="en-US" type="text/css" crossorigin="anonymous">
+  <link href="assets/css/style.css?v=game-details-3" rel="stylesheet" hreflang="en-US" type="text/css" crossorigin="anonymous">
 </head>
 
 <body class="m-0 p-0 bg-darkgrey flex text-slate-200 h-full overflow-hidden">
@@ -97,7 +97,10 @@
         </div>
         <h2 id="gameDetailsTitle"></h2>
         <p class="game-details-description" id="gameDetailsDescription"></p>
-        <button class="game-details-play" id="gameDetailsPlay" type="button">▶ Play Game</button>
+        <div class="game-details-actions">
+          <button class="game-details-favorite" id="gameDetailsFavorite" type="button" aria-pressed="false">☆ Favorite</button>
+          <button class="game-details-play" id="gameDetailsPlay" type="button">▶ Play Game</button>
+        </div>
       </section>
     </div>
     <div class="announcement-overlay" id="announcementOverlay" hidden>
@@ -112,7 +115,7 @@
     </div>
     <div class="pagination" id="pagination"></div>
   </main>
-  <script src="src/main.js?v=game-details-2" type="module" defer></script>
+  <script src="src/main.js?v=game-details-3" type="module" defer></script>
   <script>
     (() => {
       const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
