@@ -98,7 +98,7 @@
       </section>
 
       <section class="panel">
-        <div class="panel-head"><div><h2>🗂️ Public Game Manager</h2><div class="help">Add games, hide broken ones from visitors while you fix them, or remove entries. Changes stay in this browser until you export and upload the public list.</div></div><div class="toolbar"><span id="publicSaveState" class="save-state">Browser copy ready</span><button id="exportPublic" class="primary">↓ Export content.jsonc</button></div></div>
+        <div class="panel-head"><div><h2>🗂️ Public Game Manager</h2><div class="help">Add games, hide broken ones from visitors while you fix them, or remove entries. Changes stay in this browser until you export and upload the public list.</div></div><div class="toolbar"><span id="publicSaveState" class="save-state">Browser copy ready</span><button id="resetPublic">↺ Reload repository copy</button><button id="exportPublic" class="primary">↓ Export content.jsonc</button></div></div>
         <form id="publicForm" class="form-grid">
           <input id="publicName" required maxlength="100" placeholder="Game name">
           <input id="publicUrl" required placeholder="Game URL or site-relative path">
@@ -120,7 +120,7 @@
       </section>
 
       <section class="panel">
-        <div class="panel-head"><div><h2>🔒 DEV / unpublished games</h2><div class="help">Add and organize games that should stay out of the public library. Export the complete DEV list when you're ready to publish the file.</div></div><button id="exportDrafts">↓ Export games.json</button></div>
+        <div class="panel-head"><div><h2>🔒 DEV / unpublished games</h2><div class="help">Add and organize games that should stay out of the public library. Export the complete DEV list when you're ready to publish the file.</div></div><button id="resetDev">↺ Reload repository copy</button><button id="exportDrafts">↓ Export games.json</button></div>
         <form id="devForm" class="form-grid">
           <input id="devName" required maxlength="100" placeholder="Game name">
           <input id="devUrl" required placeholder="Game URL or site-relative path">
@@ -250,6 +250,15 @@
       const broken = document.createElement("button"); broken.className = "broken"; broken.textContent = "✕ Broken"; broken.addEventListener("click", () => setResult(key,"broken","Manually tested and marked broken."));
       actions.append(open,works,broken);
       if (!isDev) {
+        const brokenHide = document.createElement("button");
+        brokenHide.className = "broken";
+        brokenHide.textContent = "✕ Broken + hide";
+        brokenHide.addEventListener("click", () => {
+          const target = publicGames.find(item => item.name === game.name);
+          if (target) { target.hidden = true; savePublicGames(); }
+          setResult(key, "broken", "Marked broken and hidden from the public library until fixed.");
+        });
+        actions.append(brokenHide);
         const hide = document.createElement("button");
         hide.className = "hide-game";
         hide.textContent = game.hidden ? "Show publicly" : "Hide from public";
@@ -394,6 +403,14 @@
       saveDevGames(); event.target.reset(); renderDev();
     });
     document.getElementById("exportPublic").addEventListener("click", () => showExport("content.jsonc", { games: publicGames }));
+    document.getElementById("resetPublic").addEventListener("click", () => {
+      if (!confirm("Discard browser-only public game edits and reload content.jsonc from the repository?")) return;
+      localStorage.removeItem(PUBLIC_EDITS_KEY); loadData();
+    });
+    document.getElementById("resetDev").addEventListener("click", () => {
+      if (!confirm("Discard browser-only DEV game edits and reload games.json from the repository?")) return;
+      localStorage.removeItem(DEV_EDITS_KEY); loadData();
+    });
     document.getElementById("exportDrafts").addEventListener("click", () => showExport("locked-games/games.json", devGames.concat(drafts.map(item => ({name:item.name,url:item.url,icon:item.icon || "icon/web-port.svg"})))));
     document.getElementById("closeExport").addEventListener("click", () => document.getElementById("exportPanel").classList.add("hidden"));
     document.getElementById("clearResults").addEventListener("click",()=>{
