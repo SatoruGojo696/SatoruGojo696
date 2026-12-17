@@ -174,7 +174,7 @@
     const DEV_EDITS_KEY = "Vertex3.devGameEdits";
     const PUBLISHER_URL_KEY = "Vertex3.publisherUrl";
     let publisherToken = "";
-    let autoPublishTimer = null;
+    let autoPublishTimers = { public:null, dev:null };
     let authMessageHandler = null;
     const gate = document.getElementById("gate");
     const devSection = document.getElementById("devSection");
@@ -266,8 +266,8 @@
         setPublisherStatus("Not connected · changes saved in this browser");
         return;
       }
-      clearTimeout(autoPublishTimer);
-      autoPublishTimer = setTimeout(() => publishList(kind), 900);
+      clearTimeout(autoPublishTimers[kind]);
+      autoPublishTimers[kind] = setTimeout(() => publishList(kind), 900);
     }
     function showExport(filename, data) {
       document.getElementById("exportTitle").textContent = "Export " + filename;
