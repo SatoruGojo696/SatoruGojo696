@@ -152,6 +152,8 @@
     const SESSION_KEY = "Vertex3.lockedGamesUnlocked";
     const RESULTS_KEY = "Vertex3.devTestResults";
     const DRAFTS_KEY = "Vertex3.devDraftGames";
+    const PUBLIC_EDITS_KEY = "Vertex3.publicGameEdits";
+    const DEV_EDITS_KEY = "Vertex3.devGameEdits";
     const gate = document.getElementById("gate");
     const devSection = document.getElementById("devSection");
     const codeInput = document.getElementById("code");
@@ -166,6 +168,32 @@
 
     function readStore(key, fallback) { try { return JSON.parse(localStorage.getItem(key) || JSON.stringify(fallback)); } catch { return fallback; } }
     function saveStore(key, value) { localStorage.setItem(key, JSON.stringify(value)); }
+    function savePublicGames() {
+      saveStore(PUBLIC_EDITS_KEY, publicGames);
+      const state = document.getElementById("publicSaveState");
+      if (state) state.textContent = "Saved in this browser";
+    }
+    function saveDevGames() { saveStore(DEV_EDITS_KEY, devGames); }
+    function gameFromForm(prefix) {
+      const name = document.getElementById(prefix + "Name").value.trim();
+      const url = document.getElementById(prefix + "Url").value.trim();
+      const icon = document.getElementById(prefix + "Icon").value.trim();
+      const category = document.getElementById(prefix + "Category").value.trim();
+      const description = document.getElementById(prefix + "Description").value.trim();
+      const isNew = document.getElementById(prefix + "New").checked;
+      const game = { name, icon: icon || "icon/web-port.svg", url };
+      if (description) game.description = description;
+      if (category) game.category = category;
+      if (isNew) game.new = "true";
+      return game;
+    }
+    function downloadJson(filename, data) {
+      const blob = new Blob([JSON.stringify(data, null, 2) + "\\n"], {type:"application/json"});
+      const link = document.createElement("a");
+      const objectUrl = URL.createObjectURL(blob);
+      link.href = objectUrl; link.download = filename; link.click();
+      setTimeout(() => URL.revokeObjectURL(objectUrl), 1000);
+    }
     function showConsole() { gate.classList.add("hidden"); devSection.classList.remove("hidden"); loadData(); }
     function unlock() {
       if (!/^\d{4}$/.test(codeInput.value.trim())) { error.textContent = "Enter exactly 4 digits."; return; }
@@ -195,20 +223,56 @@
     function createGameRow(game, isDev) {
       const key = (isDev ? "dev:" : "public:") + game.name;
       const result = statusFor(key);
-      const row = document.createElement("article"); row.className = "game-row";
+      const row = document.createElement("article"); row.className = "game-row" + (!isDev && game.hidden ? " is-hidden" : "");
       const img = document.createElement("img"); img.loading = "lazy"; img.alt = ""; img.src = iconUrl(game,isDev); img.onerror = () => { img.src = rootUrl("icon/web-port.svg"); };
       const info = document.createElement("div"); info.className = "game-info";
       const name = document.createElement("strong"); name.textContent = game.name;
       const url = document.createElement("small"); url.textContent = game.url;
       const status = document.createElement("span"); status.className = "status " + (result.status === "working" ? "ok" : result.status === "broken" ? "bad" : result.status === "reachable" ? "ok" : result.status === "unreachable" ? "bad" : "manual");
       status.textContent = result.status === "working" ? "✓ MARKED WORKING" : result.status === "broken" ? "✕ MARKED BROKEN" : result.status === "reachable" ? "✓ PAGE RESPONDS · VERIFY GAME" : result.status === "unreachable" ? "✕ PAGE NOT FOUND" : result.status === "checking" ? "… CHECKING" : "○ NEEDS MANUAL CHECK";
+      if (!isDev && game.hidden) { status.className = "status hidden-status"; status.textContent = "◉ HIDDEN FROM PUBLIC"; }
       info.append(name,url,status);
       const actions = document.createElement("div"); actions.className = "row-actions";
       const open = document.createElement("button"); open.textContent = "↗ Test"; open.title = "Open this game in a new tab"; open.addEventListener("click", () => window.open(gameUrl(game,isDev), "_blank", "noopener,noreferrer"));
       const works = document.createElement("button"); works.className = "works"; works.textContent = "✓ Works"; works.addEventListener("click", () => setResult(key,"working","Manually tested and marked working."));
       const broken = document.createElement("button"); broken.className = "broken"; broken.textContent = "✕ Broken"; broken.addEventListener("click", () => setResult(key,"broken","Manually tested and marked broken."));
       actions.append(open,works,broken);
-      if (isDev && game.isDraft) { const remove = document.createElement("button"); remove.className = "danger"; remove.textContent = "Remove draft"; remove.addEventListener("click", () => { drafts = drafts.filter(item => item.id !== game.id); saveStore(DRAFTS_KEY,drafts); renderDev(); }); actions.append(remove); }
+      if (!isDev) {
+        const hide = document.createElement("button");
+        hide.className = "hide-game";
+        hide.textContent = game.hidden ? "Show publicly" : "Hide from public";
+        hide.addEventListener("click", () => {
+          const target = publicGames.find(item => item.name === game.name);
+          if (!target) return;
+          target.hidden = !target.hidden;
+          savePublicGames(); renderPublic(); updateStats();
+        });
+        const remove = document.createElement("button");
+        remove.className = "remove-game danger";
+        remove.textContent = "Remove";
+        remove.addEventListener("click", () => {
+          if (!confirm('Remove "' + game.name + '" from the public game list? This will be included in the next exported file.')) return;
+          publicGames = publicGames.filter(item => item.name !== game.name);
+          savePublicGames(); renderPublic(); updateStats();
+        });
+        actions.append(hide,remove);
+      } else {
+        const remove = document.createElement("button");
+        remove.className = "danger";
+        remove.textContent = "Remove";
+        remove.addEventListener("click", () => {
+          if (!confirm('Remove "' + game.name + '" from the DEV list?')) return;
+          if (game.isDraft) {
+            drafts = drafts.filter(item => item.id !== game.id);
+            saveStore(DRAFTS_KEY,drafts);
+          } else {
+            devGames = devGames.filter(item => item.name !== game.name);
+            saveDevGames();
+          }
+          renderDev();
+        });
+        actions.append(remove);
+      }
       const body = document.createElement("div"); body.style.minWidth = "0"; body.style.flex = "1"; body.append(info,actions);
       row.append(img,body); return row;
     }
@@ -219,6 +283,7 @@
         if (activeFilter === "working") return state === "working" || state === "reachable";
         if (activeFilter === "broken") return state === "broken" || state === "unreachable";
         if (activeFilter === "untested") return !["working","broken","reachable","unreachable"].includes(state);
+        if (activeFilter === "hidden") return !!game.hidden;
         return true;
       });
       publicContainer.replaceChildren();
@@ -247,8 +312,12 @@
         if (!publicResponse.ok || !devResponse.ok) throw new Error("Could not load one of the game lists.");
         const source = await publicResponse.text();
         const clean = source.replace(/\/\*[\s\S]*?\*\//g,"").replace(/^\s*\/\/.*$/gm,"");
-        publicGames = JSON.parse(clean).games || [];
-        devGames = await devResponse.json();
+        const parsedPublic = JSON.parse(clean);
+        const savedPublic = readStore(PUBLIC_EDITS_KEY, null);
+        publicGames = Array.isArray(savedPublic) ? savedPublic : (parsedPublic.games || []);
+        const savedDev = readStore(DEV_EDITS_KEY, null);
+        const loadedDev = await devResponse.json();
+        devGames = Array.isArray(savedDev) ? savedDev : loadedDev;
         renderPublic(); renderDev();
       } catch (err) {
         console.error(err);
