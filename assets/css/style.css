@@ -1296,3 +1296,147 @@ main > * {
         animation-duration: 58s;
     }
 }
+
+
+/* Polished game-card details and joyful click feedback. */
+.game-library-grid .game-card {
+    border-color: rgba(255,255,255,.105);
+    background:
+        radial-gradient(ellipse at 50% -18%, rgba(255,255,255,.09), transparent 58%),
+        linear-gradient(155deg, rgba(39,42,50,.99), rgba(16,18,23,.99) 78%);
+    box-shadow: 0 8px 22px rgba(0,0,0,.34), inset 0 1px 0 rgba(255,255,255,.055);
+}
+.game-library-grid .game-card::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    border-radius: inherit;
+    pointer-events: none;
+    opacity: 0;
+    background: linear-gradient(135deg, rgba(255,255,255,.13), transparent 34%, transparent 70%, rgba(255,255,255,.055));
+    transition: opacity 260ms ease;
+}
+.game-library-grid .game-card:hover::before { opacity: 1; }
+.game-library-grid .game-art-wrap {
+    flex-basis: 166px;
+    height: 166px;
+}
+.game-library-grid .game-art-wrap > img {
+    transform: scale(1.001);
+}
+.game-library-grid .game-card:hover .game-art-wrap > img {
+    transform: scale(1.09);
+    filter: saturate(1.16) contrast(1.035) brightness(1.09);
+}
+.game-library-grid .game-card > h3 {
+    padding: 11px 13px 5px;
+    min-height: 42px;
+}
+.game-card-meta {
+    position: relative;
+    z-index: 3;
+    min-height: 28px;
+    padding: 0 12px 11px;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    overflow: hidden;
+    color: rgba(226,230,238,.62);
+    font: 700 9px/1 Inter, sans-serif;
+    letter-spacing: .075em;
+    white-space: nowrap;
+}
+.game-card-status {
+    flex: 0 0 auto;
+    padding: 5px 7px;
+    border: 1px solid rgba(145,190,220,.18);
+    border-radius: 5px;
+    background: rgba(65,103,130,.16);
+    color: #b9d9ee;
+}
+.game-card-status.is-new {
+    border-color: rgba(235,93,103,.32);
+    background: rgba(166,37,50,.2);
+    color: #ffb8bd;
+}
+.game-card-play-count {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+.game-card-genre {
+    margin-left: auto;
+    min-width: 0;
+    max-width: 46%;
+    padding: 5px 7px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    border: 1px solid rgba(255,255,255,.1);
+    border-radius: 5px;
+    background: rgba(255,255,255,.045);
+    color: rgba(238,238,244,.72);
+}
+.game-library-grid .favorite-button {
+    width: 38px;
+    height: 38px;
+    display: grid;
+    place-items: center;
+    color: rgba(255,255,255,.94);
+    font-size: 22px;
+    transition: transform 180ms ease, background 180ms ease, color 180ms ease, box-shadow 180ms ease;
+}
+.game-library-grid .favorite-button.favorited {
+    color: #ffe16a;
+    border-color: rgba(255,224,106,.42);
+    background: rgba(47,37,15,.86);
+    box-shadow: 0 0 16px rgba(255,211,76,.16);
+}
+.game-library-grid .favorite-button:active { transform: scale(.88); }
+.game-library-grid .game-card.new::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    box-shadow: inset 0 0 0 1px rgba(224,74,85,.12);
+}
+.vertex-burst-particle {
+    position: fixed;
+    z-index: 100002;
+    pointer-events: none;
+    user-select: none;
+    line-height: 1;
+    font-family: Inter, sans-serif;
+    font-size: var(--burst-size, 16px);
+    text-shadow: 0 2px 8px rgba(0,0,0,.35), 0 0 10px rgba(255,255,255,.28);
+    transform: translate(-50%,-50%);
+    animation: vertex-particle-shoot 720ms cubic-bezier(.16,.72,.24,1) var(--burst-delay, 0ms) forwards;
+    will-change: transform, opacity;
+}
+.vertex-burst-particle.is-star-burst {
+    filter: drop-shadow(0 0 5px rgba(255,218,91,.65));
+    animation-duration: 880ms;
+}
+@keyframes vertex-particle-shoot {
+    0% { opacity: 0; transform: translate(-50%,-50%) scale(.25) rotate(0deg); }
+    14% { opacity: 1; }
+    100% {
+        opacity: 0;
+        transform: translate(calc(-50% + var(--burst-x)), calc(-50% + var(--burst-y))) scale(.28) rotate(var(--burst-rotate, 35deg));
+    }
+}
+@media (max-width: 760px) {
+    .game-library-grid .game-art-wrap { height: 150px; flex-basis: 150px; }
+    .game-library-grid .game-card > h3 { padding-top: 9px; }
+    .game-card-meta { padding-inline: 10px; gap: 5px; font-size: 8px; }
+}
+@media (max-width: 420px) {
+    .game-library-grid .game-art-wrap { height: 134px; flex-basis: 134px; }
+    .game-card-meta { min-height: 25px; padding-bottom: 9px; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .vertex-burst-particle { display: none !important; }
+    .game-library-grid .game-card::before { transition: none; }
+}
