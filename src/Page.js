@@ -1,15 +1,15 @@
 /*
-    displays page content
-    and game cards
+    Displays the game library and responsive game cards.
 */
 
 export function getGamesPerPage(gamesContainer, nav, paginationContainer) {
-    const containerWidth = gamesContainer.clientWidth;
-    const usableHeight = window.innerHeight - nav.offsetHeight - paginationContainer.offsetHeight - 40;
-    const cardWidth = 200;
-    const cardHeight = 230;
-    const columns = Math.max(1, Math.floor(containerWidth / cardWidth));
-    const rows = Math.max(1, Math.floor(usableHeight / cardHeight));
+    const containerWidth = gamesContainer.clientWidth || window.innerWidth;
+    const usableHeight = window.innerHeight - nav.offsetHeight - paginationContainer.offsetHeight - 54;
+    const cardMinWidth = window.innerWidth <= 520 ? 148 : 194;
+    const gap = window.innerWidth <= 520 ? 12 : 18;
+    const cardHeight = window.innerWidth <= 520 ? 224 : 258;
+    const columns = Math.max(1, Math.floor((containerWidth + gap) / (cardMinWidth + gap)));
+    const rows = Math.max(1, Math.floor((usableHeight + gap) / (cardHeight + gap)));
     return columns * rows;
 }
 
@@ -28,7 +28,7 @@ export function getSortedGames(games, currentSort) {
     return sorted;
 }
 
-// Sparkles are clipped to the artwork, so they shimmer over the game icon.
+// Keep sparkle particles clipped to the game artwork.
 function addCardSparkles(artWrap) {
     const sparkleLayer = document.createElement('div');
     sparkleLayer.className = 'card-sparkle-layer';
@@ -68,105 +68,74 @@ function addCardSparkles(artWrap) {
 
 export function renderPage(gamesContainer, games, currentSort, searchInput, openGameDetails, currentPage, perPage) {
     gamesContainer.innerHTML = '';
-    const nav = document.querySelector('nav');
     const sortedGames = getSortedGames(games, currentSort);
-
     const normalizeSearch = value => value.toLocaleLowerCase().replace(/é/g, 'e').replace(/ñ/g, 'n');
     const query = normalizeSearch(searchInput.value);
     const filtered = sortedGames.filter(game => normalizeSearch(game.name).includes(query));
     const pageGames = filtered.slice((currentPage - 1) * perPage, (currentPage - 1) * perPage + perPage);
-    const cardWidth = 180;
-    const cardGap = 20;
-    const columns = Math.max(1, Math.floor(gamesContainer.clientWidth / (cardWidth + cardGap)));
-    const rows = Math.ceil(pageGames.length / columns);
 
-    gamesContainer.style.display = 'flex';
-    gamesContainer.style.flexDirection = 'column';
-    gamesContainer.style.gap = cardGap + 'px';
-    gamesContainer.style.position = 'relative';
+    gamesContainer.classList.add('game-library-grid');
+    gamesContainer.style.height = 'auto';
 
-    for (let r = 0; r < rows; r++) {
-        const rowDiv = document.createElement('div');
-        rowDiv.className = 'game-row';
-        rowDiv.style.display = 'flex';
-        rowDiv.style.gap = cardGap + 'px';
+    pageGames.forEach((game, index) => {
+        const card = document.createElement('article');
+        card.className = 'game-card';
+        card.tabIndex = 0;
+        card.setAttribute('role', 'button');
+        card.setAttribute('aria-label', 'View details for ' + game.name);
 
-        const rowGames = pageGames.slice(r * columns, r * columns + columns);
-        const isLastRow = r === rows - 1;
-        if (isLastRow && rowGames.length < columns) {
-            rowDiv.style.paddingLeft = '24px';
-            rowDiv.style.justifyContent = 'left';
-        } else {
-            rowDiv.style.justifyContent = 'center';
-            rowDiv.style.paddingLeft = '0';
+        const favorites = new Set(JSON.parse(localStorage.getItem("Vertex3.favorites") || "[]"));
+        const favoriteButton = document.createElement('button');
+        favoriteButton.className = 'favorite-button';
+        favoriteButton.type = 'button';
+        favoriteButton.setAttribute('aria-label', favorites.has(game.name) ? 'Remove ' + game.name + ' from favorites' : 'Add ' + game.name + ' to favorites');
+        favoriteButton.setAttribute('aria-pressed', String(favorites.has(game.name)));
+        favoriteButton.textContent = favorites.has(game.name) ? '★' : '☆';
+        if (favorites.has(game.name)) favoriteButton.classList.add('favorited');
+
+        favoriteButton.onclick = event => {
+            event.stopPropagation();
+            const saved = new Set(JSON.parse(localStorage.getItem("Vertex3.favorites") || "[]"));
+            if (saved.has(game.name)) saved.delete(game.name);
+            else saved.add(game.name);
+            localStorage.setItem("Vertex3.favorites", JSON.stringify([...saved]));
+            renderPage(gamesContainer, games, currentSort, searchInput, openGameDetails, currentPage, perPage);
+        };
+        card.appendChild(favoriteButton);
+
+        if (game.new === "true") card.classList.add('new');
+
+        const artWrap = document.createElement('div');
+        artWrap.className = 'game-art-wrap';
+        const image = document.createElement('img');
+        image.src = game.icon;
+        image.alt = game.name;
+        image.loading = 'lazy';
+        image.decoding = 'async';
+        artWrap.appendChild(image);
+        addCardSparkles(artWrap);
+
+        if (game.new === "true") {
+            const ribbon = document.createElement('span');
+            ribbon.textContent = 'NEW';
+            ribbon.className = 'ribbon';
+            ribbon.setAttribute('aria-label', 'New game');
+            artWrap.appendChild(ribbon);
         }
+        card.appendChild(artWrap);
 
-        rowGames.forEach((game, idx) => {
-            const card = document.createElement('div');
-            card.className = 'game-card';
-            card.tabIndex = 0;
-            card.setAttribute('role', 'button');
-            card.setAttribute('aria-label', 'View details for ' + game.name);
+        const title = document.createElement('h3');
+        title.textContent = game.name;
+        card.appendChild(title);
 
-            const favorites = new Set(JSON.parse(localStorage.getItem("Vertex3.favorites") || "[]"));
-            const favoriteButton = document.createElement('button');
-            favoriteButton.className = "favorite-button";
-            favoriteButton.type = "button";
-            favoriteButton.setAttribute("aria-label", favorites.has(game.name) ? 'Remove ' + game.name + ' from favorites' : 'Add ' + game.name + ' to favorites');
-            favoriteButton.textContent = favorites.has(game.name) ? "★" : "☆";
-            if (favorites.has(game.name)) favoriteButton.classList.add("favorited");
-
-            favoriteButton.onclick = event => {
-                event.stopPropagation();
-                const saved = new Set(JSON.parse(localStorage.getItem("Vertex3.favorites") || "[]"));
-                if (saved.has(game.name)) saved.delete(game.name);
-                else saved.add(game.name);
-                localStorage.setItem("Vertex3.favorites", JSON.stringify([...saved]));
-                renderPage(gamesContainer, games, currentSort, searchInput, openGameDetails, currentPage, perPage);
-            };
-            card.appendChild(favoriteButton);
-
-            if (game.new === "true") card.classList.add("new");
-            const title = document.createElement('h3');
-            title.textContent = game.name;
-            let fontSize = "1.7em";
-            if (game.name.length > 28) fontSize = Math.max(10, 16 - (game.name.length - 28) * 0.5);
-            title.style.fontSize = fontSize + 'px';
-
-            const artWrap = document.createElement('div');
-            artWrap.className = 'game-art-wrap';
-            const image = document.createElement('img');
-            image.src = game.icon;
-            image.alt = game.name;
-            artWrap.appendChild(image);
-            addCardSparkles(artWrap);
-            card.appendChild(artWrap);
-
-            if (game.new === "true") {
-                const ribbon = document.createElement("div");
-                ribbon.textContent = "NEW";
-                ribbon.className = "ribbon";
-                card.appendChild(ribbon);
+        card.style.setProperty('--card-order', index);
+        card.onclick = () => openGameDetails(game, card);
+        card.onkeydown = event => {
+            if (event.key === 'Enter' || event.key === ' ') {
+                event.preventDefault();
+                openGameDetails(game, card);
             }
-            card.appendChild(title);
-
-            card.style.opacity = 0;
-            card.style.transform = 'translateY(20px)';
-            card.onclick = () => openGameDetails(game, card);
-            card.onkeydown = event => {
-                if (event.key === 'Enter' || event.key === ' ') {
-                    event.preventDefault();
-                    openGameDetails(game, card);
-                }
-            };
-            rowDiv.appendChild(card);
-
-            setTimeout(() => {
-                card.style.opacity = 1;
-                card.style.transform = 'translateY(0)';
-            }, (r * columns + idx) * 50);
-        });
-        gamesContainer.appendChild(rowDiv);
-    }
-    gamesContainer.style.height = (rows * (220 + cardGap)) + 'px';
+        };
+        gamesContainer.appendChild(card);
+    });
 }
