@@ -1,4 +1,5 @@
 Sponsered by Vertex III
+Sponsered by Me
 
 # Vertex 3 Announcements
 
