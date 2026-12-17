@@ -991,3 +991,41 @@ body::before {
 .game-details-play:hover{transform:translateY(-2px) scale(1.02);filter:brightness(1.15);box-shadow:0 9px 22px rgba(0,0,0,.4)}.game-details-play:active{transform:scale(.98)}
 @media(max-width:520px){.game-details-overlay{padding:14px}.game-details-card{width:min(360px,100%);max-height:calc(100vh - 28px)}.game-details-art-wrap{height:clamp(160px,29vh,230px)}.game-details-description{margin-inline:17px;font-size:13px}}
 @media(prefers-reduced-motion:reduce){.game-details-overlay,.game-details-card,.game-details-close,.game-details-play{transition-duration:.01ms!important}}
+
+
+/* Favorite action inside the enlarged game details card. */
+.game-details-actions {
+    display: flex;
+    gap: 10px;
+    margin: auto 22px 22px;
+    flex: 0 0 auto;
+}
+.game-details-actions button {
+    min-width: 0;
+    flex: 1 1 0;
+    margin: 0;
+}
+.game-details-favorite {
+    padding: 13px 12px;
+    border: 1px solid rgba(255,255,255,.18);
+    border-radius: 10px;
+    background: linear-gradient(135deg, #343434, #202020);
+    color: #f4f4f4;
+    font: 700 14px 'Inter', sans-serif;
+    cursor: pointer;
+    transition: transform 180ms ease, filter 180ms ease, border-color 180ms ease;
+}
+.game-details-favorite:hover {
+    transform: translateY(-2px);
+    filter: brightness(1.15);
+    border-color: rgba(255,255,255,.35);
+}
+.game-details-favorite.is-favorited {
+    color: #ffd84d;
+    border-color: rgba(255,216,77,.42);
+    background: linear-gradient(135deg, #463a1b, #292316);
+}
+@media(max-width:520px) {
+    .game-details-actions { margin-inline: 17px; gap: 8px; }
+    .game-details-actions button { padding-inline: 9px; font-size: 13px; }
+}
