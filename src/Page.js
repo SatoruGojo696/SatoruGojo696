@@ -2,6 +2,32 @@
     Displays the game library and responsive game cards.
 */
 
+
+// Small, lightweight particle burst shared by favorites and interface buttons.
+export function emitParticleBurst(element, options = {}) {
+    if (!element || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const rect = element.getBoundingClientRect();
+    const symbols = options.symbols || ['✦', '✧', '✨', '⋆'];
+    const count = options.count || 7;
+    const distance = options.distance || 58;
+    for (let i = 0; i < count; i++) {
+        const angle = (Math.PI * 2 * i / count) + (Math.random() - .5) * .38;
+        const travel = distance * (.65 + Math.random() * .65);
+        const particle = document.createElement('span');
+        particle.className = 'vertex-burst-particle' + (options.star ? ' is-star-burst' : '');
+        particle.textContent = symbols[i % symbols.length];
+        particle.style.left = (rect.left + rect.width / 2) + 'px';
+        particle.style.top = (rect.top + rect.height / 2) + 'px';
+        particle.style.setProperty('--burst-x', (Math.cos(angle) * travel) + 'px');
+        particle.style.setProperty('--burst-y', (Math.sin(angle) * travel) + 'px');
+        particle.style.setProperty('--burst-rotate', ((Math.random() * 100 - 50) + 'deg'));
+        particle.style.setProperty('--burst-delay', (Math.random() * 65) + 'ms');
+        particle.style.setProperty('--burst-size', (options.star ? 15 + Math.random() * 9 : 12 + Math.random() * 7) + 'px');
+        document.body.appendChild(particle);
+        particle.addEventListener('animationend', () => particle.remove(), { once: true });
+    }
+}
+
 export function getGamesPerPage(gamesContainer, nav, paginationContainer) {
     const containerWidth = gamesContainer.clientWidth || window.innerWidth;
     const usableHeight = window.innerHeight - nav.offsetHeight - paginationContainer.offsetHeight - 54;
@@ -96,8 +122,12 @@ export function renderPage(gamesContainer, games, currentSort, searchInput, open
         favoriteButton.onclick = event => {
             event.stopPropagation();
             const saved = new Set(JSON.parse(localStorage.getItem("Vertex3.favorites") || "[]"));
-            if (saved.has(game.name)) saved.delete(game.name);
-            else saved.add(game.name);
+            if (saved.has(game.name)) {
+                saved.delete(game.name);
+            } else {
+                saved.add(game.name);
+                emitParticleBurst(favoriteButton, { symbols: ['⭐', '🌟', '✨', '💫'], count: 13, distance: 82, star: true });
+            }
             localStorage.setItem("Vertex3.favorites", JSON.stringify([...saved]));
             renderPage(gamesContainer, games, currentSort, searchInput, openGameDetails, currentPage, perPage);
         };
@@ -127,6 +157,29 @@ export function renderPage(gamesContainer, games, currentSort, searchInput, open
         const title = document.createElement('h3');
         title.textContent = game.name;
         card.appendChild(title);
+
+        const launches = JSON.parse(localStorage.getItem("Vertex3.launches") || "{}");
+        const playCount = launches[game.name] || 0;
+        const meta = document.createElement('div');
+        meta.className = 'game-card-meta';
+        const status = document.createElement('span');
+        status.className = 'game-card-status' + (game.new === "true" ? ' is-new' : '');
+        status.textContent = game.new === "true" ? 'NEW' : (playCount > 0 ? 'PLAYED' : 'READY');
+        meta.appendChild(status);
+        if (playCount > 0) {
+            const count = document.createElement('span');
+            count.className = 'game-card-play-count';
+            count.textContent = '▶ ' + playCount.toLocaleString() + (playCount === 1 ? ' PLAY' : ' PLAYS');
+            meta.appendChild(count);
+        }
+        const genre = game.genre || game.category;
+        if (genre) {
+            const tag = document.createElement('span');
+            tag.className = 'game-card-genre';
+            tag.textContent = genre;
+            meta.appendChild(tag);
+        }
+        card.appendChild(meta);
 
         card.style.setProperty('--card-order', index);
         card.onclick = () => openGameDetails(game, card);
