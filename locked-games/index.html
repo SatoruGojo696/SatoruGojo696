@@ -185,6 +185,7 @@
       document.getElementById("exportOutput").value = JSON.stringify(data, null, 2);
       document.getElementById("exportPanel").classList.remove("hidden");
       document.getElementById("exportOutput").focus();
+      document.getElementById("exportOutput").select();
     }
     function gameFromForm(prefix) {
       const name = document.getElementById(prefix + "Name").value.trim();
@@ -198,13 +199,6 @@
       if (category) game.category = category;
       if (isNew) game.new = "true";
       return game;
-    }
-    function downloadJson(filename, data) {
-      const blob = new Blob([JSON.stringify(data, null, 2) + "\\n"], {type:"application/json"});
-      const link = document.createElement("a");
-      const objectUrl = URL.createObjectURL(blob);
-      link.href = objectUrl; link.download = filename; link.click();
-      setTimeout(() => URL.revokeObjectURL(objectUrl), 1000);
     }
     function showConsole() { gate.classList.add("hidden"); devSection.classList.remove("hidden"); loadData(); }
     function unlock() {
@@ -418,7 +412,7 @@
       results={}; saveStore(RESULTS_KEY,results); renderPublic(); renderDev();
     });
     document.getElementById("downloadReport").addEventListener("click",()=>{
-      const report={generatedAt:new Date().toISOString(),publicGames:publicGames.map(game=>({name:game.name,url:game.url,...statusFor("public:"+game.name)})),devGames:devGames.map(game=>({name:game.name,url:game.url,...statusFor("dev:"+game.name)})),drafts};
+      const report={generatedAt:new Date().toISOString(),publicGames:publicGames.map(game=>({name:game.name,url:game.url,hidden:!!game.hidden,...statusFor("public:"+game.name)})),devGames:devGames.map(game=>({name:game.name,url:game.url,...statusFor("dev:"+game.name)})),drafts};
       const blob=new Blob([JSON.stringify(report,null,2)],{type:"application/json"});
       const link=document.createElement("a"); link.href=URL.createObjectURL(blob); link.download="vertex3-game-test-report.json"; link.click(); URL.revokeObjectURL(link.href);
     });
