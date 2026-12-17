@@ -3,94 +3,292 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Locked Games</title>
+  <meta name="theme-color" content="#11141d">
+  <title>Vertex 3 — DEV Console</title>
   <style>
-    * { box-sizing: border-box; }
-    body { margin: 0; min-height: 100vh; background: #121212; color: #eee; font-family: Arial, sans-serif; }
-    .wrap { width: min(1100px, 92%); margin: 0 auto; padding: 50px 0; }
-    .gate, .games { background: #1e1e1e; border: 1px solid #333; border-radius: 18px; padding: 28px; box-shadow: 0 8px 30px rgba(0,0,0,.35); }
-    .gate { max-width: 430px; margin: 12vh auto 0; text-align: center; }
-    h1 { margin-top: 0; }
-    p { color: #bbb; line-height: 1.5; }
-    input { width: 180px; padding: 12px; border-radius: 10px; border: 1px solid #444; background: #111; color: #fff; text-align: center; font-size: 1.4rem; letter-spacing: .3em; outline: none; }
-    button, .game { border: 0; border-radius: 10px; background: #292929; color: #fff; cursor: pointer; }
-    button { margin-top: 14px; padding: 11px 20px; font-size: 1rem; }
-    button:hover, .game:hover { background: #363636; }
-    #error { min-height: 22px; color: #ff8585; margin: 12px 0 0; }
-    .top { display: flex; justify-content: space-between; gap: 15px; align-items: center; margin-bottom: 20px; }
-    .top h1 { margin: 0; }
-    .top button { margin: 0; }
-    #games { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 18px; }
-    .game { overflow: hidden; text-decoration: none; display: flex; flex-direction: column; min-height: 210px; }
-    .game img { width: 100%; height: 150px; object-fit: cover; background: #111; }
-    .game span { padding: 15px; text-align: center; font-weight: 600; }
-    .empty { color: #aaa; text-align: center; grid-column: 1 / -1; padding: 30px; }
-    .hidden { display: none; }
-    a.back { color: #aaa; display: inline-block; margin-top: 20px; }
+    :root { color-scheme: dark; --bg:#10131b; --panel:#191e29; --panel2:#202736; --line:#30394b; --text:#eef2fa; --muted:#9da9bc; --blue:#8ecbff; --green:#7de0b0; --red:#ff9292; --gold:#f3cf83; }
+    * { box-sizing:border-box; }
+    body { margin:0; min-height:100vh; background:radial-gradient(ellipse at 15% 0%,rgba(70,113,163,.18),transparent 42%),radial-gradient(ellipse at 90% 10%,rgba(139,58,76,.16),transparent 36%),var(--bg); color:var(--text); font-family:Inter,system-ui,Arial,sans-serif; }
+    button,input { font:inherit; }
+    button { border:1px solid var(--line); border-radius:11px; padding:10px 15px; background:#252e3e; color:var(--text); cursor:pointer; transition:transform .18s ease,background .18s ease,border-color .18s ease; }
+    button:hover { transform:translateY(-1px); background:#303c50; border-color:#536783; }
+    button:disabled { opacity:.5; cursor:wait; transform:none; }
+    .wrap { width:min(1240px,94%); margin:auto; padding:32px 0 60px; }
+    .gate,.panel { background:linear-gradient(145deg,rgba(31,39,54,.97),rgba(21,26,37,.97)); border:1px solid var(--line); border-radius:20px; box-shadow:0 18px 55px rgba(0,0,0,.28); }
+    .gate { max-width:440px; margin:12vh auto 0; padding:32px; text-align:center; }
+    .gate h1 { margin:0 0 10px; font-size:2rem; }
+    .gate p,.muted { color:var(--muted); line-height:1.6; }
+    input { min-width:0; padding:12px 14px; border:1px solid var(--line); border-radius:10px; background:#101620; color:white; outline:none; }
+    input:focus { border-color:var(--blue); box-shadow:0 0 0 3px rgba(142,203,255,.12); }
+    #code { width:190px; text-align:center; letter-spacing:.3em; font-size:1.25rem; }
+    #error { min-height:22px; color:var(--red); margin-top:12px; }
+    .hidden { display:none!important; }
+    .top { display:flex; justify-content:space-between; align-items:center; gap:18px; margin-bottom:22px; }
+    .eyebrow { color:var(--blue); font-size:.75rem; font-weight:800; letter-spacing:.2em; text-transform:uppercase; }
+    h1 { margin:6px 0; font-size:clamp(1.8rem,4vw,2.7rem); }
+    .top p { margin:4px 0 0; color:var(--muted); }
+    .top-actions { display:flex; gap:9px; flex-wrap:wrap; }
+    .primary { background:linear-gradient(135deg,#2e638b,#294866); border-color:#4c779a; }
+    .danger { color:#ffc0c0; }
+    .notice { padding:13px 16px; margin:0 0 18px; border:1px solid rgba(243,207,131,.25); border-radius:12px; background:rgba(243,207,131,.07); color:#e9d8b6; line-height:1.5; font-size:.9rem; }
+    .stats { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:12px; margin-bottom:18px; }
+    .stat { padding:17px; border-radius:15px; background:rgba(255,255,255,.035); border:1px solid var(--line); }
+    .stat strong { display:block; font-size:1.7rem; font-variant-numeric:tabular-nums; }
+    .stat span { color:var(--muted); font-size:.82rem; }
+    .panel { padding:22px; margin:16px 0; }
+    .panel-head { display:flex; justify-content:space-between; align-items:center; gap:14px; margin-bottom:16px; flex-wrap:wrap; }
+    .panel h2 { margin:0; font-size:1.2rem; }
+    .toolbar { display:flex; gap:9px; align-items:center; flex-wrap:wrap; }
+    .toolbar input { width:min(280px,65vw); }
+    .game-list { display:grid; grid-template-columns:repeat(auto-fill,minmax(265px,1fr)); gap:12px; }
+    .game-row { display:flex; align-items:center; gap:12px; min-width:0; padding:12px; border:1px solid var(--line); border-radius:14px; background:rgba(9,13,20,.38); }
+    .game-row img { width:56px; height:56px; flex:0 0 56px; object-fit:cover; border-radius:10px; background:#0c1018; }
+    .game-info { min-width:0; flex:1; }
+    .game-info strong { display:block; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+    .game-info small { display:block; margin-top:4px; color:var(--muted); overflow-wrap:anywhere; }
+    .status { display:inline-flex; align-items:center; gap:5px; margin-top:7px; font-size:.72rem; font-weight:800; letter-spacing:.05em; }
+    .status.ok { color:var(--green); } .status.bad { color:var(--red); } .status.manual { color:var(--gold); } .status.pending { color:var(--muted); }
+    .row-actions { display:flex; flex-wrap:wrap; gap:6px; margin-top:9px; }
+    .row-actions button { padding:7px 9px; font-size:.78rem; }
+    .row-actions .works { color:var(--green); } .row-actions .broken { color:var(--red); }
+    .empty { padding:26px; text-align:center; color:var(--muted); border:1px dashed var(--line); border-radius:14px; grid-column:1/-1; }
+    .form-grid { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+    .form-grid input { width:100%; }
+    .form-grid .wide { grid-column:1/-1; }
+    .help { color:var(--muted); font-size:.82rem; line-height:1.55; }
+    .footer { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; margin-top:22px; }
+    a { color:var(--blue); }
+    @media(max-width:700px) { .stats { grid-template-columns:repeat(2,minmax(0,1fr)); } .top { align-items:flex-start; flex-direction:column; } .form-grid { grid-template-columns:1fr; } .form-grid .wide { grid-column:auto; } .panel { padding:16px; } }
+    @media(prefers-reduced-motion:reduce) { *,*::before,*::after { scroll-behavior:auto!important; transition:none!important; } }
   </style>
 </head>
 <body>
   <div class="wrap">
     <section id="gate" class="gate">
-      <h1>🔒 Locked Games</h1>
-      <p>Enter the 4-digit code to open this game folder.</p>
-      <input id="code" type="text" inputmode="numeric" autocomplete="off" maxlength="4" pattern="[0-9]{4}" aria-label="4 digit access code">
-      <br>
-      <button id="unlock">Unlock</button>
-      <div id="error"></div>
-      <a class="back" href="../">← Back to Vertex 3</a>
+      <div class="eyebrow">Vertex 3 · Private workspace</div>
+      <h1>🛠️ DEV Console</h1>
+      <p>Enter the 4-digit access code to open your site tools.</p>
+      <input id="code" type="password" inputmode="numeric" autocomplete="off" maxlength="4" pattern="[0-9]{4}" aria-label="4 digit access code">
+      <br><button id="unlock" class="primary">Unlock DEV</button>
+      <div id="error" role="alert"></div>
+      <a href="../">← Back to Vertex 3</a>
     </section>
-    <section id="gameSection" class="games hidden">
-      <div class="top">
-        <h1>🔓 Locked Games</h1>
-        <button id="lock">Lock</button>
-      </div>
-      <div id="games"></div>
-      <a class="back" href="../">← Back to Vertex 3</a>
-    </section>
+
+    <main id="devSection" class="hidden">
+      <header class="top">
+        <div><div class="eyebrow">Vertex 3 · Control room</div><h1>🛠️ DEV Console</h1><p>Your backstage area for game testing, drafts, and site maintenance.</p></div>
+        <div class="top-actions"><button id="refreshAll">↻ Refresh data</button><button id="lock" class="danger">Lock console</button></div>
+      </header>
+
+      <div class="notice"><strong>Heads-up:</strong> This is a convenience gate, not real security. The site is hosted from a public repository, so anything committed here (including game links and assets) can still be viewed publicly. Draft games saved in this browser stay local until you export or add them to the repository.</div>
+
+      <section class="stats" aria-label="Game status summary">
+        <div class="stat"><strong id="totalCount">—</strong><span>Public games</span></div>
+        <div class="stat"><strong id="workingCount">0</strong><span>Marked working</span></div>
+        <div class="stat"><strong id="brokenCount">0</strong><span>Marked broken</span></div>
+        <div class="stat"><strong id="untestedCount">0</strong><span>Needs checking</span></div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-head"><div><h2>🧪 Public game test bench</h2><div class="help">Quick checks can confirm that a local game page responds. They cannot prove the game itself works; use the manual verdict buttons after opening it.</div></div>
+          <div class="toolbar"><input id="gameSearch" type="search" placeholder="Find a game…" aria-label="Find a public game"><button id="runChecks" class="primary">Run quick checks</button></div>
+        </div>
+        <div class="toolbar" style="margin-bottom:14px"><button data-filter="all" class="filter active">All</button><button data-filter="working" class="filter">Working</button><button data-filter="broken" class="filter">Broken</button><button data-filter="untested" class="filter">Needs checking</button></div>
+        <div id="publicGames" class="game-list"><div class="empty">Loading public games…</div></div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-head"><div><h2>🔒 DEV / unpublished games</h2><div class="help">Games in the existing DEV folder plus private drafts saved only in this browser.</div></div><button id="exportDrafts">Export draft list</button></div>
+        <form id="draftForm" class="form-grid">
+          <input id="draftName" required maxlength="80" placeholder="Game name">
+          <input id="draftUrl" required placeholder="Game URL or site-relative path">
+          <input id="draftIcon" class="wide" placeholder="Icon path or image URL (optional)">
+          <button class="primary wide" type="submit">＋ Add unpublished game</button>
+        </form>
+        <p class="help">Drafts are stored in this browser's local storage, not uploaded to GitHub. Use “Export draft list” to download a JSON file you can add to the project later.</p>
+        <div id="devGames" class="game-list"><div class="empty">Loading DEV games…</div></div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-head"><h2>⚙️ Handy site tools</h2></div>
+        <div class="toolbar">
+          <button id="openHome">↗ Open live site</button>
+          <button id="clearResults" class="danger">Clear test results</button>
+          <button id="downloadReport">↓ Download test report</button>
+        </div>
+        <p class="help">Test results and drafts are saved in this browser only. They do not change the live site's game list or files.</p>
+      </section>
+      <div class="footer"><a href="../">← Back to Vertex 3</a><span class="help">DEV Console · Vertex 3</span></div>
+    </main>
   </div>
+
   <script>
-    // Change this to your own 4-digit code.
-    // This is a client-side lock, so it is NOT a secure password system.
     const ACCESS_CODE = "4941";
     const SESSION_KEY = "Vertex3.lockedGamesUnlocked";
+    const RESULTS_KEY = "Vertex3.devTestResults";
+    const DRAFTS_KEY = "Vertex3.devDraftGames";
     const gate = document.getElementById("gate");
-    const gameSection = document.getElementById("gameSection");
+    const devSection = document.getElementById("devSection");
     const codeInput = document.getElementById("code");
     const error = document.getElementById("error");
-    const gamesContainer = document.getElementById("games");
-    function showGames() { gate.classList.add("hidden"); gameSection.classList.remove("hidden"); loadGames(); }
+    const publicContainer = document.getElementById("publicGames");
+    const devContainer = document.getElementById("devGames");
+    let publicGames = [];
+    let devGames = [];
+    let results = readStore(RESULTS_KEY, {});
+    let drafts = readStore(DRAFTS_KEY, []);
+    let activeFilter = "all";
+
+    function readStore(key, fallback) { try { return JSON.parse(localStorage.getItem(key) || JSON.stringify(fallback)); } catch { return fallback; } }
+    function saveStore(key, value) { localStorage.setItem(key, JSON.stringify(value)); }
+    function showConsole() { gate.classList.add("hidden"); devSection.classList.remove("hidden"); loadData(); }
     function unlock() {
-      const code = codeInput.value.trim();
-      if (!/^\d{4}$/.test(code)) { error.textContent = "Enter exactly 4 digits."; return; }
-      if (code !== ACCESS_CODE) { error.textContent = "Wrong code."; codeInput.select(); return; }
-      sessionStorage.setItem(SESSION_KEY, "true"); error.textContent = ""; showGames();
+      if (!/^\d{4}$/.test(codeInput.value.trim())) { error.textContent = "Enter exactly 4 digits."; return; }
+      if (codeInput.value.trim() !== ACCESS_CODE) { error.textContent = "Incorrect code."; codeInput.select(); return; }
+      sessionStorage.setItem(SESSION_KEY, "true"); error.textContent = ""; showConsole();
     }
     function lock() { sessionStorage.removeItem(SESSION_KEY); location.reload(); }
-    async function loadGames() {
+    function rootUrl(path) { return new URL(path, new URL("../", location.href)).href; }
+    function gameUrl(game, isDev) {
+      const path = String(game.url || "");
+      if (/^(https?:|mailto:|\$)/i.test(path)) return path;
+      return isDev ? new URL(path, location.href).href : rootUrl(path);
+    }
+    function iconUrl(game, isDev) {
+      const path = game.icon || "../icon/web-port.svg";
+      if (/^(https?:|data:)/i.test(path)) return path;
+      return isDev ? new URL(path, location.href).href : rootUrl(path);
+    }
+    function setResult(key, status, note) {
+      results[key] = { status, note, checkedAt: new Date().toISOString() };
+      saveStore(RESULTS_KEY, results);
+      renderPublic();
+      updateStats();
+    }
+    function statusFor(key) { return results[key] || { status:"untested", note:"No manual result saved yet." }; }
+    function createGameRow(game, isDev) {
+      const key = (isDev ? "dev:" : "public:") + game.name;
+      const result = statusFor(key);
+      const row = document.createElement("article"); row.className = "game-row";
+      const img = document.createElement("img"); img.loading = "lazy"; img.alt = ""; img.src = iconUrl(game,isDev); img.onerror = () => { img.src = rootUrl("icon/web-port.svg"); };
+      const info = document.createElement("div"); info.className = "game-info";
+      const name = document.createElement("strong"); name.textContent = game.name;
+      const url = document.createElement("small"); url.textContent = game.url;
+      const status = document.createElement("span"); status.className = "status " + (result.status === "working" ? "ok" : result.status === "broken" ? "bad" : result.status === "reachable" ? "ok" : result.status === "unreachable" ? "bad" : "manual");
+      status.textContent = result.status === "working" ? "✓ MARKED WORKING" : result.status === "broken" ? "✕ MARKED BROKEN" : result.status === "reachable" ? "✓ PAGE RESPONDS · VERIFY GAME" : result.status === "unreachable" ? "✕ PAGE NOT FOUND" : result.status === "checking" ? "… CHECKING" : "○ NEEDS MANUAL CHECK";
+      info.append(name,url,status);
+      const actions = document.createElement("div"); actions.className = "row-actions";
+      const open = document.createElement("button"); open.textContent = "↗ Test"; open.title = "Open this game in a new tab"; open.addEventListener("click", () => window.open(gameUrl(game,isDev), "_blank", "noopener,noreferrer"));
+      const works = document.createElement("button"); works.className = "works"; works.textContent = "✓ Works"; works.addEventListener("click", () => setResult(key,"working","Manually tested and marked working."));
+      const broken = document.createElement("button"); broken.className = "broken"; broken.textContent = "✕ Broken"; broken.addEventListener("click", () => setResult(key,"broken","Manually tested and marked broken."));
+      actions.append(open,works,broken);
+      if (isDev && game.isDraft) { const remove = document.createElement("button"); remove.className = "danger"; remove.textContent = "Remove draft"; remove.addEventListener("click", () => { drafts = drafts.filter(item => item.id !== game.id); saveStore(DRAFTS_KEY,drafts); renderDev(); }); actions.append(remove); }
+      const body = document.createElement("div"); body.style.minWidth = "0"; body.style.flex = "1"; body.append(info,actions);
+      row.append(img,body); return row;
+    }
+    function renderPublic() {
+      const query = document.getElementById("gameSearch").value.trim().toLowerCase();
+      const visible = publicGames.filter(game => game.name.toLowerCase().includes(query)).filter(game => {
+        const state = statusFor("public:"+game.name).status;
+        if (activeFilter === "working") return state === "working" || state === "reachable";
+        if (activeFilter === "broken") return state === "broken" || state === "unreachable";
+        if (activeFilter === "untested") return !["working","broken","reachable","unreachable"].includes(state);
+        return true;
+      });
+      publicContainer.replaceChildren();
+      if (!visible.length) { const empty=document.createElement("div"); empty.className="empty"; empty.textContent="No games match this filter."; publicContainer.append(empty); }
+      else visible.forEach(game => publicContainer.append(createGameRow(game,false)));
+      updateStats();
+    }
+    function renderDev() {
+      devContainer.replaceChildren();
+      const all = [...devGames.map(game => ({...game,isDraft:false})), ...drafts.map(game => ({...game,isDraft:true}))];
+      if (!all.length) { const empty=document.createElement("div"); empty.className="empty"; empty.textContent="No DEV games yet. Add an unpublished game above."; devContainer.append(empty); return; }
+      all.forEach(game => devContainer.append(createGameRow(game,true)));
+    }
+    function updateStats() {
+      document.getElementById("totalCount").textContent = publicGames.length;
+      const states = publicGames.map(game => statusFor("public:"+game.name).status);
+      document.getElementById("workingCount").textContent = states.filter(s=>s==="working"||s==="reachable").length;
+      document.getElementById("brokenCount").textContent = states.filter(s=>s==="broken"||s==="unreachable").length;
+      document.getElementById("untestedCount").textContent = states.filter(s=>!["working","broken","reachable","unreachable"].includes(s)).length;
+    }
+    async function loadData() {
+      publicContainer.innerHTML = '<div class="empty">Loading public games…</div>';
+      devContainer.innerHTML = '<div class="empty">Loading DEV games…</div>';
       try {
-        const response = await fetch("games.json?" + Date.now());
-        if (!response.ok) throw new Error("Could not load games.json");
-        const games = await response.json();
-        gamesContainer.innerHTML = "";
-        if (!games.length) {
-          gamesContainer.innerHTML = "<div class=\"empty\">No locked games yet. Add a game to <code>locked-games/games/</code> and then add it to <code>games.json</code>.</div>";
-          return;
-        }
-        for (const game of games) {
-          const card = document.createElement("a"); card.className = "game"; card.href = game.url;
-          const img = document.createElement("img"); img.src = game.icon || "../icon/web-port.svg"; img.alt = game.name;
-          const title = document.createElement("span"); title.textContent = game.name;
-          card.append(img, title); gamesContainer.appendChild(card);
-        }
+        const [publicResponse,devResponse] = await Promise.all([fetch(rootUrl("content.jsonc")+"?"+Date.now()),fetch("games.json?"+Date.now())]);
+        if (!publicResponse.ok || !devResponse.ok) throw new Error("Could not load one of the game lists.");
+        const source = await publicResponse.text();
+        const clean = source.replace(/\/\*[\s\S]*?\*\//g,"").replace(/^\s*\/\/.*$/gm,"");
+        publicGames = JSON.parse(clean).games || [];
+        devGames = await devResponse.json();
+        renderPublic(); renderDev();
       } catch (err) {
-        console.error(err); gamesContainer.innerHTML = "<div class=\"empty\">Could not load the locked games list.</div>";
+        console.error(err);
+        publicContainer.innerHTML = '<div class="empty">Could not load game lists. Check the project files and try Refresh data.</div>';
+        devContainer.innerHTML = '<div class="empty">Could not load DEV games.</div>';
       }
     }
-    document.getElementById("unlock").addEventListener("click", unlock);
-    document.getElementById("lock").addEventListener("click", lock);
-    codeInput.addEventListener("keydown", event => { if (event.key === "Enter") unlock(); });
-    if (sessionStorage.getItem(SESSION_KEY) === "true") showGames();
+    async function quickCheck(game) {
+      const key = "public:"+game.name;
+      results[key] = {status:"checking",note:"Checking page response…"};
+      saveStore(RESULTS_KEY,results); renderPublic();
+      const url = gameUrl(game,false);
+      if (/^https?:/i.test(url) && new URL(url).origin !== location.origin) {
+        setResult(key,"untested","External site: browser security prevents a reliable automated check. Open it and mark the result manually.");
+        return;
+      }
+      const controller = new AbortController();
+      const timer = setTimeout(()=>controller.abort(),9000);
+      try {
+        let response = await fetch(url,{method:"HEAD",cache:"no-store",signal:controller.signal});
+        if (response.status === 405 || response.status === 501) response = await fetch(url,{method:"GET",cache:"no-store",signal:controller.signal});
+        if (response.ok) setResult(key,"reachable","The page responded successfully. Open the game to confirm it actually runs.");
+        else setResult(key,"unreachable","The page returned HTTP "+response.status+".");
+      } catch (err) {
+        setResult(key,"unreachable",err.name==="AbortError"?"Timed out while checking the page.":"Could not reach this page: "+err.message);
+      } finally { clearTimeout(timer); }
+    }
+    document.getElementById("runChecks").addEventListener("click",async event=>{
+      const button=event.currentTarget; button.disabled=true; button.textContent="Checking…";
+      for (const game of publicGames) await quickCheck(game);
+      button.disabled=false; button.textContent="Run quick checks";
+    });
+    document.getElementById("gameSearch").addEventListener("input",renderPublic);
+    document.querySelectorAll(".filter").forEach(button=>button.addEventListener("click",()=>{
+      activeFilter=button.dataset.filter;
+      document.querySelectorAll(".filter").forEach(item=>item.classList.toggle("active",item===button));
+      renderPublic();
+    }));
+    document.getElementById("draftForm").addEventListener("submit",event=>{
+      event.preventDefault();
+      const name=document.getElementById("draftName").value.trim();
+      const url=document.getElementById("draftUrl").value.trim();
+      const icon=document.getElementById("draftIcon").value.trim();
+      if(!name||!url)return;
+      drafts.push({id:Date.now().toString(36),name,url,icon});
+      saveStore(DRAFTS_KEY,drafts); event.target.reset(); renderDev();
+    });
+    document.getElementById("exportDrafts").addEventListener("click",()=>{
+      const blob=new Blob([JSON.stringify(drafts,null,2)],{type:"application/json"});
+      const link=document.createElement("a"); link.href=URL.createObjectURL(blob); link.download="vertex3-dev-drafts.json"; link.click(); URL.revokeObjectURL(link.href);
+    });
+    document.getElementById("clearResults").addEventListener("click",()=>{
+      if(!confirm("Clear all saved game test results in this browser?"))return;
+      results={}; saveStore(RESULTS_KEY,results); renderPublic(); renderDev();
+    });
+    document.getElementById("downloadReport").addEventListener("click",()=>{
+      const report={generatedAt:new Date().toISOString(),publicGames:publicGames.map(game=>({name:game.name,url:game.url,...statusFor("public:"+game.name)})),devGames:devGames.map(game=>({name:game.name,url:game.url,...statusFor("dev:"+game.name)})),drafts};
+      const blob=new Blob([JSON.stringify(report,null,2)],{type:"application/json"});
+      const link=document.createElement("a"); link.href=URL.createObjectURL(blob); link.download="vertex3-game-test-report.json"; link.click(); URL.revokeObjectURL(link.href);
+    });
+    document.getElementById("refreshAll").addEventListener("click",loadData);
+    document.getElementById("openHome").addEventListener("click",()=>window.open(rootUrl(""),"_blank","noopener,noreferrer"));
+    document.getElementById("unlock").addEventListener("click",unlock);
+    document.getElementById("lock").addEventListener("click",lock);
+    codeInput.addEventListener("keydown",event=>{if(event.key==="Enter")unlock();});
+    if(sessionStorage.getItem(SESSION_KEY)==="true")showConsole();
   </script>
 </body>
 </html>
