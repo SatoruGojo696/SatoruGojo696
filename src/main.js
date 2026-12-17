@@ -7,7 +7,7 @@
 // removes comments from JSONC files before parsing (thanks html for not supporting JSONC out of the gate) (maybe in HTML6🙏)
 import * as JSONC from './jsonc.js';
 
-import { renderPage, getGamesPerPage, getSortedGames } from './Page.js?v=game-details-3';
+import { renderPage, getGamesPerPage, getSortedGames } from './Page.js?v=christmas-card-refresh-1';
 import { renderPagination } from './Pagination.js';
 import { loadGame, deleteFrame, getIframe } from './GameLoader.js';
 import { SITE_BACKGROUND } from './site-config.js';
