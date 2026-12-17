@@ -8,1245 +8,1487 @@ wonderfull
     {
       "name": "Amanda The Adventurer",
       "icon": "icon/AmandaTheAdventurer.webp",
-      "url": "games/amanda-the-adventurer/"
+      "url": "games/amanda-the-adventurer/",
+      "description": "Explore a mysterious collection of VHS tapes starring Amanda, a cheerful cartoon girl whose lessons become increasingly unsettling. Watch closely, solve puzzles, and uncover what is hiding behind the show."
     },
     {
       "name": "Ocerina of time",
       "icon": "icon/OOT.webp",
-      "url": "https://andrewnakas.github.io/oot-cleanroom/#soh=soh.o2r%3Fv%3D1790392418&oot=oot.o2r%3Fv%3D1790392418"
+      "url": "https://andrewnakas.github.io/oot-cleanroom/#soh=soh.o2r%3Fv%3D1790392418&oot=oot.o2r%3Fv%3D1790392418",
+      "description": "Travel through Hyrule as Link, solve dungeons, use classic items, and take on the quest to stop Ganondorf. Explore a large fantasy world filled with puzzles, secrets, and memorable characters."
     }, 
     {
       "name": "Class of 09 TFS",
       "icon": "icon/Class0f09TFS.jpg",
-      "url": "https://satorugojo696.github.io/TFS/"
+      "url": "https://satorugojo696.github.io/TFS/",
+      "description": "A choice-driven visual novel about navigating high school through sharp dialogue, awkward situations, and branching decisions. Your choices shape the conversations and the outcome of each route."
     },
     {
       "name": "Andy's Apple Farm",
       "icon": "icon/AndysAppleFarm.png",
-      "url": "games/andys-apple-farm/"
+      "url": "games/andys-apple-farm/",
+      "description": "Play a retro-style farming game that slowly reveals a much stranger side. Complete simple activities, explore the world, and piece together the mystery behind the characters."
     },
     {
       "name": "Baldi's Basics Plus",
       "icon": "icon/BaldisBasicClassic.jpg",
-      "url": "games/baldi-plus/"
+      "url": "games/baldi-plus/",
+      "description": "Explore a changing school while collecting notebooks and avoiding Baldi and the other unusual characters. Each run mixes stealth, maze navigation, and unpredictable challenges."
     },
     {
       "name": "Buckshot",
       "icon": "icon/Boyshot.webp",
-      "url": "games/buckshot-roulette"
+      "url": "games/buckshot-roulette",
+      "description": "Play a tense, turn-based game of chance where you must read the situation, manage limited items, and outsmart your opponent. Every round is a risky test of strategy and nerve."
     },
     {
       "name": "Baldi's Basics Classic Remastered",
       "icon": "icon/BaldisBasicsClassic.webp",
-      "url": "games/baldi-remaster/"
+      "url": "games/baldi-remaster/",
+      "description": "Search a strange school for notebooks while avoiding Baldi and other quirky characters. Use items, learn the layout, and try to make it to the exit."
     },
     {
       "name": "Doki Doki Literature Club",
       "icon": "icon/DokiDoki.webp",
-      "url": "https://satorugojo696.github.io/EmeraldGreenR.github.io/"
+      "url": "https://satorugojo696.github.io/EmeraldGreenR.github.io/",
+      "description": "Join a school literature club, meet its members, and write poems to build friendships. What begins as a cheerful visual novel gradually becomes a psychological story with unexpected twists."
     },
     {
       "name": "Bendy and The Ink Machine",
       "icon": "icon/Bendy.jpeg",
-      "url": "games/bendy/"
+      "url": "games/bendy/",
+      "description": "Explore an abandoned animation studio filled with living ink creatures and forgotten secrets. Solve environmental puzzles, avoid danger, and uncover the studio's disturbing past."
     },
     {
       "name": "BERGENTRUCK 201x",
       "icon": "icon/BergenTruck.jpg",
-      "url": "games/bergentruck/"
+      "url": "games/bergentruck/",
+      "description": "Drive a truck through a strange, chaotic world in this offbeat driving game. Navigate the terrain, keep control of your vehicle, and see how far you can get."
     },
     {
       "name": "Deltatraveler",
       "icon": "icon/DeltaTraveler.webp",
-      "url": "games/deltatraveler/"
+      "url": "games/deltatraveler/",
+      "description": "Join familiar characters on an unusual journey through worlds inspired by different games. Explore, talk to characters, solve puzzles, and battle enemies in turn-based encounters."
     },
     {
       "name": "Do NOT Take This Cat Home",
       "icon": "icon/DoNOTTakeThisCatHome.png",
-      "url": "games/donottakethiscathome/"
+      "url": "games/donottakethiscathome/",
+      "description": "A short horror experience about encountering a cat that may be more trouble than it first appears. Explore, make choices, and find out what happens when you bring it home."
     }, 
     {
       "name": "Claude of duty",
       "icon": "icon/Call of duty.png",
-      "url": "https://froydinger.github.io/claude-of-duty/"
+      "url": "https://froydinger.github.io/claude-of-duty/",
+      "description": "A comedic first-person shooter parody where you take on waves of enemies in a deliberately ridiculous military-style scenario. Aim, move, and survive the chaos."
     },  
     {
       "name": "Kino Der Toten",
       "icon": "icon/Kino.jpeg",
-      "url": "https://goofyahhbro69420.github.io/COD-ZOMBIES/"
+      "url": "https://goofyahhbro69420.github.io/COD-ZOMBIES/",
+      "description": "Survive waves of zombies in a classic-style undead arena. Explore the map, find useful equipment, unlock new areas, and work to last as long as possible."
     },    
     {
       "name": "Hotline Miami",
       "icon": "icon/Hotline.jpg",
-      "url": "https://github.com/genizy/web-port/tree/main/hotline-miami"
+      "url": "https://github.com/genizy/web-port/tree/main/hotline-miami",
+      "description": "Fight your way through fast-paced top-down levels where timing, quick reactions, and careful planning matter. Learn enemy patterns and try to clear each stage efficiently."
     },      
     {
       "name": "Kerbal Space Program",
       "icon": "icon/Kerbal.png",
-      "url": "https://ksp.ishotupa.school/ksp/"
+      "url": "https://ksp.ishotupa.school/ksp/",
+      "description": "Build rockets, launch missions, and guide a crew of little space explorers through a physics-driven solar system. Experiment with designs, manage fuel, and learn from every launch."
     },
     {
       "name": "Iron Lung",
       "icon": "icon/Iron lung.jpeg",
-      "url": "https://satorugojo696.github.io/iron-lung/"
+      "url": "https://satorugojo696.github.io/iron-lung/",
+      "description": "Pilot a tiny submarine through a mysterious ocean of blood in a tense underwater horror adventure. Navigate using limited instruments, take photographs, and uncover what lies beneath."
     },
     {
       "name": "Osu",
       "icon": "icon/Osu.png",
-      "url": "games/osu_.html"
+      "url": "games/osu_.html",
+      "description": "Test your rhythm and precision by clicking, holding, and following patterns in time with music. Improve your accuracy and chase higher scores as the beat gets faster."
     },
     {
       "name": "Dice a million",
       "icon": "icon/DiceAMillion.jpeg",
-      "url": "games/DiceAMillion/"
+      "url": "games/DiceAMillion/",
+      "description": "Roll and combine dice to build up your score in a strategy-focused dice game. Make smart choices about which results to keep and aim for increasingly valuable combinations."
     },
     {
       "name": "Fears to Fathom: Home Alone",
       "icon": "icon/FearsToFathomHomeAlone.jpeg",
-      "url": "games/fears-to-fathom/"
+      "url": "games/fears-to-fathom/",
+      "description": "Play a first-person episodic horror story about a teenager home alone for the night. Explore the house, follow messages, and make decisions while an unsettling situation develops."
     },
     {
       "name": "Happy Sheepies",
       "icon": "icon/HappySheepies.jpg",
-      "url": "games/happy-sheepies/"
+      "url": "games/happy-sheepies/",
+      "description": "Manage a cheerful flock of sheep in a relaxed, goal-focused game. Complete tasks, keep your sheep moving, and enjoy a simple mix of collection and management."
     },
     {
       "name": "Kindergarten 1 & 2",
       "icon": "icon/Kindergarden.jpg",
-      "url": "games/kindergarten/"
+      "url": "games/kindergarten/",
+      "description": "Attend a very unusual kindergarten where each day is full of strange characters, dark humor, and branching missions. Complete tasks, collect items, and discover different endings."
     },
     {
       "name": "Milkman Karlson",
       "icon": "icon/milkman-karlson.svg",
-      "url": "games/milkman-karlson/"
+      "url": "games/milkman-karlson/",
+      "description": "Guide Karlson through physics-based platforming and action challenges. Run, jump, use objects, and try to reach the goal through increasingly tricky levels."
     },
     {
       "name": "Pizza Tower",
       "icon": "icon/Pizzatower.jpg",
-      "url": "games/pizza-tower/"
+      "url": "games/pizza-tower/",
+      "description": "Race through colorful, chaotic platforming levels as Peppino, smashing through obstacles, collecting items, and escaping before time runs out. Speed and momentum are the keys to a high score."
     },   
     {
       "name": "The binding of issac, Repatence",
       "icon": "icon/TBOIR.jpg",
-      "url": "https://satorugojo696.github.io/the-browsing-of-isaac/"
+      "url": "https://satorugojo696.github.io/the-browsing-of-isaac/",
+      "description": "Explore randomly generated rooms, fight strange enemies, collect powerful upgrades, and try to survive each run. Every attempt changes your build and offers new combinations."
     },
     {
       "name": "Brotato",
       "icon": "icon/Brotato.jpg",
-      "url": "https://satorugojo696.github.io/BrotatoWeb/"
+      "url": "https://satorugojo696.github.io/BrotatoWeb/",
+      "description": "Control a potato-shaped survivor fighting off waves of enemies. Choose weapons and upgrades between rounds, build a strategy, and see how long your character can last."
     },
     {
       "name": "RAFT",
       "icon": "icon/Raft.jpeg",
-      "url": "games/raft/"
+      "url": "games/raft/",
+      "description": "Survive on a small floating raft by collecting debris, crafting tools, expanding your base, and exploring the ocean. Manage resources while dealing with the dangers of the sea."
     },
     {
       "name": "Slender: The Eight Pages",
       "icon": "icon/Slender.jpg",
-      "url": "games/slender/"
+      "url": "games/slender/",
+      "description": "Explore a dark forest and search for eight hidden pages while avoiding the mysterious Slender figure. Stay alert, manage your fear, and try to find every page."
     },
     {
       "name": "Sonic.exe",
       "icon": "icon/Sonix.exe.jpg",
-      "url": "games/sonic.exe/"
+      "url": "games/sonic.exe/",
+      "description": "Explore a dark, horror-themed take on the Sonic universe. Follow the strange events, uncover unsettling surprises, and see how this twisted version of the familiar world unfolds."
     },
     {
       "name": "Speed Stars",
       "icon": "icon/SpeedStars.jpg",
-      "url": "games/speed-stars/"
+      "url": "games/speed-stars/",
+      "description": "Compete in sprinting races by controlling your runner's rhythm and stride. Time your inputs carefully, build speed, and try to beat your best times."
     },
     {
       "name": "Tattletail",
       "icon": "icon/Tattletail.jpeg",
-      "url": "games/tattletail/"
+      "url": "games/tattletail/",
+      "description": "Look after a mischievous toy while exploring your home during a strange night. Complete tasks, keep the toy happy, and avoid attracting unwanted attention."
     },
     {
       "name": "That's Not My Neighbor",
       "icon": "icon/ThatsNotMyNeighbor.jpg",
-      "url": "games/thats-not-my-neighbor/"
+      "url": "games/thats-not-my-neighbor/",
+      "description": "Work as an apartment doorman and decide who is allowed inside. Check documents, compare details, and spot suspicious visitors before letting anyone through."
     },
     {
       "name": "The Man From the Window",
       "icon": "icon/ManFromTheWindow.avif",
-      "url": "games/the-man-in-the-window/"
+      "url": "games/the-man-in-the-window/",
+      "description": "Help a character survive a frightening visit by searching the room, hiding, and making careful choices before time runs out. Learn the visitor's pattern and plan where to stay safe."
     },
     {
       "name": "60 seconds",
       "icon": "icon/60_Seconds!.jpg",
-      "url": "https://satorugojo696.github.io/60-Seconds-Webport/"
+      "url": "https://satorugojo696.github.io/60-Seconds-Webport/",
+      "description": "Gather supplies and make quick decisions during a disaster, then try to survive in a cramped shelter. Manage food, events, and family members as each day brings new problems."
     },
     {
       "name": "Undertale Yellow",
       "icon": "icon/undertaleyellow.png",
-      "url": "games/undertale-yellow/"
+      "url": "games/undertale-yellow/",
+      "description": "Explore an original story set in the world of Undertale, following a new human through encounters, puzzles, and battles. Choose how to approach enemies and see how your decisions shape the journey."
     },
     {
       "name": "Web Fishing",
       "icon": "icon/WebFishing.jpg",
-      "url": "games/web-fishing/"
+      "url": "games/web-fishing/",
+      "description": "Cast your line, catch different fish, and explore a relaxed multiplayer-style fishing experience. Collect new catches and enjoy a laid-back game at your own pace."
     },
     {
       "name": "Cut The Rope: Time Travel",
       "icon": "icon/cuttheropetimetravel.png",
       "url": "games/cuttheropetimetravel/",
-      "new": "true"
+      "new": "true",
+      "description": "Feed Om Nom by cutting ropes, using physics, and collecting stars. Each level introduces time-travel twists and new versions of the candy-loving creature."
     },
     {
       "name": "Castlevania: Aria of Sorrow",
       "icon": "icon/castlevaniaariaofsorrow.png",
       "url": "$GBA/https://jbassard97.github.io/pragmatic-popcorn/roms/gba/Castlevania/CAS.gba",
-      "new": "true"
+      "new": "true",
+      "description": "Explore Dracula's castle as Soma Cruz, fight monsters, collect abilities, and uncover the secrets of the castle. Combine weapons and enemy powers to shape your playstyle."
     },
     {
       "name": "Boxing Random",
       "icon": "icon/boxingrandom.png",
       "url": "games/boxingrandom/",
-      "new": "true"
+      "new": "true",
+      "description": "Play a silly physics-based boxing game where each round changes the rules and movement. Time your punches, adapt to unpredictable controls, and try to knock out your opponent."
     },
     {
       "name": "Basketball Stars",
       "icon": "icon/basketballstars.png",
       "url": "games/basketballstars/",
-      "new": "true"
+      "new": "true",
+      "description": "Compete in one-on-one basketball matches using shots, steals, and blocks. Read your opponent, time your moves, and score more points before the match ends."
     },
     {
       "name": "Basket Bros",
       "icon": "icon/basketbros.png",
       "url": "https://basketballbros.org/game/basket-bros/",
-      "new": "true"
+      "new": "true",
+      "description": "Play quick arcade basketball matches with exaggerated moves and competitive one-on-one action. Score baskets, block shots, and try to outplay your opponent."
     },
     {
       "name": "Achievement Unlocked 3",
       "icon": "icon/achievementunlocked3.png",
       "url": "$FLASH/https://rawcdn.githack.com/BinBashBanana/gstore/77d8f30a366b62f3e8e3cbe750b4bffe0031d53b/achievementunlocked3.swf",
-      "new": "true"
+      "new": "true",
+      "description": "Complete a huge collection of quirky objectives in a platforming game built around earning achievements. Explore the level, experiment with its mechanics, and try to unlock everything."
     },
     {
       "name": "Achievement Unlocked 2",
       "icon": "icon/achievementunlocked2.png",
       "url": "$FLASH/https://rawcdn.githack.com/BinBashBanana/gstore/77d8f30a366b62f3e8e3cbe750b4bffe0031d53b/achievementunlocked2.swf",
-      "new": "true"
+      "new": "true",
+      "description": "Play a compact platforming challenge where nearly every action can earn an achievement. Explore, experiment, and discover all the hidden objectives."
     },
     {
       "name": "Achievement Unlocked",
       "icon": "icon/achievementunlocked.png",
       "url": "$FLASH/https://28jjjjackson.github.io/flash_achievementunlocked.swf",
-      "new": "true"
+      "new": "true",
+      "description": "A small platform game where the main goal is to unlock every achievement. Move around the level, try different actions, and discover the many ways to earn rewards."
     },
     {
       "name": "WildFire",
       "icon": "icon/wildfire.png",
-      "url": "games/wildfire/"
+      "url": "games/wildfire/",
+      "description": "Use fire-based abilities to move through a platforming adventure and overcome obstacles. Experiment with your powers, solve challenges, and progress through each stage."
     },
     {
       "name": "Lored",
       "icon": "icon/lored.png",
-      "url": "games/lored/"
+      "url": "games/lored/",
+      "description": "Explore a strange world in this atmospheric adventure. Move through its environments, interact with what you find, and uncover the story as you progress."
     },
     {
       "name": "A Small World Cup",
       "icon": "icon/asmallworldcup.png",
-      "url": "https://asmall-worldcup.github.io/file/"
+      "url": "https://asmall-worldcup.github.io/file/",
+      "description": "Play fast, miniature soccer matches where simple controls and quick timing decide the winner. Move your player, line up shots, and score against your opponent."
     },
     {
       "name": "Legend of Zelda: A Link To The Past",
       "icon": "icon/lozpast.png",
-      "url": "$GBA/https://skere33.github.io/miemuladorWeb/binaries/roms/zelda_past.gba"
+      "url": "$GBA/https://skere33.github.io/miemuladorWeb/binaries/roms/zelda_past.gba",
+      "description": "Guide Link through Hyrule and the Dark World, solving dungeons, collecting items, and battling enemies. Explore a classic top-down adventure full of secrets."
     },
     {
       "name": "Legend of Zelda: The Minish Cap",
       "icon": "icon/lozminishcap.png",
-      "url": "$GBA/https://skere33.github.io/miemuladorWeb/binaries/roms/zelda_minish.gba"
+      "url": "$GBA/https://skere33.github.io/miemuladorWeb/binaries/roms/zelda_minish.gba",
+      "description": "Join Link on a quest where a magical cap lets him shrink to tiny size. Explore both large and miniature environments, solve puzzles, and collect items."
     },
     {
       "name": "Super Mario 64",
       "icon": "icon/supermario64.png",
-      "url": "$GBA/https://bonviniv.github.io/nintendo64/Super%20Mario%2064/Super%20Mario%2064%20(USA).z64"
+      "url": "$GBA/https://bonviniv.github.io/nintendo64/Super%20Mario%2064/Super%20Mario%2064%20(USA).z64",
+      "description": "Explore open 3D worlds as Mario, collect Power Stars, and complete platforming challenges. Jump, dive, and discover hidden areas throughout the castle's many courses."
     },
     {
       "name": "Pokémon Ash Gray",
       "icon": "icon/pokemonashgray.png",
-      "url": "$GBA/https://cedarisasigma.github.io/romfile/AshGray.zip"
+      "url": "$GBA/https://cedarisasigma.github.io/romfile/AshGray.zip",
+      "description": "Play a Pokémon adventure inspired by Ash's journey through the anime. Travel between towns, catch and train Pokémon, and take on familiar story events."
     },
     {
       "name": "Pokémon Cloud White",
       "icon": "icon/pokemoncloudwhite.png",
-      "url": "$GBA/https://superstarlex.github.io/Bellatrixgaming/Binaries/pokemonwhite.zip"
+      "url": "$GBA/https://superstarlex.github.io/Bellatrixgaming/Binaries/pokemonwhite.zip",
+      "description": "Explore a Pokémon adventure with an expanded world, new areas, and a large collection of Pokémon. Build a team, battle trainers, and progress through the journey."
     },
     {
       "name": "Pokémon Dark Violet",
       "icon": "icon/pokemondarkviolet.png",
-      "url": "$GBA/https://cdn.jsdelivr.net/gh/JoshMerlino/shsg-pfile/games/pokemon-dark-violet.gba"
+      "url": "$GBA/https://cdn.jsdelivr.net/gh/JoshMerlino/shsg-pfile/games/pokemon-dark-violet.gba",
+      "description": "Experience a reimagined Pokémon adventure with a different story and updated encounters. Catch Pokémon, build a balanced team, and challenge gyms and rivals."
     },
     {
       "name": "Pokémon Elite Redux",
       "icon": "icon/pokemoneliteredux.png",
-      "url": "$GBA/https://raw.githack.com/vbaemulator/GBA-Roms/main/Pokemon%20Elite%20Redux%20v1.7.zip"
+      "url": "$GBA/https://raw.githack.com/vbaemulator/GBA-Roms/main/Pokemon%20Elite%20Redux%20v1.7.zip",
+      "description": "Battle through a challenging Pokémon adventure with extensive team-building options and powerful abilities. Plan your strategy carefully and take on demanding trainer battles."
     },
     {
       "name": "Pokémon Emerald Imperium",
       "icon": "icon/pokemonemeraldimperium.png",
-      "url": "$GBA/https://pub-4cffee67954749c7814c2f7ea99b1978.r2.dev/emeraldimp.gba"
+      "url": "$GBA/https://pub-4cffee67954749c7814c2f7ea99b1978.r2.dev/emeraldimp.gba",
+      "description": "Explore a modified Pokémon Emerald adventure with new challenges and changes to the familiar Hoenn journey. Catch Pokémon, build a team, and take on tougher battles."
     },
     {
       "name": "Pokémon Flora Sky",
       "icon": "icon/pokemonflorasky.png",
-      "url": "$GBA/https://rawcdn.githack.com/srojam/gba/58893088e3805baaf716e0af6801aaeeae1a0efb/Binaries/pokemonflorasky.gba"
+      "url": "$GBA/https://rawcdn.githack.com/srojam/gba/58893088e3805baaf716e0af6801aaeeae1a0efb/Binaries/pokemonflorasky.gba",
+      "description": "Travel through a new Pokémon region in this Emerald-based adventure. Discover original areas, catch Pokémon, and challenge trainers as you uncover the story."
     },
     {
       "name": "Pokémon Glazed",
       "icon": "icon/pokemonglazed.png",
-      "url": "$GBA/https://raw.githack.com/TrapjawwS/funnyemulatorjs/main/romhacks/Glazed%20v8.6.3.zip"
+      "url": "$GBA/https://raw.githack.com/TrapjawwS/funnyemulatorjs/main/romhacks/Glazed%20v8.6.3.zip",
+      "description": "Explore a large Pokémon adventure spanning multiple regions, with new characters, Pokémon, and story events. Train your team and take on a long journey."
     },
     {
       "name": "Pokémon LeafGreen",
       "icon": "icon/pokemonleafgreen.png",
-      "url": "$GBA/https://rawcdn.githack.com/srojam/gba/58893088e3805baaf716e0af6801aaeeae1a0efb/Binaries/pokemongreen.gba"
+      "url": "$GBA/https://rawcdn.githack.com/srojam/gba/58893088e3805baaf716e0af6801aaeeae1a0efb/Binaries/pokemongreen.gba",
+      "description": "Travel through the Kanto region, catch Pokémon, challenge Gym Leaders, and work toward becoming the Pokémon Champion. Build your team and explore towns, routes, and caves."
     },
     {
       "name": "Pokémon Light Platinum",
       "icon": "icon/pokemonlightplatinum.png",
-      "url": "$GBA/https://cdn.jsdelivr.net/gh/JoshMerlino/shsg-pfile/games/pokemon-light-platinum.gba"
+      "url": "$GBA/https://cdn.jsdelivr.net/gh/JoshMerlino/shsg-pfile/games/pokemon-light-platinum.gba",
+      "description": "Explore a Pokémon adventure across new regions with an expanded story and many Pokémon to discover. Train your team and take on gyms, rivals, and major battles."
     },
     {
       "name": "Pokémon Mystery Dungeon: Red Rescue Team",
       "icon": "icon/pokemonmysterydungeonred.png",
-      "url": "$GBA/https://gba.js.org/binaries/mysteryred.gba"
+      "url": "$GBA/https://gba.js.org/binaries/mysteryred.gba",
+      "description": "Play as a human transformed into a Pokémon and join a rescue team. Explore randomly arranged dungeons, help other Pokémon, and uncover why you changed."
     },
     {
       "name": "Pokémon Saiph",
       "icon": "icon/pokemonsaiph.png",
-      "url": "$GBA/https://raw.githack.com/TrapjawwS/funnyemulatorjs/main/romhacks/PK%20Saiph%20Full%20v2020%20Patch.zip"
+      "url": "$GBA/https://raw.githack.com/TrapjawwS/funnyemulatorjs/main/romhacks/PK%20Saiph%20Full%20v2020%20Patch.zip",
+      "description": "Take on a Pokémon adventure with a new region, story, and challenges. Catch and train a team while exploring towns, routes, and unfamiliar places."
     },
     {
       "name": "Pokémon Sun Sky",
       "icon": "icon/pokemonsunsky.png",
-      "url": "$GBA/https://rawcdn.githack.com/vbaemulator/GBA-Roms/f8ff9ba91598a5e996f29c7c27342f062faa989d/Pokemon%20Sun%20Sky.zip"
+      "url": "$GBA/https://rawcdn.githack.com/vbaemulator/GBA-Roms/f8ff9ba91598a5e996f29c7c27342f062faa989d/Pokemon%20Sun%20Sky.zip",
+      "description": "Explore a Pokémon adventure with a custom story and new challenges. Catch Pokémon, train your team, and battle your way through the region."
     },
     {
       "name": "Pokémon Mega X & Y",
       "icon": "icon/pokemonmegaxandy.png",
-      "url": "$GBA/https://cedarisasigma.github.io/romfile/XY.zip"
+      "url": "$GBA/https://cedarisasigma.github.io/romfile/XY.zip",
+      "description": "Play a modified Pokémon adventure featuring Mega Evolution and a changed selection of Pokémon and battles. Build your team and take on the region's challenges."
     },
     {
       "name": "Pokémon Ultra Violet",
       "icon": "icon/pokemonultraviolet.png",
-      "url": "$GBA/https://cedarisasigma.github.io/romfile/UltraViolet.zip"
+      "url": "$GBA/https://cedarisasigma.github.io/romfile/UltraViolet.zip",
+      "description": "Explore a modified version of FireRed with expanded Pokémon-catching options and changes to the adventure. Build your team and travel through Kanto."
     },
     {
       "name": "Naruto Shippuden: Ninja Council 4",
       "icon": "icon/ninjacouncil4.png",
-      "url": "$GBA/https://cedarisasigma.github.io/romfile/NC4.nds"
+      "url": "$GBA/https://cedarisasigma.github.io/romfile/NC4.nds",
+      "description": "Play as characters from Naruto Shippuden in a side-scrolling action adventure. Fight enemies, use character abilities, and progress through stages inspired by the series."
     },
     {
       "name": "Naruto Shippuden: Shinobi Rumble",
       "icon": "icon/narutoshinobirumble.png",
-      "url": "$GBA/https://cedarisasigma.github.io/romfile/NCSR.nds"
+      "url": "$GBA/https://cedarisasigma.github.io/romfile/NCSR.nds",
+      "description": "Battle as Naruto characters in a handheld-style fighting game. Choose a fighter, use special moves, and take on opponents in fast-paced matches."
     },
     {
       "name": "Mario VS Donkey Kong 2",
       "icon": "icon/mariovsdonkeykong2.png",
-      "url": "$GBA/https://cedarisasigma.github.io/romfile/mvdk2.nds"
+      "url": "$GBA/https://cedarisasigma.github.io/romfile/mvdk2.nds",
+      "description": "Guide tiny wind-up Mario toys through puzzle-platform levels. Build paths, avoid hazards, and solve each stage to reach the goal."
     },
     {
       "name": "Mario VS Donkey Kong",
       "icon": "icon/mariovsdonkeykong.png",
-      "url": "$GBA/https://cedarisasigma.github.io/romfile/MarioVSDonkeyKong.zip"
+      "url": "$GBA/https://cedarisasigma.github.io/romfile/MarioVSDonkeyKong.zip",
+      "description": "Solve platforming puzzles by guiding Mini-Mario toys through levels filled with switches, hazards, and obstacles. Plan routes and help every toy reach the exit."
     },
     {
       "name": "COLORMUSE",
       "icon": "icon/colormuse.png",
-      "url": "games/colormuse/"
+      "url": "games/colormuse/",
+      "description": "Create and experiment with color in a relaxed, art-focused experience. Explore its visual tools and use color combinations to complete the game's activities."
     },
     {
       "name": "Kill The Ice Age Baby",
       "icon": "icon/killtheiceagebaby.png",
-      "url": "games/killtheiceagebaby/"
+      "url": "games/killtheiceagebaby/",
+      "description": "Play a short, deliberately absurd arcade-style game built around its internet-meme premise. Follow the objective, avoid obstacles, and see how the challenge plays out."
     },
     {
       "name": "Necro Chess",
       "icon": "icon/autonecrochess.png",
-      "url": "games/autonecrochess/"
+      "url": "games/autonecrochess/",
+      "description": "Play chess with an unusual twist, using a dark fantasy theme and strategic board-game mechanics. Plan your moves, protect your pieces, and try to outmaneuver the opponent."
     },
     {
       "name": "Time Shooter",
       "icon": "icon/timeshooter.png",
-      "url": "games/timeshooter/"
+      "url": "games/timeshooter/",
+      "description": "Move through action levels where time advances when you move. Plan each action, avoid incoming threats, and use the environment to complete each encounter."
     },
     {
       "name": "Time Shooter 3",
       "icon": "icon/timeshooter3.png",
-      "url": "games/timeshooter3/"
+      "url": "games/timeshooter3/",
+      "description": "Take on more time-bending action challenges where the world moves when you do. Dodge, plan your movements, and clear each stage using careful timing."
     },
     {
       "name": "Time Shooter 2",
       "icon": "icon/timeshooter2.png",
-      "url": "games/timeshooter2/"
+      "url": "games/timeshooter2/",
+      "description": "Fight through time-slowing action levels where standing still pauses the world. Think ahead, move carefully, and complete each encounter."
     },
     {
       "name": "SUPERHOT",
       "icon": "icon/superhot.png",
-      "url": "games/superhot/"
+      "url": "games/superhot/",
+      "description": "Play a stylish first-person action game where time only moves when you move. Plan your route through each encounter and use precise timing to get past enemies."
     },
     {
       "name": "Moto X3M",
       "icon": "icon/motox3m.png",
-      "url": "https://motox3munblocked.github.io/"
+      "url": "https://motox3munblocked.github.io/",
+      "description": "Race a motorcycle through obstacle courses packed with ramps, traps, and explosive stunts. Balance your bike, land safely, and finish each level quickly."
     },
     {
       "name": "Moto X3M Spooky",
       "icon": "icon/motox3mspooky.png",
-      "url": "games/motox3mspooky/"
+      "url": "games/motox3mspooky/",
+      "description": "Ride through a Halloween-themed set of motorcycle levels filled with spooky obstacles and tricky stunts. Control your balance and reach the finish line."
     },
     {
       "name": "Moto X3M Pool Party",
       "icon": "icon/motox3mpoolparty.png",
-      "url": "games/motox3mpoolparty/"
+      "url": "games/motox3mpoolparty/",
+      "description": "Race through water-park-inspired motorcycle courses with ramps, loops, and hazards. Perform stunts, avoid crashes, and beat the clock."
     },
     {
       "name": "Moto X3M 2",
       "icon": "icon/motox3m2.png",
-      "url": "games/motox3m2/"
+      "url": "games/motox3m2/",
+      "description": "Take on more motorcycle obstacle courses with jumps, traps, and stunt-filled routes. Keep your balance and reach the end as quickly as possible."
     },
     {
       "name": "Papa's Wingeria",
       "icon": "icon/papaswingeria.png",
-      "url": "$FLASH/papaswingeria.swf"
+      "url": "$FLASH/papaswingeria.swf",
+      "description": "Run a chicken-wing restaurant by taking orders, frying wings, adding sauces, and plating meals. Keep customers happy by matching their orders carefully."
     },
     {
       "name": "Papa's Donuteria",
       "icon": "icon/papasdonuteria.png",
-      "url": "$FLASH/papasdonuteria.swf"
+      "url": "$FLASH/papasdonuteria.swf",
+      "description": "Manage a donut shop by preparing dough, frying donuts, adding toppings, and serving customers. Balance speed and accuracy to earn better tips."
     },
     {
       "name": "Papa's Taco Mia",
       "icon": "icon/papastacomia.png",
-      "url": "$FLASH/papastacomia.swf"
+      "url": "$FLASH/papastacomia.swf",
+      "description": "Run a taco restaurant by grilling meat, building tacos, and adding toppings to match each customer's order. Keep the line moving and earn high scores."
     },
     {
       "name": "Papa's Bakeria",
       "icon": "icon/papasbakeria.png",
-      "url": "$FLASH/papasbakeria.swf"
+      "url": "$FLASH/papasbakeria.swf",
+      "description": "Manage a bakery by preparing pies, baking them, and adding toppings to customer specifications. Follow orders carefully to keep customers satisfied."
     },
     {
       "name": "Operius",
       "icon": "icon/operius.png",
-      "url": "https://bitfexl.github.io/operius/"
+      "url": "https://bitfexl.github.io/operius/",
+      "description": "Pilot a ship through a fast arcade shooter filled with enemies and obstacles. Dodge incoming attacks, fire back, and try to survive for a high score."
     },
     {
       "name": "ULTRAKILL",
       "icon": "icon/ultrakill.png",
-      "url": "games/ultrakill/"
+      "url": "games/ultrakill/",
+      "description": "Play a fast, movement-focused first-person shooter where aggressive combat and stylish combos keep you alive. Dash through arenas, fight machines and demons, and rank your performance."
     },
     {
       "name": "Five Nights At Winston's",
       "icon": "icon/fnaw.png",
-      "url": "https://eminence5070.github.io/games/fnaw.html"
+      "url": "https://eminence5070.github.io/games/fnaw.html",
+      "description": "Survive a night-shift horror game by monitoring your surroundings and managing limited resources. Watch for unusual activity and make it through until morning."
     },
     {
       "name": "Extreme Smiley Match 4",
       "icon": "icon/extremesmileymatch4.png",
-      "url": "$FLASH/extremesmileymatch4.swf"
+      "url": "$FLASH/extremesmileymatch4.swf",
+      "description": "Play a connect-four-style puzzle game with expressive smiley pieces. Line up four pieces before your opponent and block their attempts to do the same."
     },
     {
       "name": "Tunnel Rush 2",
       "icon": "icon/tunnelrush2.png",
-      "url": "https://cedarisasigma.github.io/tunnelrush2/"
+      "url": "https://cedarisasigma.github.io/tunnelrush2/",
+      "description": "Race through a fast-moving 3D tunnel filled with barriers and sudden obstacles. React quickly, dodge left and right, and try to survive as the speed increases."
     },
     {
       "name": "Tunnel Rush",
       "icon": "icon/tunnelrush.png",
-      "url": "https://cedarisasigma.github.io/tunnelrush/"
+      "url": "https://cedarisasigma.github.io/tunnelrush/",
+      "description": "Dodge colorful obstacles while speeding through a twisting 3D tunnel. Use quick reactions to avoid barriers and last as long as possible."
     },
     {
       "name": "Vex X3M 2",
       "icon": "icon/vexx3m2.png",
-      "url": "games/vexx3m2/"
+      "url": "games/vexx3m2/",
+      "description": "Ride through obstacle-filled tracks that combine Vex-style platforming with motorcycle stunts. Avoid hazards, control your speed, and reach the finish."
     },
     {
       "name": "Vex X3M",
       "icon": "icon/vexx3m.png",
-      "url": "games/vexx3m/"
+      "url": "games/vexx3m/",
+      "description": "Take on motorcycle courses filled with platforming hazards, jumps, and traps. Balance your bike and find a safe path to the finish."
     },
     {
       "name": "Vex Challenges",
       "icon": "icon/vexchallenges.png",
-      "url": "games/vexchallenges/"
+      "url": "games/vexchallenges/",
+      "description": "Complete a series of timed platforming challenges using precise jumps, wall slides, and quick movement. Learn each course and beat the clock."
     },
     {
       "name": "Vex 8",
       "icon": "icon/vex8.png",
-      "url": "games/vex8/"
+      "url": "games/vex8/",
+      "description": "Guide a stick figure through challenging obstacle courses full of spikes, moving platforms, and traps. Run, jump, slide, and master each level."
     },
     {
       "name": "Vex 7",
       "icon": "icon/vex7.png",
-      "url": "games/vex7/"
+      "url": "games/vex7/",
+      "description": "Navigate a series of precision platforming levels filled with hazards and tricky jumps. Use wall jumps, slides, and timing to reach each checkpoint."
     },
     {
       "name": "Vex 6",
       "icon": "icon/vex6.png",
-      "url": "games/vex6/"
+      "url": "games/vex6/",
+      "description": "Run through obstacle courses packed with spikes, moving traps, and platforming puzzles. Use precise movement to survive and reach the exit."
     },
     {
       "name": "Vex 5",
       "icon": "icon/vex5.png",
-      "url": "games/vex5/"
+      "url": "games/vex5/",
+      "description": "Test your platforming skills across challenging levels with hazards, checkpoints, and hidden routes. Time your jumps and avoid traps."
     },
     {
       "name": "Vex 4",
       "icon": "icon/vex4.png",
-      "url": "games/vex4/"
+      "url": "games/vex4/",
+      "description": "Play a stick-figure platformer built around precise movement through dangerous obstacle courses. Reach checkpoints and make it to the exit."
     },
     {
       "name": "Vex 3 XMAS",
       "icon": "icon/vex3xmas.png",
-      "url": "games/vex3xmas/"
+      "url": "games/vex3xmas/",
+      "description": "Take on a festive version of Vex with snowy levels and holiday-themed obstacles. Run, jump, and avoid traps on your way to the finish."
     },
     {
       "name": "Vex 3",
       "icon": "icon/vex3.png",
-      "url": "$FLASH/vex3.swf"
+      "url": "$FLASH/vex3.swf",
+      "description": "Guide a stick figure through increasingly difficult platforming stages. Use running, jumping, sliding, and wall movement to avoid hazards."
     },
     {
       "name": "Vex 2",
       "icon": "icon/vex2.png",
-      "url": "$FLASH/vex2.swf"
+      "url": "$FLASH/vex2.swf",
+      "description": "Navigate tricky platforming levels full of spikes, traps, and moving obstacles. Master the controls and reach the end of each stage."
     },
     {
       "name": "Vex 1",
       "icon": "icon/vex1.png",
-      "url": "$FLASH/vex1.swf"
+      "url": "$FLASH/vex1.swf",
+      "description": "A challenging stick-figure platformer where you run and jump through obstacle-filled levels. Avoid traps, use checkpoints, and reach the exit."
     },
     {
       "name": "Worldle",
       "icon": "icon/worldle.png",
-      "url": "games/worldle/"
+      "url": "games/worldle/",
+      "description": "Identify a country from its outline and use distance and direction clues to narrow down the answer. Test your geography knowledge with each puzzle."
     },
     {
       "name": "You VS 100",
       "icon": "icon/youvs100.png",
-      "url": "https://cedarisasigma.github.io/youvs100/"
+      "url": "https://cedarisasigma.github.io/youvs100/",
+      "description": "Face off against a crowd of opponents in an arcade-style survival challenge. Move, fight, and try to outlast the group."
     },
     {
       "name": "Happy Wheels",
       "icon": "icon/happywheels.png",
-      "url": "$FLASH/happywheels.swf"
+      "url": "$FLASH/happywheels.swf",
+      "description": "Guide characters through physics-based obstacle courses filled with traps and unpredictable hazards. Control your movement carefully and try to reach the finish."
     },
     {
       "name": "Pokémon Ruby",
       "icon": "icon/pokemonruby.png",
-      "url": "$GBA/https://eminence5070.github.io/apps/gbajs/binaries/pokemon-ruby.gba"
+      "url": "$GBA/https://eminence5070.github.io/apps/gbajs/binaries/pokemon-ruby.gba",
+      "description": "Travel through the Hoenn region, catch and train Pokémon, challenge Gym Leaders, and stop a team with plans for the region. Build a team and become Champion."
     },
     {
       "name": "Pokémon FireRed: Rocket Edition",
       "icon": "icon/pokemonfireredrocket.png",
-      "url": "$GBA/https://eminence5070.github.io/apps/gbajs/binaries/firered-rocket-edition.gba"
+      "url": "$GBA/https://eminence5070.github.io/apps/gbajs/binaries/firered-rocket-edition.gba",
+      "description": "Experience the Kanto adventure from the perspective of Team Rocket. Take on missions, encounter familiar characters, and explore a different side of the Pokémon story."
     },
     {
       "name": "Pokémon FireRed: Randomizer",
       "icon": "icon/pokemonfireredrandomizer.png",
-      "url": "$GBA/https://eminence5070.github.io/apps/gbajs/binaries/fireredrandomizer.gba"
+      "url": "$GBA/https://eminence5070.github.io/apps/gbajs/binaries/fireredrandomizer.gba",
+      "description": "Replay the Kanto Pokémon adventure with randomized encounters and surprises. Adapt your team as you explore, battle trainers, and challenge gyms."
     },
     {
       "name": "Pokémon FireRed",
       "icon": "icon/pokemonfirered.png",
-      "url": "$GBA/https://eminence5070.github.io/apps/emulatorjs/pokemonfirered.gba"
+      "url": "$GBA/https://eminence5070.github.io/apps/emulatorjs/pokemonfirered.gba",
+      "description": "Explore the Kanto region, catch Pokémon, challenge Gym Leaders, and work toward the Pokémon League. Train your team and discover the world."
     },
     {
       "name": "Pokémon Emerald",
       "icon": "icon/pokemonemerald.png",
-      "url": "$GBA/https://eminence5070.github.io/apps/emulatorjs/pokemonemerald.gba"
+      "url": "$GBA/https://eminence5070.github.io/apps/emulatorjs/pokemonemerald.gba",
+      "description": "Explore Hoenn, catch and train Pokémon, challenge Gym Leaders, and face the teams threatening the region. Build a team and aim to become Champion."
     },
     {
       "name": "Pokémon Sapphire",
       "icon": "icon/pokemonsapphire.png",
-      "url": "$GBA/https://eminence5070.github.io/apps/emulatorjs/pokemonsapphire.gba"
+      "url": "$GBA/https://eminence5070.github.io/apps/emulatorjs/pokemonsapphire.gba",
+      "description": "Journey through Hoenn, collect Pokémon, battle Gym Leaders, and stop Team Aqua's plans. Explore the region and work toward the Pokémon League."
     },
     {
       "name": "Street Fighter 2",
       "icon": "icon/streetfighter2.png",
-      "url": "$GBA/https://eminence5070.github.io/apps/emulatorjs/streetfighter2.gba"
+      "url": "$GBA/https://eminence5070.github.io/apps/emulatorjs/streetfighter2.gba",
+      "description": "Choose a fighter and compete in classic one-on-one martial arts battles. Learn each character's moves, block attacks, and land combos to win."
     },
     {
       "name": "Super Mario Bros",
       "icon": "icon/supermariobros.png",
-      "url": "$GBA/https://eminence5070.github.io/apps/emulatorjs/supermariobros.gba"
+      "url": "$GBA/https://eminence5070.github.io/apps/emulatorjs/supermariobros.gba",
+      "description": "Run and jump through the Mushroom Kingdom as Mario, avoiding enemies and obstacles on your way to rescue the princess. Collect power-ups and reach the flagpole."
     },
     {
       "name": "Super Mario Kart",
       "icon": "icon/supermariokart.png",
-      "url": "$GBA/https://eminence5070.github.io/apps/emulatorjs/supermariokart.smc"
+      "url": "$GBA/https://eminence5070.github.io/apps/emulatorjs/supermariokart.smc",
+      "description": "Race as classic Nintendo characters across colorful tracks. Drift around corners, use items, and try to finish ahead of the other racers."
     },
     {
       "name": "Super Metroid",
       "icon": "icon/supermetroid.png",
-      "url": "$GBA/https://eminence5070.github.io/apps/emulatorjs/supermetroid.sfc"
+      "url": "$GBA/https://eminence5070.github.io/apps/emulatorjs/supermetroid.sfc",
+      "description": "Explore the planet Zebes as Samus, collecting upgrades and unlocking new areas. Fight alien creatures, solve environmental puzzles, and uncover the planet's secrets."
     },
     {
       "name": "Mario Kart 64",
       "icon": "icon/mariokart64.png",
-      "url": "$GBA/https://eminence5070.github.io/apps/emulatorjs/mariokart64.n64"
+      "url": "$GBA/https://eminence5070.github.io/apps/emulatorjs/mariokart64.n64",
+      "description": "Race across imaginative tracks as Mario characters, using drifting and items to overtake your rivals. Finish first in each cup to claim victory."
     },
     {
       "name": "Mega Man X",
       "icon": "icon/megamanx.png",
-      "url": "$GBA/https://eminence5070.github.io/apps/emulatorjs/megamanx.smc"
+      "url": "$GBA/https://eminence5070.github.io/apps/emulatorjs/megamanx.smc",
+      "description": "Play as X in a futuristic action-platformer, defeat enemy bosses, collect upgrades, and gain new abilities. Use precise jumps and attacks to overcome each stage."
     },
     {
       "name": "Mortal Kombat 2",
       "icon": "icon/mortalkombat2.png",
-      "url": "$GBA/https://eminence5070.github.io/apps/emulatorjs/mortalkombat2.smc"
+      "url": "$GBA/https://eminence5070.github.io/apps/emulatorjs/mortalkombat2.smc",
+      "description": "Choose a fighter and battle opponents in a classic arcade fighting game. Learn special moves, time your attacks, and win each match."
     },
     {
       "name": "New Super Mario Bros",
       "icon": "icon/newsupermariobros.png",
-      "url": "$GBA/https://eminence5070.github.io/apps/emulatorjs/newsupermariobros.nds"
+      "url": "$GBA/https://eminence5070.github.io/apps/emulatorjs/newsupermariobros.nds",
+      "description": "Guide Mario through side-scrolling levels filled with enemies, secrets, and power-ups. Jump across platforms, explore hidden routes, and reach the goal."
     },
     {
       "name": "Banjo-Tooie",
       "icon": "icon/banjotooie.png",
-      "url": "$GBA/https://eminence5070.github.io/apps/emulatorjs/banjotooie.n64"
+      "url": "$GBA/https://eminence5070.github.io/apps/emulatorjs/banjotooie.n64",
+      "description": "Explore large worlds as Banjo and Kazooie, solve puzzles, collect items, and use their combined abilities to overcome challenges. Discover secrets and help the characters on their adventure."
     },
     {
       "name": "Animal Crossing: Wild World",
       "icon": "icon/animalcrossingwildworld.png",
-      "url": "$GBA/https://eminence5070.github.io/apps/emulatorjs/animalcrossingwildworld.nds"
+      "url": "$GBA/https://eminence5070.github.io/apps/emulatorjs/animalcrossingwildworld.nds",
+      "description": "Build a cozy life in a village of animal neighbors. Decorate your home, collect items, fish, catch bugs, and enjoy daily activities at your own pace."
     },
     {
       "name": "Sandtrix",
       "icon": "icon/sandtrix.png",
-      "url": "$GBA/https://eminence5070.github.io/apps/emulatorjs/sandtrix.gba"
+      "url": "$GBA/https://eminence5070.github.io/apps/emulatorjs/sandtrix.gba",
+      "description": "Drop and arrange falling sand-like pieces to create matching patterns and clear space. Plan placements carefully as the board fills up."
     },
     {
       "name": "Flappy Bird",
       "icon": "icon/flappybird.png",
-      "url": "games/flappybird/"
+      "url": "games/flappybird/",
+      "description": "Guide a small bird through narrow gaps between pipes by tapping to keep it airborne. Try to travel as far as possible without hitting an obstacle."
     },
     {
       "name": "Grand Roulette",
       "icon": "icon/grandroulette.png",
-      "url": "$FLASH/grandroulette.swf"
+      "url": "$FLASH/grandroulette.swf",
+      "description": "Play a roulette-style casino game by placing virtual chips on numbers or outcomes and watching the wheel determine the result."
     },
     {
       "name": "Mortal Kombat: Karnage",
       "icon": "icon/mortalkombatkarnage.png",
-      "url": "$FLASH/mortalkombatkarnage.swf"
+      "url": "$FLASH/mortalkombatkarnage.swf",
+      "description": "Fight through a fan-made Mortal Kombat-style action game with fast combat and familiar fighting mechanics. Choose your character and take on opponents."
     },
     {
       "name": "Learn to Fly 2",
       "icon": "icon/learn2fly.png",
-      "url": "$FLASH/learn2fly.swf"
+      "url": "$FLASH/learn2fly.swf",
+      "description": "Help a determined penguin improve its flight distance using upgrades and equipment. Launch, earn rewards, and improve your setup between attempts."
     },
     {
       "name": "Jack Smith",
       "icon": "icon/jacksmith.png",
-      "url": "$FLASH/jacksmith.swf"
+      "url": "$FLASH/jacksmith.swf",
+      "description": "Play as a blacksmith who crafts weapons for adventurers. Follow customer orders, forge equipment carefully, and prepare heroes for their quests."
     },
     {
       "name": "MotherLoad",
       "icon": "icon/motherload.png",
-      "url": "$FLASH/motherload.swf"
+      "url": "$FLASH/motherload.swf",
+      "description": "Mine beneath the surface of Mars, collect valuable resources, and upgrade your drilling machine. Manage fuel and cargo as you dig deeper."
     },
     {
       "name": "Poker",
       "icon": "icon/poker.png",
-      "url": "$FLASH/poker.swf"
+      "url": "$FLASH/poker.swf",
+      "description": "Play a classic card game where you make hands, read the table, and decide when to bet or fold. Try to build the strongest hand each round."
     },
     {
       "name": "Sierra 7",
       "icon": "icon/sierra7.png",
-      "url": "$FLASH/sierra7.swf"
+      "url": "$FLASH/sierra7.swf",
+      "description": "Play a tactical first-person shooting game built around short missions and careful aiming. Take cover, react to threats, and complete each operation."
     },
     {
       "name": "Run 3",
       "icon": "icon/run3.png",
-      "url": "$FLASH/run3.swf"
+      "url": "$FLASH/run3.swf",
+      "description": "Guide a small alien through tunnels floating in space. Run along walls, jump over gaps, and navigate increasingly difficult courses."
     },
     {
       "name": "Storm the House",
       "icon": "icon/stormthehouse.png",
-      "url": "$FLASH/stormthehouse.swf"
+      "url": "$FLASH/stormthehouse.swf",
+      "description": "Defend your base from incoming attackers using careful aim and upgrades. Earn resources between waves and strengthen your defenses."
     },
     {
       "name": "Storm the House 2",
       "icon": "icon/stormthehouse2.png",
-      "url": "$FLASH/stormthehouse2.swf"
+      "url": "$FLASH/stormthehouse2.swf",
+      "description": "Protect your base against increasingly difficult waves of enemies. Aim accurately, upgrade your defenses, and survive each attack."
     },
     {
       "name": "Strike Force Heroes 2",
       "icon": "icon/strikeforceheroes2.png",
-      "url": "$FLASH/strikeforceheroes2.swf"
+      "url": "$FLASH/strikeforceheroes2.swf",
+      "description": "Fight through action missions in a side-scrolling shooter. Choose classes, customize equipment, and take on enemy squads."
     },
     {
       "name": "Strike Force Heroes 3",
       "icon": "icon/strikeforceheroes3.png",
-      "url": "$FLASH/strikeforceheroes3.swf"
+      "url": "$FLASH/strikeforceheroes3.swf",
+      "description": "Battle through a campaign of shooter missions with different classes, weapons, and upgrades. Build your loadout and complete each objective."
     },
     {
       "name": "Super Mario Flash 2",
       "icon": "icon/supermarioflash2.png",
-      "url": "$FLASH/supermarioflash2.swf"
+      "url": "$FLASH/supermarioflash2.swf",
+      "description": "Play a fan-made side-scrolling Mario platformer with classic enemies, power-ups, and levels. Run, jump, and make your way to the goal."
     },
     {
       "name": "Swords and Sandals",
       "icon": "icon/swordsandsandals.png",
-      "url": "$FLASH/swordsandsandals.swf"
+      "url": "$FLASH/swordsandsandals.swf",
+      "description": "Create a gladiator and battle in turn-based arena combat. Train your fighter, buy equipment, and defeat opponents to become champion."
     },
     {
       "name": "Swords and Sandals II",
       "icon": "icon/swordsandsandals2.png",
-      "url": "$FLASH/swordsandsandals2.swf"
+      "url": "$FLASH/swordsandsandals2.swf",
+      "description": "Build a gladiator, improve their skills, and fight through a series of arena battles. Choose equipment and tactics to defeat stronger rivals."
     },
     {
       "name": "Swords and Sandals: Crusader",
       "icon": "icon/swordsandsandalscrusader.png",
-      "url": "$FLASH/swordsandsandalscrusader.swf"
+      "url": "$FLASH/swordsandsandalscrusader.swf",
+      "description": "Lead a fantasy army through tactical battles in a medieval setting. Manage your forces, choose your strategy, and defeat opposing armies."
     },
     {
       "name": "Swords and Souls",
       "icon": "icon/swordsandsouls.png",
-      "url": "$FLASH/swordsandsouls.swf"
+      "url": "$FLASH/swordsandsouls.swf",
+      "description": "Train a hero through mini-games that improve combat skills, then use those abilities in arena battles. Earn rewards and grow stronger with each fight."
     },
     {
       "name": "The Impossible Quiz 2",
       "icon": "icon/theimpossiblequiz2.png",
-      "url": "$FLASH/theimpossiblequiz2.swf"
+      "url": "$FLASH/theimpossiblequiz2.swf",
+      "description": "Answer a series of bizarre, tricky, and often unexpected questions. Think creatively, watch for wordplay, and try not to fall for the game's tricks."
     },
     {
       "name": "Unfair Mario",
       "icon": "icon/unfairmario.png",
-      "url": "$FLASH/unfairmario.swf"
+      "url": "$FLASH/unfairmario.swf",
+      "description": "Play a Mario-style platformer where hidden traps make familiar-looking levels dangerous. Learn from surprises and carefully work your way to the finish."
     },
     {
       "name": "Vector TD",
       "icon": "icon/vectortd.png",
-      "url": "$FLASH/vectortd.swf"
+      "url": "$FLASH/vectortd.swf",
+      "description": "Build and upgrade defensive towers along a path to stop waves of enemies. Choose tower placement and upgrades strategically to protect your base."
     },
     {
       "name": "Melon Playground",
       "icon": "icon/melonplayground.png",
-      "url": "games/melonplayground/"
+      "url": "games/melonplayground/",
+      "description": "Experiment in a physics sandbox by placing characters, objects, and tools into an open environment. Build scenes, test interactions, and create your own setups."
     },
     {
       "name": "Zombotron 2",
       "icon": "icon/zombotron2.png",
-      "url": "$FLASH/zombotron2.swf"
+      "url": "$FLASH/zombotron2.swf",
+      "description": "Explore alien environments, fight hostile creatures, and solve platforming challenges in an action-adventure shooter. Find equipment and push through each stage."
     },
     {
       "name": "The Final Earth 2",
       "icon": "icon/thefinalearth2.png",
-      "url": "games/thefinalearth2/"
+      "url": "games/thefinalearth2/",
+      "description": "Build and manage a growing space colony after humanity leaves Earth. Assign workers, construct buildings, and balance resources to keep your settlement thriving."
     },
     {
       "name": "Wordle",
       "icon": "icon/wordle.png",
-      "url": "https://bosorioo.github.io/wordle-unlimited/"
+      "url": "https://bosorioo.github.io/wordle-unlimited/",
+      "description": "Guess the hidden five-letter word in a limited number of attempts. Use the color clues after each guess to figure out which letters belong in the answer."
     },
     {
       "name": "Retro Bowl",
       "icon": "icon/retrobowl.png",
-      "url": "games/retrobowl/"
+      "url": "games/retrobowl/",
+      "description": "Manage an American football team as both coach and quarterback. Build your roster, make strategic decisions, and lead your team through the season."
     },
     {
       "name": "Cookie Clicker",
       "icon": "icon/cookieclicker.png",
-      "url": "$SRChttps://www.cookieclicker.com/"
+      "url": "$SRChttps://www.cookieclicker.com/",
+      "description": "Bake cookies by clicking and buying upgrades that produce more cookies automatically. Expand your cookie empire and unlock increasingly powerful buildings."
     },
     {
       "name": "Crazy Cars",
       "icon": "icon/crazycars.png",
-      "url": "games/crazycars/"
+      "url": "games/crazycars/",
+      "description": "Drive through arcade-style racing challenges, steer around obstacles, and try to reach the finish without losing control."
     },
     {
       "name": "Monkey Mart",
       "icon": "icon/monkeymart.png",
-      "url": "games/monkeymart/"
+      "url": "games/monkeymart/",
+      "description": "Run a supermarket as a busy monkey, stocking shelves, collecting products, and serving customers. Expand the store and keep everything running smoothly."
     },
     {
       "name": "Crazy Cattle 3D",
       "icon": "icon/crazycattle3d.png",
-      "url": "games/crazycattle3d/"
+      "url": "games/crazycattle3d/",
+      "description": "Control a chaotic sheep in a physics-based arena and try to outlast the other animals. Use momentum and the environment to stay in the match."
     },
     {
       "name": "Chess",
       "icon": "icon/chess.png",
-      "url": "games/chess/"
+      "url": "games/chess/",
+      "description": "Play the classic strategy game of chess. Move pieces according to their rules, protect your king, and try to checkmate your opponent."
     },
     {
       "name": "Block Blast",
       "icon": "icon/blockblast.png",
-      "url": "games/blockblast/"
+      "url": "games/blockblast/",
+      "description": "Place different-shaped blocks onto a grid to complete rows and columns. Plan ahead to keep space open and earn the highest score you can."
     },
     {
       "name": "Ages of Conflict",
       "icon": "icon/agesofconflict.png",
-      "url": "games/agesofconflict/"
+      "url": "games/agesofconflict/",
+      "description": "Create and observe a world of nations competing, forming alliances, and changing borders. Set up scenarios and watch the simulation unfold."
     },
     {
       "name": "Awesome Tanks 2",
       "icon": "icon/awesometanks2.png",
-      "url": "$FLASH/awesometanks2.swf"
+      "url": "$FLASH/awesometanks2.swf",
+      "description": "Pilot a tank through enemy-filled arenas, destroy targets, collect upgrades, and improve your vehicle. Use movement and aim to survive each level."
     },
     {
       "name": "Slowroads",
       "icon": "icon/slowroads.png",
-      "url": "games/slowroads/"
+      "url": "games/slowroads/",
+      "description": "Drive along scenic, procedurally generated roads through relaxing landscapes. Enjoy a calm driving experience and explore the changing scenery."
     },
     {
       "name": "AdVenture Capitalist",
       "icon": "icon/adventurecapitalist.png",
-      "url": "games/adventurecapitalist/"
+      "url": "games/adventurecapitalist/",
+      "description": "Build a business empire by investing in businesses, hiring managers, and earning money automatically. Reinvest profits to grow faster and expand your ventures."
     },
     {
       "name": "Deltarune",
       "icon": "icon/deltarune.png",
-      "url": "games/deltarune/"
+      "url": "games/deltarune/",
+      "description": "Explore a strange fantasy world with Kris and their friends. Solve puzzles, meet unusual characters, and take part in turn-based battles where choices matter."
     },
     {
       "name": "Henry Stickmin: Breaking The Bank",
       "icon": "icon/henrybreaking.png",
-      "url": "$FLASH/breakingthebank.swf"
+      "url": "$FLASH/breakingthebank.swf",
+      "description": "Help Henry Stickmin attempt a ridiculous bank heist by choosing from a series of options. Discover the many funny ways each decision can turn out."
     },
     {
       "name": "Henry Stickmin: Escaping The Prison",
       "icon": "icon/henryescaping.png",
-      "url": "$FLASH/escapingtheprison.swf"
+      "url": "$FLASH/escapingtheprison.swf",
+      "description": "Choose how Henry tries to escape from prison in a branching comedy adventure. Experiment with different items and decisions to uncover multiple endings."
     },
     {
       "name": "Henry Stickmin: Fleeing The Complex",
       "icon": "icon/henryfleeing.png",
-      "url": "$FLASH/fleeingthecomplex.swf"
+      "url": "$FLASH/fleeingthecomplex.swf",
+      "description": "Guide Henry through a high-security facility by choosing actions at key moments. Find successful routes and discover the many unexpected outcomes."
     },
     {
       "name": "Henry Stickmin: Infiltrating The Airship",
       "icon": "icon/henryairship.png",
-      "url": "$FLASH/infiltratingtheairship.swf"
+      "url": "$FLASH/infiltratingtheairship.swf",
+      "description": "Help Henry sneak aboard an airship using a collection of unusual tools and choices. Explore branching paths and find the different endings."
     },
     {
       "name": "Henry Stickmin: Stealing The Diamond",
       "icon": "icon/henrystealing.png",
-      "url": "$FLASH/stealingthediamond.swf"
+      "url": "$FLASH/stealingthediamond.swf",
+      "description": "Plan Henry's attempt to steal a valuable diamond by choosing from several strange approaches. Test different options and uncover every outcome."
     },
     {
       "name": "Friday Night Funkin: Megapack",
       "icon": "icon/fridaynightfunkinmegapack.png",
-      "url": "https://realdunkin.github.io/fnfmegapack-html5-test/"
+      "url": "https://realdunkin.github.io/fnfmegapack-html5-test/",
+      "description": "Play a collection of rhythm battles where you press the matching arrow keys in time with the music. Keep the beat and try to win each song."
     },
     {
       "name": "Eggy Car",
       "icon": "icon/eggycar.png",
-      "url": "games/eggycar/"
+      "url": "games/eggycar/",
+      "description": "Drive a small car while keeping a fragile egg balanced on top. Navigate hills and bumps carefully to travel as far as possible."
     },
     {
       "name": "Don't Shoot The Puppy",
       "icon": "icon/dontshootthepuppy.png",
-      "url": "$FLASH/dontshoothtepuppy.swf"
+      "url": "$FLASH/dontshoothtepuppy.swf",
+      "description": "Try to complete a challenge without accidentally triggering the wrong action. Pay attention to the instructions and keep your reactions under control."
     },
     {
       "name": "Drive Mad",
       "icon": "icon/drivemad.png",
-      "url": "https://eminence5070.github.io/games/drivemad/"
+      "url": "https://eminence5070.github.io/games/drivemad/",
+      "description": "Drive unusual vehicles across physics-based obstacle courses. Balance acceleration and braking to cross gaps, ramps, and tricky terrain."
     },
     {
       "name": "Duck Hunt",
       "icon": "icon/duckhunt.png",
-      "url": "https://mmankar35.github.io/PAI-Games/games/duck-hunt/index.html"
+      "url": "https://mmankar35.github.io/PAI-Games/games/duck-hunt/index.html",
+      "description": "Aim at flying ducks and try to hit them before they leave the screen. Test your timing and accuracy in this classic arcade shooting game."
     },
     {
       "name": "Duck Life",
       "icon": "icon/ducklife.png",
-      "url": "$FLASH/ducklife.swf"
+      "url": "$FLASH/ducklife.swf",
+      "description": "Train a duck in running, swimming, flying, and climbing before entering races. Improve its skills and compete to become the best duck."
     },
     {
       "name": "Duck Life 2",
       "icon": "icon/ducklife2.png",
-      "url": "$FLASH/ducklife2.swf"
+      "url": "$FLASH/ducklife2.swf",
+      "description": "Train your duck in several activities and enter races to earn rewards. Improve its abilities and work toward winning the championship."
     },
     {
       "name": "Duck Life 3",
       "icon": "icon/ducklife3.png",
-      "url": "$FLASH/ducklife3.swf"
+      "url": "$FLASH/ducklife3.swf",
+      "description": "Raise and train a duck with different abilities, then compete in races and challenges. Build up its skills to take on tougher opponents."
     },
     {
       "name": "Duck Life 4",
       "icon": "icon/ducklife4.png",
-      "url": "$FLASH/ducklife4.swf"
+      "url": "$FLASH/ducklife4.swf",
+      "description": "Train a team of ducks in different events and compete in races around the world. Improve their stats and unlock new challenges."
     },
     {
       "name": "Duck Life 5: Treasure Hunt",
       "icon": "icon/ducklife5.png",
-      "url": "$FLASH/ducklife5.swf"
+      "url": "$FLASH/ducklife5.swf",
+      "description": "Explore caves and search for treasure as you guide your duck through platforming challenges. Collect items and discover new areas."
     },
     {
       "name": "Crossy Road",
       "icon": "icon/crossyroad.png",
-      "url": "https://gfile.pages.dev/crossy/"
+      "url": "https://gfile.pages.dev/crossy/",
+      "description": "Help a character cross busy roads, rivers, and railway tracks without getting hit. Time each move carefully and see how far you can travel."
     },
     {
       "name": "Cyber Slots",
       "icon": "icon/cyberslots.png",
-      "url": "$FLASH/cyberslots.swf"
+      "url": "$FLASH/cyberslots.swf",
+      "description": "Play a futuristic slot-machine-style arcade game using virtual credits. Match symbols and explore its neon-themed presentation."
     },
     {
       "name": "Cluster Rush",
       "icon": "icon/clusterrush.png",
-      "url": "https://angry512.github.io/nacho-cs.github.io/game"
+      "url": "https://angry512.github.io/nacho-cs.github.io/game",
+      "description": "Jump between moving trucks as they race through obstacle-filled courses. Keep your balance, react quickly, and avoid falling behind."
     },
     {
       "name": "Cut The Rope",
       "icon": "icon/cuttherope.png",
-      "url": "https://cedarisasigma.github.io/clcuttherope.html"
+      "url": "https://cedarisasigma.github.io/clcuttherope.html",
+      "description": "Feed Om Nom by cutting ropes and using physics to guide candy into his mouth. Collect stars and solve each level's puzzle."
     },
     {
       "name": "Cheese Chompers 3D",
       "icon": "icon/cheesechompers3d.png",
-      "url": "games/cheesechompers3d/"
+      "url": "games/cheesechompers3d/",
+      "description": "Control a small mouse-like character in a 3D arena and use momentum to knock opponents around. Stay on the platform and try to be the last one standing."
     },
     {
       "name": "Checkers",
       "icon": "icon/checkers.png",
-      "url": "https://cedarisasigma.github.io/checkers/"
+      "url": "https://cedarisasigma.github.io/checkers/",
+      "description": "Play the classic board game by moving pieces diagonally, jumping over opponents, and trying to capture all their pieces. Reach the far side to crown your kings."
     },
     {
       "name": "Capybara Clicker",
       "icon": "icon/capybaraclicker.png",
-      "url": "games/capybaraclicker/"
+      "url": "games/capybaraclicker/",
+      "description": "Click to earn capybaras, buy upgrades, and grow your capybara collection. Unlock boosts and automate progress as your numbers increase."
     },
     {
       "name": "Hollow Knight",
       "icon": "icon/hollowknight.png",
-      "url": "games/hollowknight/"
+      "url": "games/hollowknight/",
+      "description": "Explore the underground kingdom of Hallownest as a small knight. Fight challenging enemies, discover hidden paths, and uncover the kingdom's forgotten history."
     },
     {
       "name": "BitLife",
       "icon": "icon/bitlife.png",
-      "url": "https://mackeylol.github.io/copyofmasite/Games/Bitlife/index.html"
+      "url": "https://mackeylol.github.io/copyofmasite/Games/Bitlife/index.html",
+      "description": "Guide a fictional character through life by making choices about school, work, relationships, and everyday events. See how different decisions shape each life."
     },
     {
       "name": "Blackjack",
       "icon": "icon/blackjack.png",
-      "url": "$FLASH/blackjack.swf"
+      "url": "$FLASH/blackjack.swf",
+      "description": "Play a classic card game and try to get a hand total closer to 21 than the dealer without going over. Decide when to hit, stand, or split."
     },
     {
       "name": "Bloons Pop 2",
       "icon": "icon/bloonspop2.png",
-      "url": "$FLASH/bloonspop2.swf"
+      "url": "$FLASH/bloonspop2.swf",
+      "description": "Aim and launch darts or other projectiles to pop groups of colorful balloons. Use angles and special abilities to clear each puzzle."
     },
     {
       "name": "Bloons Pop 3",
       "icon": "icon/bloonspop3.png",
-      "url": "$FLASH/bloonspop3.swf"
+      "url": "$FLASH/bloonspop3.swf",
+      "description": "Solve balloon-popping challenges by aiming carefully and using available tools to clear each level. Plan shots to pop as many bloons as possible."
     },
     {
       "name": "Bloons TD",
       "icon": "icon/bloonstd1.png",
-      "url": "$FLASH/btd1.swf"
+      "url": "$FLASH/btd1.swf",
+      "description": "Build monkey towers along a path to stop waves of balloons from reaching the end. Choose towers and upgrades to defend your track."
     },
     {
       "name": "Bloons TD 2",
       "icon": "icon/bloonstd2.png",
-      "url": "$FLASH/btd2.swf"
+      "url": "$FLASH/btd2.swf",
+      "description": "Place and upgrade monkey towers to pop increasingly challenging waves of bloons. Manage your money and build an effective defense."
     },
     {
       "name": "Bloons TD 3",
       "icon": "icon/bloonstd3.png",
-      "url": "$FLASH/btd3.swf"
+      "url": "$FLASH/btd3.swf",
+      "description": "Defend the track from waves of bloons with a growing selection of towers and upgrades. Plan your layout and stop every wave."
     },
     {
       "name": "Bloons TD 4",
       "icon": "icon/bloonstd4.png",
-      "url": "$FLASH/btd4.swf"
+      "url": "$FLASH/btd4.swf",
+      "description": "Build a tower defense strategy using different monkey towers, upgrades, and track layouts. Keep bloons from reaching the exit."
     },
     {
       "name": "Bloons TD 5",
       "icon": "icon/bloonstd5.png",
-      "url": "$FLASH/btd5.swf"
+      "url": "$FLASH/btd5.swf",
+      "description": "Use a wide range of towers, upgrades, and special abilities to stop waves of bloons. Create a strong defense and take on tougher rounds."
     },
     {
       "name": "Bloons Supermonkey",
       "icon": "icon/bloonssupermonkey.png",
-      "url": "$FLASH/bloonssupermonkey.swf"
+      "url": "$FLASH/bloonssupermonkey.swf",
+      "description": "Fly as Super Monkey and pop waves of bloons in an action-focused arcade game. Collect upgrades and clear as many targets as possible."
     },
     {
       "name": "Bubble Shooter",
       "icon": "icon/bubbleshooter.png",
-      "url": "$FLASH/bubbleshooter.swf"
+      "url": "$FLASH/bubbleshooter.swf",
+      "description": "Aim and shoot colored bubbles to match groups of the same color. Clear the board before the bubbles reach the bottom."
     },
     {
       "name": "Bloxorz",
       "icon": "icon/bloxorz.png",
-      "url": "$FLASH/bloxors.swf"
+      "url": "$FLASH/bloxors.swf",
+      "description": "Roll a rectangular block across floating platforms and guide it into the goal. Use switches, bridges, and careful movement to solve each puzzle."
     },
     {
       "name": "Burrito Bison",
       "icon": "icon/burritobison.png",
-      "url": "$FLASH/burritobison.swf"
+      "url": "$FLASH/burritobison.swf",
+      "description": "Launch Burrito Bison across a colorful world, bouncing off enemies and obstacles to travel farther. Earn money and upgrades to improve each run."
     },
     {
       "name": "Burrito Bison: Launcha Libre",
       "icon": "icon/burritobisonlaunchalibre.png",
-      "url": "https://burritobison.gitlab.io/file/"
+      "url": "https://burritobison.gitlab.io/file/",
+      "description": "Launch a team of wrestlers through a candy-filled world, bouncing off enemies and using upgrades to go farther. Complete objectives and escape the gummy bear crowd."
     },
     {
       "name": "Burrito Bison: Revenge",
       "icon": "icon/burritobisonrevenge.png",
-      "url": "$FLASH/burritobisonrevenge.swf"
+      "url": "$FLASH/burritobisonrevenge.swf",
+      "description": "Help Burrito Bison escape by launching through enemies, collecting rewards, and upgrading abilities. Use each run to get farther than before."
     },
     {
       "name": "The Binding of Isaac",
       "icon": "icon/bindingofisaac.png",
-      "url": "$FLASH/thebindingofisaac.swf"
+      "url": "$FLASH/thebindingofisaac.swf",
+      "description": "Explore randomly generated rooms, fight monsters, collect unusual items, and try to survive each run. Discover powerful item combinations and branching paths."
     },
     {
       "name": "Billiards",
       "icon": "icon/billiards.png",
-      "url": "$FLASH/billiards.swf"
+      "url": "$FLASH/billiards.swf",
+      "description": "Play a cue-sports game where you aim and shoot balls into pockets. Control the angle and strength of each shot to clear the table."
     },
     {
       "name": "Basket Random",
       "icon": "icon/basketrandom.png",
-      "url": "https://cedarisasigma.github.io/basketrandom/"
+      "url": "https://cedarisasigma.github.io/basketrandom/",
+      "description": "Play unpredictable one-button basketball matches where physics and changing rules make every round different. Time your jumps and shots to score."
     },
     {
       "name": "Bad Piggies",
       "icon": "icon/badpiggies.png",
-      "url": "$FLASH/badpiggies.swf"
+      "url": "$FLASH/badpiggies.swf",
+      "description": "Build creative vehicles from available parts to help the pigs reach their goals. Experiment with wheels, engines, and other pieces to solve each level."
     },
     {
       "name": "Angry Birds",
       "icon": "icon/angrybirds.png",
-      "url": "$FLASH/angrybirds.swf"
+      "url": "$FLASH/angrybirds.swf",
+      "description": "Launch birds from a slingshot to knock down structures and defeat the pigs hiding inside. Use each bird's special ability to clear the level."
     },
     {
       "name": "Angry Birds Rio",
       "icon": "icon/angrybirdsrio.png",
-      "url": "$FLASH/angrybirdsrio.swf"
+      "url": "$FLASH/angrybirdsrio.swf",
+      "description": "Launch birds through Rio-themed levels to free captured birds and defeat enemies. Use different bird abilities to break structures and complete each stage."
     },
     {
       "name": "Angry Birds: Slingshot Frenzy",
       "icon": "icon/angrybirdsslingshotfrenzy.png",
-      "url": "https://ossietheostrich.github.io/angrybirdsslingshotfrenzy-alpha/"
+      "url": "https://ossietheostrich.github.io/angrybirdsslingshotfrenzy-alpha/",
+      "description": "Use a slingshot to launch birds through fast-paced targets and obstacle challenges. Aim carefully and make the most of each shot."
     },
     {
       "name": "Age of War 2",
       "icon": "icon/ageofwar2.png",
-      "url": "$FLASH/ageofwar2.swf"
+      "url": "$FLASH/ageofwar2.swf",
+      "description": "Build a base, send units into battle, and advance through different historical eras. Manage resources and defend your side while trying to destroy the enemy base."
     },
     {
       "name": "Age of War",
       "icon": "icon/ageofwar.png",
-      "url": "$FLASH/ageofwar.swf"
+      "url": "$FLASH/ageofwar.swf",
+      "description": "Train units and defend your base while battling an opposing army. Earn experience to evolve through historical ages and unlock stronger troops."
     },
     {
       "name": "A Dark Room",
       "icon": "icon/adarkroom.png",
-      "url": "https://cedarisasigma.github.io/adarkroom/"
+      "url": "https://cedarisasigma.github.io/adarkroom/",
+      "description": "Begin in a mysterious room and gradually build a settlement through exploration and resource management. Uncover a larger world as the story develops."
     },
     {
       "name": "A Dance of Fire & Ice",
       "icon": "icon/adanceoffireandice.png",
-      "url": "https://warpedentrance2.github.io/crazya.github.io/games/a-dance-of-fire-and-ice/"
+      "url": "https://warpedentrance2.github.io/crazya.github.io/games/a-dance-of-fire-and-ice/",
+      "description": "Control two orbiting planets as they travel along a winding path in time with the music. Follow the rhythm precisely to complete each level."
     },
     {
       "name": "2048 Cupcakes",
       "icon": "icon/2048cupcakes.png",
-      "url": "https://cedarisasigma.github.io/2048cupcakes/"
+      "url": "https://cedarisasigma.github.io/2048cupcakes/",
+      "description": "Slide matching cupcake tiles together to combine them into higher-value desserts. Plan each move carefully and try to reach the top tile."
     },
     {
       "name": "2048",
       "icon": "icon/2048.png",
-      "url": "https://slicey64.github.io/2048/"
+      "url": "https://slicey64.github.io/2048/",
+      "description": "Slide numbered tiles around a grid, combining matching values to create larger numbers. Keep the board from filling up and try to reach 2048."
     },
     {
       "name": "Kitsune",
       "icon": "icon/Question.jpg",
-      "url": "games/google-kitsune"
+      "url": "games/google-kitsune",
+      "description": "Play an atmospheric platforming adventure inspired by fox-spirit folklore. Explore the levels, avoid hazards, and use your movement skills to progress."
     },
     {
       "name": "10 Minutes Till Dawn",
       "icon": "icon/10minutestilldawn.png",
-      "url": "https://xoriushourz.github.io/10-Minutes-Till-Dawn/"
+      "url": "https://xoriushourz.github.io/10-Minutes-Till-Dawn/",
+      "description": "Survive waves of monsters in a short roguelike action game. Move, aim, collect upgrades, and build a character that can last until time runs out."
     },
     {
       "name": "Fnf",
       "icon": "icon/FNAF,imgae.png",
-      "url": "https://github.com/realDunkin/fnfmegapack-html5-test"
+      "url": "https://github.com/realDunkin/fnfmegapack-html5-test",
+      "description": "Take part in rhythm battles by pressing the arrow keys in time with each song. Follow the notes, keep your accuracy up, and defeat your musical opponents."
     },
     {
       "name": "Minecraft 1.12.2",
       "icon": "icon/eaglercraft1.12.png",
-      "url": "games/eaglercraft1.12/"
+      "url": "games/eaglercraft1.12/",
+      "description": "Play a browser-accessible version of Minecraft, gathering resources, crafting items, and building in a block-based world. Explore and create at your own pace."
     },
     {
       "name": "Google Snake",
       "icon": "icon/GoogleSnake.jpeg",
       "url": "games/google-snake/",
-      "new": "true"
+      "new": "true",
+      "description": "Guide a growing snake around the board, collecting food while avoiding walls and your own tail. Try to get the highest score without crashing."
     },
     {
       "name": "OVO",
       "icon": "icon/OVO.webp",
       "url": "games/ovo/",
-      "new": "true"
+      "new": "true",
+      "description": "Run, jump, slide, and wall-jump through precision platforming levels. Use momentum and quick reactions to reach the exit."
     },
     {
       "name": "Duck Life 1",
       "icon": "icon/DuckLife1.webp",
       "url": "games/duck-life-1/",
-      "new": "true"
+      "new": "true",
+      "description": "Train a duck in different skills and compete in races. Improve its abilities through mini-games and work toward becoming the champion."
     },
     {
       "name": "Hextris",
       "icon": "icon/Hextris.webp",
       "url": "games/hextris/",
-      "new": "true"
+      "new": "true",
+      "description": "Rotate a hexagon to catch incoming colored blocks and match groups before the stack reaches the edge. React quickly as the pace increases."
     },
     {
       "name": "Learn to Fly",
       "icon": "icon/LearnToFly.jpeg",
       "url": "games/learn-to-fly/",
-      "new": "true"
+      "new": "true",
+      "description": "Help a penguin improve its gliding distance by earning money and buying upgrades. Launch from a ramp, travel farther, and work toward the goal."
     },
     {
       "name": "Learn to Fly 3",
       "icon": "icon/LearnToFly3.webp",
       "url": "games/learn-to-fly-3/",
-      "new": "true"
+      "new": "true",
+      "description": "Build and upgrade a launch vehicle to help a penguin reach space. Complete challenges, earn rewards, and improve your equipment between launches."
     },
     {
       "name": "Papa's Burgeria",
       "icon": "icon/PapasBurgeria.png",
       "url": "games/papas-burgeria/",
-      "new": "true"
+      "new": "true",
+      "description": "Run a burger restaurant by taking orders, grilling patties, adding toppings, and serving customers. Follow each ticket carefully to earn good tips."
     },
     {
       "name": "Papa's Cheeseria",
       "icon": "icon/PapasCheeseria.png",
       "url": "games/papas-cheeseria/",
-      "new": "true"
+      "new": "true",
+      "description": "Make grilled cheese sandwiches to order by preparing bread, cheese, fillings, and sides. Keep track of each step and satisfy your customers."
     },
     {
       "name": "Papa's Cupcakeria",
       "icon": "icon/PapasCupcakeria.png",
       "url": "games/papas-cupcakeria/",
-      "new": "true"
+      "new": "true",
+      "description": "Manage a cupcake shop by filling, baking, frosting, and decorating cupcakes. Match customer orders and serve them accurately."
     },
     {
       "name": "Papa's Freezeria",
       "icon": "icon/papasfreezeria.png",
       "url": "games/papas-freezeria/",
-      "new": "true"
+      "new": "true",
+      "description": "Run an ice cream shop by mixing, blending, and topping frozen desserts. Follow customer orders carefully and keep the service moving."
     },
     {
       "name": "Papa's Pancakeria",
       "icon": "icon/PapasPanCakeria.png",
       "url": "games/papas-pancakeria/",
-      "new": "true"
+      "new": "true",
+      "description": "Prepare pancakes, waffles, and other breakfast orders by cooking and adding the requested toppings. Serve customers accurately to earn tips."
     },
     {
       "name": "Papa's Pastaria",
       "icon": "icon/PapasPasteria.jpeg",
       "url": "games/papas-pastaria/",
-      "new": "true"
+      "new": "true",
+      "description": "Manage a pasta restaurant by cooking noodles, preparing sauces, and adding toppings. Match each customer's order and keep the restaurant running."
     },
     {
       "name": "Papa's Pizzeria",
       "icon": "icon/PapasPizzeria.png",
       "url": "games/papas-pizzeria/",
-      "new": "true"
+      "new": "true",
+      "description": "Take pizza orders, add toppings, bake pies, and slice them for customers. Balance timing and accuracy to earn high scores."
     },
     {
       "name": "Papa's Scooperia",
       "icon": "icon/PapasScooperia.jpeg",
       "url": "games/papas-scooperia/",
-      "new": "true"
+      "new": "true",
+      "description": "Run an ice cream cookie shop by baking cookies, scooping ice cream, and adding toppings. Make each dessert to match the order."
     },
     {
       "name": "Papa's Sushiria",
       "icon": "icon/papassushiria.png",
       "url": "games/papas-sushiria/",
-      "new": "true"
+      "new": "true",
+      "description": "Prepare sushi by cooking rice, rolling ingredients, and adding sauces and toppings. Follow orders carefully and serve customers."
     },
     {
       "name": "Run 2",
       "icon": "icon/Run2.jpg",
       "url": "games/run-2/",
-      "new": "true"
+      "new": "true",
+      "description": "Guide a character through floating space tunnels, jumping between platforms and running along walls. Avoid gaps and navigate each course."
     },
     {
       "name": "Flappy Birb",
       "icon": "icon/FlappyBird.webp",
       "url": "games/flappy-birb/",
-      "new": "true"
+      "new": "true",
+      "description": "Tap to keep a bird in the air as it passes through narrow gaps. Avoid obstacles and try to beat your previous distance."
     },
     {
       "name": "The Impossible Quiz",
       "icon": "icon/TheImpossibleQuiz.avif",
       "url": "games/impossible-quiz/",
-      "new": "true"
+      "new": "true",
+      "description": "Answer a series of unusual trivia and logic questions filled with wordplay and unexpected tricks. Read carefully and think outside the box."
     },
     {
       "name": "Riddle School 1",
       "icon": "icon/Riddle1.webp",
       "url": "games/riddle-school-1/",
-      "new": "true"
+      "new": "true",
+      "description": "Help Phil escape from school by exploring classrooms, collecting items, and solving simple puzzles. Talk to characters and find a way out."
     },
     {
       "name": "Riddle School 2",
       "icon": "icon/Riddle2.jpeg",
       "url": "games/riddle-school-2/",
-      "new": "true"
+      "new": "true",
+      "description": "Continue Phil's point-and-click escape adventure by exploring the school, finding useful objects, and solving puzzles to get out."
     },
     {
       "name": "Undertale",
       "icon": "icon/undertale.png",
       "url": "games/undertale/",
-      "new": "true"
+      "new": "true",
+      "description": "Explore the Underground as a human who has fallen into a world of monsters. Meet unusual characters, solve puzzles, and choose whether to fight or spare your opponents."
     },
     {
       "name": "Clicker Heroes",
       "icon": "icon/ClickerHeros.jpg",
-      "url": "games/clickerheroes/"
+      "url": "games/clickerheroes/",
+      "description": "Defeat monsters by clicking and hiring heroes who deal damage automatically. Earn gold, upgrade your team, and progress through increasingly powerful enemies."
     },
     {
       "name": "Connections",
       "icon": "icon/Connections.png",
-      "url": "games/connections/"
+      "url": "games/connections/",
+      "description": "Sort a set of words into four groups of four based on a shared connection. Find the hidden categories while avoiding incorrect guesses."
     },
     {
       "name": "Gladihoppers",
       "icon": "icon/gladihoppers.png",
-      "url": "games/Gladdihoppers/"
+      "url": "games/Gladdihoppers/",
+      "description": "Fight in physics-based gladiator battles with unusual movement and weapon combat. Choose your fighter, use timing and positioning, and win arena matches."
     },
     {
       "name": "Murder",
       "icon": "icon/Murder.webp",
-      "url": "games/murder/"
+      "url": "games/murder/",
+      "description": "Play a short stealth and timing game where you must watch your surroundings and make careful choices. Try to reach your goal without getting caught."
     },
     {
       "name": "Slime Rancher",
       "icon": "icon/SlimeRancher.jpeg",
       "url": "games/slime-rancher/",
-      "new": "true"
+      "new": "true",
+      "description": "Explore a colorful world, collect different slimes, and build a ranch to care for them. Gather resources, discover new areas, and manage your slime farm."
     },
     {
       "name": "Look Outside",
       "icon": "icon/LookOutside.jpg",
       "url": "games/look-outside/",
-      "new": "true"
+      "new": "true",
+      "description": "Explore an unsettling apartment-building setting in a survival horror adventure. Search rooms, manage supplies, and uncover the strange events happening around you."
     },
     {
       "name": "OMORI (Fixed)",
       "icon": "icon/Omori.jpeg",
       "url": "games/omori-fixed/",
-      "new": "true"
+      "new": "true",
+      "description": "Explore a surreal role-playing adventure that moves between a colorful dream world and a more grounded story. Meet characters, solve puzzles, and take part in turn-based battles."
     },
     {
       "name": "Taoyuan",
       "icon": "icon/taoyuan.png",
       "url": "https://satorugojo696.github.io/taoyuan/",
-      "new": "true"
+      "new": "true",
+      "description": "Explore a quiet, atmospheric game world and interact with its surroundings as the experience unfolds. Discover its spaces and story at your own pace."
     }
   ]
 }
