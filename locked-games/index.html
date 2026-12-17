@@ -132,7 +132,7 @@
       </section>
 
       <section class="panel">
-        <div class="panel-head"><div><h2>🔒 DEV / unpublished games</h2><div class="help">Add and organize games that should stay out of the public library. Export the complete DEV list when you're ready to publish the file.</div></div><button id="resetDev">↺ Reload repository copy</button><button id="exportDrafts">↓ Export games.json</button></div>
+        <div class="panel-head"><div><h2>🔒 DEV / unpublished games</h2><div class="help">Add and organize games that should stay out of the public library. Changes publish automatically when the Cloudflare publisher is connected.</div></div><button id="resetDev">↺ Reload repository copy</button><button id="exportDrafts">↓ Export games.json</button></div>
         <form id="devForm" class="form-grid">
           <input id="devName" required maxlength="100" placeholder="Game name">
           <input id="devUrl" required placeholder="Game URL or site-relative path">
@@ -142,7 +142,7 @@
           <label class="wide"><input id="devNew" type="checkbox"> Mark this game as NEW</label>
           <button class="primary wide" type="submit">＋ Add unpublished game</button>
         </form>
-        <p class="help">This list is saved in this browser until you export <code>games.json</code> and upload it to <code>locked-games/games.json</code>.</p>
+        <p class="help">This list is saved in this browser and automatically committed to GitHub when the publisher is connected.</p>
         <div id="devGames" class="game-list"><div class="empty">Loading DEV games…</div></div>
       </section>
 
@@ -159,7 +159,7 @@
           <button id="clearResults" class="danger">Clear test results</button>
           <button id="downloadReport">↓ Download test report</button>
         </div>
-        <p class="help">Game-list edits and test results are saved in this browser only. Export the updated files and upload them to GitHub to apply changes to the live site.</p>
+        <p class="help">Test results stay in this browser. Game-list edits automatically publish to GitHub when the Cloudflare publisher is connected.</p>
       </section>
       <div class="footer"><a href="../">← Back to Vertex 3</a><span class="help">DEV Console · Vertex 3</span></div>
     </main>
@@ -369,6 +369,7 @@
           if (game.isDraft) {
             drafts = drafts.filter(item => item.id !== game.id);
             saveStore(DRAFTS_KEY,drafts);
+            scheduleAutoPublish("dev");
           } else {
             devGames = devGames.filter(item => item.name !== game.name);
             saveDevGames();
