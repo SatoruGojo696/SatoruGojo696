@@ -31,7 +31,7 @@
     }
   </script>
   <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
-  <link href="assets/css/style.css?v=ambient-atmosphere-1" rel="stylesheet" hreflang="en-US" type="text/css" crossorigin="anonymous">
+  <link href="assets/css/style.css?v=announcements-welcome-2" rel="stylesheet" hreflang="en-US" type="text/css" crossorigin="anonymous">
 </head>
 
 <body class="m-0 p-0 bg-darkgrey flex text-slate-200 h-full overflow-hidden">
@@ -116,7 +116,7 @@
     </div>
     <div class="pagination" id="pagination"></div>
   </main>
-  <script src="src/main.js?v=card-effects-2" type="module" defer></script>
+  <script src="src/main.js?v=announcements-welcome-2" type="module" defer></script>
   <script>
     (() => {
       const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -292,49 +292,46 @@
       const content = document.getElementById('announcementContent');
       const close = document.getElementById('announcementClose');
       const ok = document.getElementById('announcementOk');
-
       if (!button || !overlay || !content || !close || !ok) return;
 
+      let loading = false;
       const openAnnouncements = async () => {
+        if (loading) return;
         overlay.hidden = false;
-        content.innerHTML = '<p>Loading announcements...</p>';
-
+        content.innerHTML = '<p>Loading the latest announcements...</p>';
+        close.focus();
+        loading = true;
         try {
           const response = await fetch('./README.md?cache=' + Date.now(), { cache: 'no-store' });
           if (!response.ok) throw new Error('Failed to load README');
           const markdown = await response.text();
-
-          const match = markdown.match(/# Vertex 3 Announcements[\s\S]*?(?=\n# |$)/i);
-          const announcement = match ? match[0].replace(/^# Vertex 3 Announcements\s*/i, '').trim() : '';
-
+          const match = markdown.match(/# Vertex 3 Announcements[\\s\\S]*?(?=\\n# |$)/i);
+          const announcement = match ? match[0].replace(/^# Vertex 3 Announcements\\s*/i, '').trim() : '';
           if (!announcement) {
             content.innerHTML = '<p>No announcements right now.</p>';
             return;
           }
-
-          content.innerHTML = announcement
-            .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>')
-            .replace(/\n/g, '<br>');
+          const html = announcement
+            .replace(/^## (.*)$/gm, '<h3>$1</h3>')
+            .replace(/^[-*] (.*)$/gm, '<li>$1</li>')
+            .replace(/(?:<li>.*<\\/li>\\n?)+/g, list => '<ul>' + list + '</ul>')
+            .replace(/\\*\\*(.*?)\\*\\*/g, '<strong>$1</strong>')
+            .replace(/\\n\\n/g, '</p><p>')
+            .replace(/\\n/g, '<br>');
+          content.innerHTML = '<p>' + html + '</p>';
         } catch (error) {
           console.error(error);
           content.innerHTML = '<p>Could not load announcements right now. Please try again later.</p>';
+        } finally {
+          loading = false;
         }
       };
-
-      const closeAnnouncements = () => {
-        overlay.hidden = true;
-      };
-
+      const closeAnnouncements = () => { overlay.hidden = true; };
       button.addEventListener('click', openAnnouncements);
-      closeAnnouncements();
       close.addEventListener('click', closeAnnouncements);
       ok.addEventListener('click', closeAnnouncements);
-      overlay.addEventListener('click', event => {
-        if (event.target === overlay) closeAnnouncements();
-      });
-      document.addEventListener('keydown', event => {
-        if (event.key === 'Escape' && !overlay.hidden) closeAnnouncements();
-      });
+      // Visitors dismiss this welcome panel with its visible close or OK control.
+      openAnnouncements();
     })();
   </script>
 </body>
