@@ -134,6 +134,12 @@
         <div id="devGames" class="game-list"><div class="empty">Loading DEV games…</div></div>
       </section>
 
+      <section class="panel hidden" id="exportPanel">
+        <div class="panel-head"><div><h2 id="exportTitle">Export game list</h2><div class="help">Copy the text below into the matching file in your GitHub repository, replacing its old contents.</div></div><button id="closeExport">Close</button></div>
+        <textarea id="exportOutput" readonly style="width:100%;min-height:320px;padding:12px;border:1px solid var(--line);border-radius:10px;background:#0b1018;color:#dce8f8;font:12px/1.5 ui-monospace,monospace;resize:vertical"></textarea>
+        <p class="help">The public file is <code>content.jsonc</code>; the DEV file is <code>locked-games/games.json</code>.</p>
+      </section>
+
       <section class="panel">
         <div class="panel-head"><h2>⚙️ Handy site tools</h2></div>
         <div class="toolbar">
@@ -174,6 +180,12 @@
       if (state) state.textContent = "Saved in this browser";
     }
     function saveDevGames() { saveStore(DEV_EDITS_KEY, devGames); }
+    function showExport(filename, data) {
+      document.getElementById("exportTitle").textContent = "Export " + filename;
+      document.getElementById("exportOutput").value = JSON.stringify(data, null, 2);
+      document.getElementById("exportPanel").classList.remove("hidden");
+      document.getElementById("exportOutput").focus();
+    }
     function gameFromForm(prefix) {
       const name = document.getElementById(prefix + "Name").value.trim();
       const url = document.getElementById(prefix + "Url").value.trim();
@@ -379,6 +391,9 @@
       devGames.push(game);
       saveDevGames(); event.target.reset(); renderDev();
     });
+    document.getElementById("exportPublic").addEventListener("click", () => showExport("content.jsonc", { games: publicGames }));
+    document.getElementById("exportDrafts").addEventListener("click", () => showExport("locked-games/games.json", devGames.concat(drafts)));
+    document.getElementById("closeExport").addEventListener("click", () => document.getElementById("exportPanel").classList.add("hidden"));
     document.getElementById("clearResults").addEventListener("click",()=>{
       if(!confirm("Clear all saved game test results in this browser?"))return;
       results={}; saveStore(RESULTS_KEY,results); renderPublic(); renderDev();
