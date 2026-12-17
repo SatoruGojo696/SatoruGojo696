@@ -149,7 +149,7 @@ fetch('content.jsonc?' + Date.now())
             console.error('Failed to parse JSONC:', err);
             return;
         }
-        games = data.games;
+        games = (data.games || []).filter(game => !game.hidden);
         drawGameWheel();
         if (wheelSpinButton) wheelSpinButton.disabled = games.length === 0;
         refresh();
