@@ -16,6 +16,14 @@ Welcome back! Vertex 3 has received another round of polish, with extra details 
 - **Random game picker:** Spin the wheel when you cannot decide what to play.
 - **Christmas atmosphere:** Candy-cane styling, snowfall, and seasonal effects keep the holiday look going.
 
+**DEV Console upgrades:**
+- **Add games directly:** Add public or unpublished games from the DEV Console using a name, URL, icon, category, description, and optional NEW label.
+- **Manage the public library:** Test games, mark them working or broken, hide/show them for visitors, or remove entries. The **Broken + hide** action does both at once.
+- **Manage unpublished games:** Keep games in a separate DEV list until they are ready for the public library.
+- **Automatic GitHub publishing:** Connect the console to the private Cloudflare publisher and changes to either game list are committed to GitHub automatically. Public and DEV publishing run independently.
+- **Safer publishing:** Cloudflare Access handles sign-in, while the GitHub token stays in Cloudflare instead of being exposed on the site.
+- **Backup and reset controls:** You can still export either game list manually, reload the repository version, and download a game-testing report. Without the publisher connected, edits remain saved in your browser.
+
 **A quick note:** The announcements window appears when you first open the site so you can catch up on the latest changes. Close it with the × or the button at the bottom when you are ready to browse.
 
 Thanks for visiting Vertex 3, and happy holidays! If you spot a game that does not work or have a suggestion for the site, feel free to let me know.
